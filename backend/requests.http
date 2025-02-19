@@ -1,0 +1,64 @@
+GET https://localhost:7076/api/v1/mapentities/raw?key=niugneg
+###
+GET https://localhost:7076/api/v1/mapentities
+
+###
+GET https://localhost:7076/api/v1/mapentities/deleted
+
+###
+GET https://localhost:7076/api/v1/mapentities/stats
+
+###
+GET https://localhost:7076/api/v1/mapentities/11/5
+
+###
+
+POST https://localhost:7076/api/v1/mapentities
+Content-Type: application/json
+
+{
+    "geojson": "{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[14.950292,57.619606],[14.931504,57.619445],[14.931612,57.620071],[14.930292,57.619606]]]}}"
+}
+
+###
+PUT https://localhost:7076/api/v1/mapentities/11
+Content-Type: application/json
+
+{
+    "id": 11,
+    "geojson": "{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[14.950292,57.619606],[14.931504,57.619445],[14.931612,57.620071],[14.930292,57.619606]]]}}"
+}
+###
+DELETE https://localhost:7076/api/v1/mapentities/11?reason=I%20don't%20like%20this
+###
+DELETE https://localhost:7076/api/v1/mapentities/1/purge
+
+###
+
+GET https://placement.freaks.se/api/v1/mapentities/raw?key=niugneg
+
+###
+
+POST https://placement.freaks.se/api/v1/mapentities
+Content-Type: application/json
+
+{
+    "geojson": "{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[14.930292,57.619606],[14.931504,57.619445],[14.931612,57.620071],[14.930292,57.619606]]]}}"
+}
+
+###
+
+PUT https://placement.freaks.se/api/v1/mapentities/1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "geojson": "{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[14.935292,57.619606],[14.935504,57.619445],[14.935612,57.620071],[14.935292,57.649606]]]}}"
+}
+
+###
+DELETE https://placement.freaks.se/api/v1/mapentities/1
+
+### 
+
+GET https://placement.freaks.se/api/v1/mapentities/stats
