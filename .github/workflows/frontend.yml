@@ -53,6 +53,6 @@ jobs:
         with:
           SSH_PRIVATE_KEY: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
           SOURCE: "frontend/public/"
-          REMOTE_HOST: ${{ variables.DEV_SERVER_HOST }}
-          REMOTE_USER: ${{ variables.DEV_SERVER_USER }}
-          TARGET: ${{ variables.DEV_SERVER_FRONTEND_PATH }}
+          REMOTE_HOST: ${{ vars.DEV_SERVER_HOST }}
+          REMOTE_USER: ${{ vars.DEV_SERVER_USER }}
+          TARGET: ${{ vars.DEV_SERVER_FRONTEND_PATH }}
