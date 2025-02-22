@@ -1,0 +1,59 @@
+name: Deploy backend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - backend/**
+      - .github/workflows/backend.yml
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8
+          cache: true
+
+      - name: Install dependencies
+        run: dotnet restore --locked-mode
+
+      - name: Build
+        run: dotnet publish
+
+      - name: Archive build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-build
+          path: backend/bin/Release/net8.0
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Retrieve build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-build
+          path: backend-build/
+
+      - name: Deploy to dev server
+        uses: easingthemes/ssh-deploy@v5
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
+          SOURCE: backend-build/
+          REMOTE_HOST: ${{ vars.DEV_SERVER_HOST }}
+          REMOTE_USER: ${{ vars.DEV_SERVER_USER }}
+          TARGET: ${{ vars.DEV_SERVER_BACKEND_PATH }}
+          SCRIPT_AFTER: systemctl restart mapserver.service
+          SCRIPT_AFTER_REQUIRED: true

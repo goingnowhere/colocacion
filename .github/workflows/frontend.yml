@@ -46,13 +46,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: frontend-build
-          path: frontend/public/
+          path: frontend-build/
 
       - name: Deploy to dev server
         uses: easingthemes/ssh-deploy@v5
         with:
           SSH_PRIVATE_KEY: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
-          SOURCE: "frontend/public/"
+          SOURCE: frontend-build/
           REMOTE_HOST: ${{ vars.DEV_SERVER_HOST }}
           REMOTE_USER: ${{ vars.DEV_SERVER_USER }}
           TARGET: ${{ vars.DEV_SERVER_FRONTEND_PATH }}
