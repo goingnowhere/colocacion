@@ -49,7 +49,7 @@ jobs:
           path: frontend-build/
 
       - name: Deploy to dev server
-        uses: easingthemes/ssh-deploy@v5
+        uses: easingthemes/ssh-deploy@v5.1.1
         with:
           SSH_PRIVATE_KEY: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
           SOURCE: frontend-build/
