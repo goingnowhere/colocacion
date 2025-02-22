@@ -48,7 +48,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 app.UseForwardedHeaders();
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 app.UseCors("CORSPolicy");
 // app.UseRateLimiter();
 app.MapControllers();

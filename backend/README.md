@@ -25,8 +25,6 @@ Run migrations to set up the database:
 
 `dotnet run`
 
-To disable HTTPS: comment `app.UseHttpsRedirection();`
-
 ## Publish
 
 `dotnet publish`
