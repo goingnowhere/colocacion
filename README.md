@@ -21,5 +21,5 @@ Some messages are displayed to guide hippies to use the tool properly, they can 
 
 ## Deployment
 
-A test environment is deployed at https://nowheremap.nowinsky.net/.
+A test environment is deployed at https://nowheremap.nowinsky.net/ on each push/merge to the `main` branch.
 There is no production environement for now.
