@@ -4,7 +4,7 @@
 
 // Editor
 export const IS_EDITING_POSSIBLE: boolean = true;
-export const NOTE_ABOUT_EDITING: string = 'Test map for nowhere 2025'; // 'THE MAP IS RESETTING TUESDAY 10.00 AM CET';
+export const NOTE_ABOUT_EDITING: string = 'Test map for nowhere 2026'; // 'THE MAP IS RESETTING TUESDAY 10.00 AM CET';
 
 // Repository
 export const REPOSITORY_URL: string = 'https://nowheremap.nowinsky.net';
