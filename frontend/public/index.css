@@ -81,6 +81,10 @@ button {
     width: 100%;
 }
 
+.leaflet-control-search input {
+    width: unset;
+}
+
 label {
     display: inline-block;
     font-size: medium;
