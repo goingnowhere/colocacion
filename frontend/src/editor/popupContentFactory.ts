@@ -49,20 +49,20 @@ export class PopupContentFactory {
         content.innerHTML = `<h2 style="margin-bottom: 0">${DOMPurify.sanitize(entityName)}</h2>
                                     <p class="scrollable">${descriptionWithLinks}</p>
                                     <p style="font-size:14px; margin-top:0px !important; margin-bottom:0px !important">
-                                    <b>Contact:</b> ${DOMPurify.sanitize(entityContactInfo)}   
+                                    <b>Contact:</b> ${DOMPurify.sanitize(entityContactInfo)}
                                     </br>
                                     <b style="text-align:right;">Power:</b> ${entityPowerNeed}
                                     </br>
                                     <b style="text-align:right;">Sound:</b> ${entitySoundAmp}
-                                    </p> 
+                                    </p>
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
-                                        <b>${entity.area}</b> m² - 
-                                        ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''} 
+                                        <b>${entity.area}</b> m² -
+                                        ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''}
                                         ${
                                             entity.nrOfVehicles > 0
                                                 ? '<b>' + entity.nrOfVehicles + '</b>' + vehicleText
                                                 : ''
-                                        } 
+                                        }
                                         ${
                                             entity.additionalSqm > 0
                                                 ? '<b>' + entity.additionalSqm + '</b> m² other'
@@ -147,13 +147,13 @@ export class PopupContentFactory {
 
         const content = document.createElement('div');
         content.innerHTML = ``;
-        content.appendChild(document.createElement('label')).innerHTML = 'Name of camp/dream';
+        content.appendChild(document.createElement('label')).innerHTML = 'Name of barrio/area';
 
         const nameField = document.createElement('input');
         nameField.type = 'text';
         nameField.value = entity.name;
         nameField.maxLength = 100;
-        nameField.placeholder = 'Enter camp name here..';
+        nameField.placeholder = 'Enter barrio/area name here..';
         nameField.oninput = () => {
             entity.name = nameField.value;
             refreshEntity(entity);
@@ -167,7 +167,7 @@ export class PopupContentFactory {
         descriptionField.value = entity.description;
         descriptionField.maxLength = 300;
         descriptionField.placeholder =
-            'Describe your camp/dream here as much as you want. Remember that this information is public. 300 characters max.';
+            'Describe your barrio/area here as much as you want. Remember that this information is public. 300 characters max.';
         descriptionField.style.height = '100px';
         descriptionField.oninput = () => {
             entity.description = descriptionField.value;
