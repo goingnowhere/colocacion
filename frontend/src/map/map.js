@@ -66,7 +66,8 @@ export const createMap = async () => {
     //         L.geoJSON(response.features, { style: { color: '#ffffff', weight: 1 } }).addTo(map.groups.mapstuff);
     //     });
 
-    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson');
+    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson'); // FIXME kept because all the necessary layers it contains are not yet in nw25/placement-areas.geojson
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/placement-areas.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/perimeter.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/roads_and_distances.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/plazas.geojson');
