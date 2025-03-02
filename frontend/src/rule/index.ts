@@ -82,7 +82,7 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             groups.perimeter,
             3,
             'Outside perimeter!',
-            'You have placed yourself outside the perileter, please fix that <3',
+            'You have placed yourself outside the perimeter, please fix that <3',
         ),
         Rules.isOverlappingOrContained(
             groups.hiddenforbidden,
