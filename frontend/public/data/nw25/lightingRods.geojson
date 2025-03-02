@@ -1,0 +1,16 @@
+{
+"type": "FeatureCollection",
+"name": "lightingRods",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 1, "name": "SOUTH" }, "geometry": { "type": "Point", "coordinates": [ -0.1383194916268, 41.698834098351917 ] } },
+{ "type": "Feature", "properties": { "fid": 2, "name": "SOUTH_EAST_NEAR" }, "geometry": { "type": "Point", "coordinates": [ -0.136263690359705, 41.699091173936104 ] } },
+{ "type": "Feature", "properties": { "fid": 3, "name": "EAST" }, "geometry": { "type": "Point", "coordinates": [ -0.136486432578981, 41.700628750119478 ] } },
+{ "type": "Feature", "properties": { "fid": 4, "name": "NORTH" }, "geometry": { "type": "Point", "coordinates": [ -0.138861882336807, 41.70198956115339 ] } },
+{ "type": "Feature", "properties": { "fid": 5, "name": "NORTH_WEST" }, "geometry": { "type": "Point", "coordinates": [ -0.140842964466692, 41.701712178344309 ] } },
+{ "type": "Feature", "properties": { "fid": 6, "name": "WEST" }, "geometry": { "type": "Point", "coordinates": [ -0.140533615006274, 41.700236483610446 ] } },
+{ "type": "Feature", "properties": { "fid": 7, "name": "SOUTH_EAST_FAR" }, "geometry": { "type": "Point", "coordinates": [ -0.139987939049478, 41.698870019604563 ] } },
+{ "type": "Feature", "properties": { "fid": 8, "name": "NORTH_EAST" }, "geometry": { "type": "Point", "coordinates": [ -0.137321742085458, 41.701693935553024 ] } },
+{ "type": "Feature", "properties": { "fid": 9, "name": "SOUTH_EAST_FAR" }, "geometry": { "type": "Point", "coordinates": [ -0.135251666044906, 41.698104873514197 ] } }
+]
+}
