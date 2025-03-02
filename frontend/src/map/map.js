@@ -51,7 +51,7 @@ export const createMap = async () => {
     }).addTo(map);
 
     // Load contours
-    fetch('./data/analysis/contours.geojson')
+    fetch('./data/nw25/perimeter.geojson')
         .then((response) => response.json())
         .then((response) => {
             L.geoJSON(response.features, { style: { color: '#ffffff', weight: 1, opacity: 0.5 } }).addTo(
@@ -67,14 +67,14 @@ export const createMap = async () => {
     //     });
 
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson');
-    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/borders.geojson');
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/perimeter.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/roads_and_distances.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/plazas.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/neighbourhoods.geojson');
 
     // Combine the Placement Area layers
-    map.groups.propertyborder.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.propertyborder);
+    map.groups.perimeter.addTo(map.groups.mapstuff);
+    map.removeLayer(map.groups.perimeter);
     map.groups.minorroad.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.minorroad);
     map.groups.fireroad.addTo(map.groups.mapstuff);

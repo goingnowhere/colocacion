@@ -79,10 +79,10 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Plz move this area away from the fire road!',
         ),
         Rules.isNotInsideBoundaries(
-            groups.propertyborder,
+            groups.perimeter,
             3,
-            'Outside border!',
-            'You have placed yourself outside our land, please fix that <3',
+            'Outside perimeter!',
+            'You have placed yourself outside the perileter, please fix that <3',
         ),
         Rules.isOverlappingOrContained(
             groups.hiddenforbidden,

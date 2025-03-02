@@ -22,7 +22,7 @@ export function getStyleFunction(name) {
                     color: '#00b521',
                     weight: 3,
                 };
-            case 'propertyborder':
+            case 'perimeter':
                 return {
                     ...baseStyle,
                     color: '#e77409',
