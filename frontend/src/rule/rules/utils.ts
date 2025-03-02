@@ -34,10 +34,12 @@ export function fastIsOverlap(layerBBox: Array<number>, otherBBox: Array<number>
     // If the bounding boxes do not overlap then the polygins contained in eahc bounding box also do not.
     // this is a fast way to precheck overlaps
     // check if approx bounding boxes overlap
-    if (otherBBox[0] > layerBBox[2] ||
+    if (
+        otherBBox[0] > layerBBox[2] ||
         otherBBox[2] < layerBBox[0] ||
         otherBBox[3] < layerBBox[1] ||
-        otherBBox[1] > layerBBox[3]) {
+        otherBBox[1] > layerBBox[3]
+    ) {
         return false;
     }
     return true;

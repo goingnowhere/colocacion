@@ -11,14 +11,14 @@ export enum Severity {
     None = 0,
     Low = 1,
     Medium = 2,
-    High = 3
+    High = 3,
 }
 
 export class Rule {
     private _severity: Severity;
     private _triggered: boolean;
     private _callback: (entity: MapEntity) => { triggered: boolean; shortMessage?: string; message?: string };
-    
+
     public message: string;
     public shortMessage: string;
 

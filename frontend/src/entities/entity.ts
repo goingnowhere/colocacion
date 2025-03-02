@@ -20,7 +20,7 @@ export interface EntityDifferences {
     changeLong: string;
 }
 export enum Colors {
-    Green ='#00FF40',
+    Green = '#00FF40',
     ElectricBlue = '#7AE9FF',
     Yellow = '#FFBB00',
     Red = '#FF0000',
@@ -28,7 +28,7 @@ export enum Colors {
     Orange = '#FFA200',
 }
 
-export const DefaultColor = Colors.ElectricBlue
+export const DefaultColor = Colors.ElectricBlue;
 /** Returns the default style to use for map entities on the map */
 export const DefaultLayerStyle: L.PathOptions = {
     color: DefaultColor,

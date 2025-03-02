@@ -1,19 +1,20 @@
-import {
-    MAX_CLUSTER_SIZE
-} from '../../../SETTINGS';
+import { MAX_CLUSTER_SIZE } from '../../../SETTINGS';
 import { Rule } from '../index';
 
-export const isBiggerThanNeeded = () => new Rule(
-    2,
-    'Bigger than needed?',
-    'Your area is quite big for the amount of people/vehicles and extras you have typed in.',
-    (entity) => {
-        return {
-            triggered: entity.area > _calculateReasonableArea(entity.calculatedAreaNeeded),
-            message: `Your area is <b>${entity.area - entity.calculatedAreaNeeded}m² bigger</b> than the suggested area size. Consider making it smaller.`,
-        };
-    }
-);
+export const isBiggerThanNeeded = () =>
+    new Rule(
+        2,
+        'Bigger than needed?',
+        'Your area is quite big for the amount of people/vehicles and extras you have typed in.',
+        (entity) => {
+            return {
+                triggered: entity.area > _calculateReasonableArea(entity.calculatedAreaNeeded),
+                message: `Your area is <b>${
+                    entity.area - entity.calculatedAreaNeeded
+                }m² bigger</b> than the suggested area size. Consider making it smaller.`,
+            };
+        },
+    );
 
 function _calculateReasonableArea(calculatedNeed: number): number {
     // Define constants for the power function

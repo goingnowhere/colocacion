@@ -1,40 +1,33 @@
 import * as Turf from '@turf/turf';
 import * as L from 'leaflet';
-import {
-    MAX_CLUSTER_SIZE,
-    FIRE_BUFFER_IN_METER
-} from '../../../SETTINGS';
+import { MAX_CLUSTER_SIZE, FIRE_BUFFER_IN_METER } from '../../../SETTINGS';
 import { Severity, Rule, clusterCache, ruler } from '../index';
 import { compareLayers, getBBoxForCoords, fastIsOverlap } from './utils';
 
 const CHEAP_RULER_BUFFER: number = FIRE_BUFFER_IN_METER + 1; // We add a little extra to the buffer, to compensate for usign the approximation method from cheapruler
 
-export const isBufferOverlappingRecursive = (
-    layerGroup: any,
-    severity: Severity,
-    shortMsg: string,
-    message: string
-) => new Rule(severity, shortMsg, message, (entity) => {
-    //@ts-ignore
-    const layer = entity.layer._layers[Object.keys(entity.layer._layers)[0]];
+export const isBufferOverlappingRecursive = (layerGroup: any, severity: Severity, shortMsg: string, message: string) =>
+    new Rule(severity, shortMsg, message, (entity) => {
+        //@ts-ignore
+        const layer = entity.layer._layers[Object.keys(entity.layer._layers)[0]];
 
-    // invalidate cache if coords have changed
-    //@ts-ignore
-    clusterCache.coordsHaveChanged(layer._leaflet_id, layer._latlngs[0]) &&
-        clusterCache.invalidateCache(entity.layer._leaflet_id);
-        
-    const checkedOverlappingLayers = new Set<string>();
-    let totalArea = _getTotalAreaOfOverlappingEntities(entity.layer, layerGroup, checkedOverlappingLayers);
-    if (totalArea > MAX_CLUSTER_SIZE) {
-        return { triggered: true, severity: Severity.High, shortMessage: `We need some space between these camps` };
-    }
-    return { triggered: false };
-});
+        // invalidate cache if coords have changed
+        //@ts-ignore
+        clusterCache.coordsHaveChanged(layer._leaflet_id, layer._latlngs[0]) &&
+            clusterCache.invalidateCache(entity.layer._leaflet_id);
+
+        const checkedOverlappingLayers = new Set<string>();
+        let totalArea = _getTotalAreaOfOverlappingEntities(entity.layer, layerGroup, checkedOverlappingLayers);
+        if (totalArea > MAX_CLUSTER_SIZE) {
+            return { triggered: true, severity: Severity.High, shortMessage: `We need some space between these camps` };
+        }
+        return { triggered: false };
+    });
 
 function _getTotalAreaOfOverlappingEntities(
     layer: L.Layer,
     layerGroup: L.LayerGroup,
-    checkedOverlappingLayers: Set<string>
+    checkedOverlappingLayers: Set<string>,
 ): number {
     //@ts-ignore
     if (checkedOverlappingLayers.has(layer._leaflet_id)) {
@@ -67,7 +60,6 @@ function _getTotalAreaOfOverlappingEntities(
     let boxBounds = getBBoxForCoords(layer.toGeoJSON().features[0].geometry.coordinates[0]);
     //@ts-ignore
     const bBox = ruler.bufferBBox(boxBounds, CHEAP_RULER_BUFFER); // add buffer padding to box
-
 
     //@ts-ignore
     layerGroup.eachLayer((otherLayer) => {
@@ -115,8 +107,10 @@ function _getTotalAreaOfOverlappingEntities(
                     let buffer = Turf.buffer(layer.toGeoJSON(), FIRE_BUFFER_IN_METER, {
                         units: 'meters',
                     }) as Turf.helpers.FeatureCollection<Turf.helpers.Polygon>;
-                    if (Turf.booleanOverlap(buffer.features[0], otherLayerPolygon) ||
-                        Turf.booleanContains(buffer.features[0], otherLayerPolygon)) {
+                    if (
+                        Turf.booleanOverlap(buffer.features[0], otherLayerPolygon) ||
+                        Turf.booleanContains(buffer.features[0], otherLayerPolygon)
+                    ) {
                         overlaps = true;
                     } else {
                         overlaps = false;

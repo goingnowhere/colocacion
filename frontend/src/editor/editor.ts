@@ -67,12 +67,8 @@ export class Editor {
         // When blur is sent as parameter, the next mode is dynamicly determined
         if (nextMode == 'blur') {
             if (
-                (
-                    prevMode == 'editing-shape' 
-                    || prevMode == 'moving-shape' 
-                    || prevMode == 'editing-info'
-                ) 
-                && prevEntity
+                (prevMode == 'editing-shape' || prevMode == 'moving-shape' || prevMode == 'editing-info') &&
+                prevEntity
             ) {
                 nextMode = 'selected';
                 nextEntity = nextEntity || prevEntity;
@@ -174,7 +170,11 @@ export class Editor {
 
         // Show information popup for the entity
         if (display == 'info') {
-            const content = this._popupContentFactory.CreateInfoPopup(entity, this._isEditMode, this.setMode.bind(this));
+            const content = this._popupContentFactory.CreateInfoPopup(
+                entity,
+                this._isEditMode,
+                this.setMode.bind(this),
+            );
             this._popup.setContent(content).openOn(this._map);
             return;
         }
@@ -197,13 +197,13 @@ export class Editor {
         // Show fields to edit the entity information
         if (display == 'more') {
             const content = this._popupContentFactory.CreateMoreInfoPopup(
-                entity, 
+                entity,
                 this.setMode.bind(this),
                 this.setPopup.bind(this),
                 this.refreshEntity.bind(this),
-                this.deleteAndRemoveEntity.bind(this)
+                this.deleteAndRemoveEntity.bind(this),
             );
-                
+
             this._popup.setContent(content).openOn(this._map);
             return;
         }
@@ -544,7 +544,7 @@ export class Editor {
         var bufferLayers = this._placementBufferLayers;
         map.on('zoomend', function () {
             var zoom = map.getZoom();
-        
+
             bufferLayers.getLayers().forEach(function (layer) {
                 if (zoom >= 19) {
                     //@ts-ignore
@@ -564,7 +564,7 @@ export class Editor {
                 }
             });
         });
-        
+
         // Generate rules that the entities must follow
         const rules = generateRulesForEditor(this._groups, this._placementLayers);
 
@@ -643,9 +643,11 @@ export class Editor {
     }
     private addToggleEditButton() {
         if (IS_EDITING_POSSIBLE) {
-            this._map.addControl(Buttons.edit(this._isEditMode, () => { 
-                this.toggleEditMode();
-            }));
+            this._map.addControl(
+                Buttons.edit(this._isEditMode, () => {
+                    this.toggleEditMode();
+                }),
+            );
         }
         if (NOTE_ABOUT_EDITING) {
             this._map.addControl(Messages.editing(NOTE_ABOUT_EDITING));

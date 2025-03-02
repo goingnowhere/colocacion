@@ -9,6 +9,6 @@ export function editing(messageText: string): L.Control {
             return div;
         },
     });
-    
-    return new message;
+
+    return new message();
 }

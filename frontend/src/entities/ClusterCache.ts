@@ -1,27 +1,31 @@
 export class ClusterCache {
     // Class to cache overlap and area calculations of entities.
     // Since moving or redrawing a entity creates a new leaflet_id we dont have to worry about invalidating cache results.
-    private areaCache: { [key: number]: number; } = {};
-    private overlapCache: { [key: number]: { [key: number]: Boolean; }; } = {}; // a dict with a dict of booleans eg. x[1][2] = true
-    private coordsCache: { [key: string]: Array<{ [key: string]: number; }>; } = {};
-    
-    public coordsHaveChanged(layerID: any, coords: Array<{ [key: string]: number; }>) {
+    private areaCache: { [key: number]: number } = {};
+    private overlapCache: { [key: number]: { [key: number]: Boolean } } = {}; // a dict with a dict of booleans eg. x[1][2] = true
+    private coordsCache: { [key: string]: Array<{ [key: string]: number }> } = {};
+
+    public coordsHaveChanged(layerID: any, coords: Array<{ [key: string]: number }>) {
         //Input: coords -> layer._latlng[0]
         // Returns true  if coords are still the same for layerID and caches new coords if not
         // can be used to check if layerID should be cache invalidated
         let haveChanged = false;
 
-        if (!(layerID in this.coordsCache) ||
+        if (
+            !(layerID in this.coordsCache) ||
             this.coordsCache[layerID].length == 0 ||
-            !(this.coordsCache[layerID].length == coords.length)) {
+            !(this.coordsCache[layerID].length == coords.length)
+        ) {
             haveChanged = true;
         } else {
             // they have the same length and this length is not 0
             for (let i = 0; i < this.coordsCache[layerID].length; i++) {
-                if (!(
-                    this.coordsCache[layerID][i].lat == coords[i].lat &&
-                    this.coordsCache[layerID][i].lng == coords[i].lng
-                )) {
+                if (
+                    !(
+                        this.coordsCache[layerID][i].lat == coords[i].lat &&
+                        this.coordsCache[layerID][i].lng == coords[i].lng
+                    )
+                ) {
                     haveChanged = true;
                     break;
                 }

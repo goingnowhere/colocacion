@@ -1,7 +1,6 @@
 import * as L from 'leaflet';
 
 export function edit(isEditMode: boolean, onClickCallback: () => void): L.Control {
-
     const button = L.Control.extend({
         options: { position: 'bottomleft' },
 
@@ -10,7 +9,7 @@ export function edit(isEditMode: boolean, onClickCallback: () => void): L.Contro
             btn.title = 'Edit';
             btn.textContent = 'Edit';
             L.DomEvent.disableClickPropagation(btn);
-            
+
             let _isEditMode = isEditMode;
 
             btn.onclick = () => {
@@ -24,10 +23,10 @@ export function edit(isEditMode: boolean, onClickCallback: () => void): L.Contro
         },
     });
 
-    return new button;
+    return new button();
 }
 
-export function simple (title: string, onClickCallback: (e: any) => void) {
+export function simple(title: string, onClickCallback: (e: any) => void) {
     let button = document.createElement('button');
     button.innerHTML = title;
     button.onclick = onClickCallback;

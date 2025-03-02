@@ -17,11 +17,11 @@ export const addNeighbourhoodLabelsToMap = async (layerGroup: L.LayerGroup) => {
 
 const addLabelOverlayToMap = (json: JSON, layerGroup: L.LayerGroup, color: string, size: number) => {
     // load overlay data from json and adds it to layergroup
-    
+
     for (let place of json['features']) {
         // go through each marker in the file
-        let thisSize = place.properties.size || size // grab size from json if present. Else default to function argument.
-        let rotation = place.properties.rotation || 0
+        let thisSize = place.properties.size || size; // grab size from json if present. Else default to function argument.
+        let rotation = place.properties.rotation || 0;
         let name = place.properties.name;
         const lng = place.geometry.coordinates[0];
         const lat = place.geometry.coordinates[1];
@@ -35,7 +35,6 @@ const addLabelOverlayToMap = (json: JSON, layerGroup: L.LayerGroup, color: strin
         L.svgOverlay(elem, latLngBounds, {
             opacity: 1,
             interactive: false,
-            
         }).addTo(layerGroup);
     }
 };
@@ -64,6 +63,6 @@ function createSVGTextElement(text: string, font: string, color: string, rotatio
     elem.remove();
     // set viewbox to be the same as bounding box
     elem.setAttribute('viewBox', `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`);
-    
+
     return elem;
 }

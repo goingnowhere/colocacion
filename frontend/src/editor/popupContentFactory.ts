@@ -1,8 +1,8 @@
-import DOMPurify from "dompurify";
-import { MapEntity, MapEntityRepository } from "../entities";
+import DOMPurify from 'dompurify';
+import { MapEntity, MapEntityRepository } from '../entities';
 import * as Buttons from './buttonsFactory';
-import { EntityDifferences } from "../entities/entity";
-import L from "leaflet";
+import { EntityDifferences } from '../entities/entity';
+import L from 'leaflet';
 
 export class PopupContentFactory {
     private _formatDate(
@@ -21,7 +21,8 @@ export class PopupContentFactory {
     public CreateInfoPopup(
         entity: MapEntity,
         isEditMode: boolean,
-        setMode: (nextMode: string, nextEntity?: MapEntity) => void): HTMLElement {
+        setMode: (nextMode: string, nextEntity?: MapEntity) => void,
+    ): HTMLElement {
         const content = document.createElement('div');
 
         const personText = entity.nrOfPeople === 1 ? ' person,' : ' people,';
@@ -31,20 +32,19 @@ export class PopupContentFactory {
         const entityContactInfo = entity.contactInfo
             ? entity.contactInfo
             : 'Please add contact info! Without it, your area might be removed.';
-        const entityPowerNeed = entity.powerNeed != -1
-            ? `${entity.powerNeed} Watts`
-            : 'Please state your power need! Set to 0 if you will not use electricity.';
-        const entitySoundAmp = entity.amplifiedSound != -1
-            ? `${entity.amplifiedSound} Watts`
-            : 'Please set sound amplification! Set to 0 if you wont have speakers.';
+        const entityPowerNeed =
+            entity.powerNeed != -1
+                ? `${entity.powerNeed} Watts`
+                : 'Please state your power need! Set to 0 if you will not use electricity.';
+        const entitySoundAmp =
+            entity.amplifiedSound != -1
+                ? `${entity.amplifiedSound} Watts`
+                : 'Please set sound amplification! Set to 0 if you wont have speakers.';
 
         let descriptionSanitized = DOMPurify.sanitize(entityDescription);
         // URLs starting with http://, https://, or ftp://
         let replacePattern1 = /(\b(https?|ftp):\/\/[-A-Z0-9+&@#\/%?=~_|!:,.;]*[-A-Z0-9+&@#\/%=~_|])/gim;
-        let descriptionWithLinks = descriptionSanitized.replace(
-            replacePattern1,
-            '<a href="$1" target="_blank">$1</a>'
-        );
+        let descriptionWithLinks = descriptionSanitized.replace(replacePattern1, '<a href="$1" target="_blank">$1</a>');
 
         content.innerHTML = `<h2 style="margin-bottom: 0">${DOMPurify.sanitize(entityName)}</h2>
                                     <p class="scrollable">${descriptionWithLinks}</p>
@@ -58,8 +58,16 @@ export class PopupContentFactory {
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
                                         <b>${entity.area}</b> m² - 
                                         ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''} 
-                                        ${entity.nrOfVehicles > 0 ? '<b>' + entity.nrOfVehicles + '</b>' + vehicleText : ''} 
-                                        ${entity.additionalSqm > 0 ? '<b>' + entity.additionalSqm + '</b> m² other' : ''}
+                                        ${
+                                            entity.nrOfVehicles > 0
+                                                ? '<b>' + entity.nrOfVehicles + '</b>' + vehicleText
+                                                : ''
+                                        } 
+                                        ${
+                                            entity.additionalSqm > 0
+                                                ? '<b>' + entity.additionalSqm + '</b> m² other'
+                                                : ''
+                                        }
                                     </div>
                                     `;
 
@@ -307,10 +315,7 @@ export class PopupContentFactory {
         }
 
         content.onkeydown = (evt: Event) => {
-            if ('key' in evt
-                && evt.key === 'Enter'
-                && 'ctrlKey' in evt
-                && evt.ctrlKey == true) {
+            if ('key' in evt && evt.key === 'Enter' && 'ctrlKey' in evt && evt.ctrlKey == true) {
                 setMode('blur');
             }
         };
@@ -454,7 +459,7 @@ export class PopupContentFactory {
 
         const divdescriptionheader = document.createElement('h3');
         divdescriptionheader.innerText = 'Description';
-        
+
         const divdescriptionframe = document.createElement('div');
         divdescriptionframe.append(divdescriptionheader);
         divdescriptionframe.append(divdescription);
@@ -562,6 +567,6 @@ export class PopupContentFactory {
         backButton.style.width = '200px';
         content.appendChild(backButton);
 
-        return content
+        return content;
     }
 }
