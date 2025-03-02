@@ -23,10 +23,13 @@ export const createMap = async () => {
     let visibleLayers = new Set(['Placement', 'Placement_map', 'POI']);
 
     // Create map
-    const map = L.map('map', { zoomControl: false, maxZoom: 21, drawControl: true, attributionControl: false }).setView(
-        [57.6226, 14.9276],
-        16,
-    );
+    const map = L.map('map', {
+        zoomControl: false,
+        maxZoom: 21,
+        minZoom: 16,
+        drawControl: true,
+        attributionControl: false,
+    }).setView([41.69964, -0.13717], 16);
 
     // Create map groups
     map.groups = {
