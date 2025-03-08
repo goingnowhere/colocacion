@@ -17,7 +17,8 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 
 builder.Services.AddDbContext<MapEntityContext>(options =>
 {
-    options.UseSqlite("Data Source=" + Environment.GetEnvironmentVariable("DATABASE_FILEPATH") ?? "database.db");
+    var path = Environment.GetEnvironmentVariable("DATABASE_FILEPATH") ?? "database.db";
+    options.UseSqlite("Data Source=" + path);
 });
 
 builder.Services.AddCors(options =>
