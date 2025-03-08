@@ -29,6 +29,9 @@ jobs:
       - name: Build
         run: dotnet publish
 
+      - name: Include database backup script
+        run: cp backup_database.sh backend/bin/Release/net8.0/
+
       - name: Archive build artifacts
         uses: actions/upload-artifact@v4
         with:
