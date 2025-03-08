@@ -60,7 +60,7 @@ export class MapEntity implements EntityDTO {
     private _originalGeoJson: string;
     private readonly _bufferWidth: number = 5;
     private readonly _sqmPerPerson: number = 10;
-    private readonly _sqmPerVehicle: number = 70;
+    private readonly _sqmPerVehicle: number = 25;
 
     public readonly id: number;
     public readonly revision: number;

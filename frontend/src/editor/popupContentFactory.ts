@@ -213,7 +213,7 @@ export class PopupContentFactory {
 
         content.appendChild(document.createElement('b')).innerHTML = ' Vehicles ';
         const vehiclesField = document.createElement('input');
-        vehiclesField.title = '70m² per vehicle';
+        vehiclesField.title = '25m² per vehicle';
         vehiclesField.style.width = '3em';
         vehiclesField.style.marginLeft = '5px';
         vehiclesField.type = 'number';
@@ -226,7 +226,7 @@ export class PopupContentFactory {
         content.appendChild(vehiclesField);
 
         const vehicleText = document.createElement('span');
-        vehicleText.innerHTML = ' x 70m²';
+        vehicleText.innerHTML = ' x 25m²';
         vehicleText.style.fontSize = '12px';
         content.appendChild(vehicleText);
 
