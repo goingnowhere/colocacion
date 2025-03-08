@@ -193,9 +193,9 @@ export class PopupContentFactory {
 
         const peopleField = document.createElement('input');
         peopleField.title = '10m² per person';
-        peopleField.style.width = '3em';
+        peopleField.style.width = '5em';
         peopleField.style.marginBottom = '7px';
-        peopleField.style.marginLeft = '5px';
+        peopleField.style.marginLeft = '150px';
         peopleField.type = 'number';
         peopleField.value = String(entity.nrOfPeople);
         peopleField.min = '0';
@@ -208,14 +208,15 @@ export class PopupContentFactory {
         const personText = document.createElement('span');
         personText.innerHTML = ' x 10m²';
         personText.style.fontSize = '12px';
-        personText.style.marginRight = '25px';
         content.appendChild(personText);
 
-        content.appendChild(document.createElement('b')).innerHTML = ' Vehicles ';
+        content.appendChild(document.createElement('br'));
+        content.appendChild(document.createElement('b')).innerHTML = ' Vehicles inside barrio';
         const vehiclesField = document.createElement('input');
         vehiclesField.title = '25m² per vehicle';
-        vehiclesField.style.width = '3em';
-        vehiclesField.style.marginLeft = '5px';
+        vehiclesField.style.width = '5em';
+        vehiclesField.style.marginBottom = '7px';
+        vehiclesField.style.marginLeft = '60px';
         vehiclesField.type = 'number';
         vehiclesField.value = String(entity.nrOfVehicles);
         vehiclesField.min = '0';
@@ -234,8 +235,8 @@ export class PopupContentFactory {
         content.appendChild(document.createElement('b')).innerHTML = 'Other stuff in m²';
         const otherSqm = document.createElement('input');
         otherSqm.title = 'Area needed for kitchen, storage, workshop tents etc.';
-        otherSqm.style.width = '6.2em';
-        otherSqm.style.marginLeft = '116px';
+        otherSqm.style.width = '5em';
+        otherSqm.style.marginLeft = '90px';
         otherSqm.type = 'number';
         otherSqm.value = String(entity.additionalSqm);
         otherSqm.min = '0';
@@ -281,7 +282,7 @@ export class PopupContentFactory {
         soundField.title =
             'If over 100W then you are considered a sound camp.\nPlease get in contact with the sound lead.';
         soundField.style.marginBottom = '7px';
-        soundField.style.marginLeft = '58px';
+        soundField.style.marginLeft = '60px';
         soundField.type = 'number';
         soundField.value = String(entity.amplifiedSound);
         soundField.min = '0';
