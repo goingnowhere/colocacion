@@ -28,7 +28,7 @@ export class PopupContentFactory {
         const personText = entity.nrOfPeople === 1 ? ' person,' : ' people,';
         const vehicleText = entity.nrOfVehicles === 1 ? '> vehicle,' : ' vehicles,';
         const entityName = entity.name ? entity.name : 'No name yet';
-        const entityDescription = entity.description ? entity.description : 'No description yet, please add one!';
+        const entityDescription = entity.description || 'No description';
         const entityContactInfo = entity.contactInfo
             ? entity.contactInfo
             : 'Please add contact info! Without it, your area might be removed.';
