@@ -29,9 +29,6 @@ Contains immovable areas that have a predefined purpose, such as the parking lot
 > Note: current file is for 2024
 
 TODO:
-- roads
 - soundzones
 - points of interest
-- parking
-- norg structures
 - ...
