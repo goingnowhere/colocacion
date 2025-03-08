@@ -109,17 +109,26 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
         //     'Far from a fire road.',
         //     'You are right now more than 50 meters away from a fire road. Make sure you know what you are doing.',
         // ),
-        Rules.isOverlappingOrContained(
-            groups.publicplease,
-            1,
-            'Close to fire road',
-            'You are adjucant to a fire road, please use this space for public offerings and not just for sleeping',
-        ),
+        // NW25: we do not have publicplease layer yet
+        // Rules.isOverlappingOrContained(
+        //     groups.publicplease,
+        //     1,
+        //     'Close to fire road',
+        //     'You are adjucant to a fire road, please use this space for public offerings and not just for sleeping',
+        // ),
         Rules.isOverlappingOrContained(
             groups.minorroad,
             2,
             'Blocking a path',
             'You are possibly blocking a path for walking around (the black dotted lines). Keep it clean if possible or plan accordingly!',
+        ),
+        Rules.isOverlappingOrContained(groups.norg, 3, 'Overlapping Norg', 'Please move away from Norg structures'),
+
+        Rules.isOverlappingOrContained(
+            groups.parking,
+            3,
+            'Overlapping parking',
+            'This space is reserved for the parking lot, please let it free!',
         ),
         // Special notification when close to sanctuary
         Rules.isOverlappingOrContained(
