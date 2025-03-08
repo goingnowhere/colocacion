@@ -7,7 +7,7 @@ import { getStyleFunction } from './_layerStyles';
 // styleFunction is a function that returns the style for a feature, so that different styles can be applied to different groups
 // filename is the name of the file to load
 // map is the map to add the layers to
-export const loadGeoJsonFeatureCollections = async (map, groupByProperty, filename) => {
+export const loadGeoJsonFeatureCollections = async (map, groupByProperty, filename, tooltips: boolean = false) => {
     const response = await fetch(filename);
     const geojsonData = await response.json();
 
@@ -19,6 +19,11 @@ export const loadGeoJsonFeatureCollections = async (map, groupByProperty, filena
         const geojsonLayer = L.geoJSON(geojsonData, {
             filter: filterByProperty(groupByProperty, value),
             style: getStyleFunction(value),
+            onEachFeature: function (feature, layer) {
+                if (tooltips) {
+                    layer.bindTooltip(feature.properties.name);
+                }
+            },
         });
 
         map.groups[value] = geojsonLayer;
