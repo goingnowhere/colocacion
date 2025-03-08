@@ -69,15 +69,17 @@ export const createMap = async () => {
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson'); // FIXME kept because all the necessary layers it contains are not yet in nw25/placement-areas.geojson
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/placement-areas.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/perimeter.geojson');
-    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/roads_and_distances.geojson');
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/roads.geojson');
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson');
+
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/plazas.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/neighbourhoods.geojson');
 
     // Combine the Placement Area layers
     map.groups.perimeter.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.perimeter);
-    map.groups.minorroad.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.minorroad);
+    // map.groups.minorroad.addTo(map.groups.mapstuff);
+    // map.removeLayer(map.groups.minorroad);
     map.groups.fireroad.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.fireroad);
     // map.groups.publicplease.addTo(map.groups.mapstuff);
@@ -95,6 +97,8 @@ export const createMap = async () => {
     map.removeLayer(map.groups.container);
     map.groups.parking.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.parking);
+    map.groups.norg.addTo(map.groups.mapstuff);
+    map.removeLayer(map.groups.norg);
     map.groups.toilet.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.toilet);
     map.groups.bridge.addTo(map.groups.mapstuff);
