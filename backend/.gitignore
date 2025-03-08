@@ -455,3 +455,6 @@ $RECYCLE.BIN/
 
 # Database file
 database.db
+
+# Database backups
+database_backups/
