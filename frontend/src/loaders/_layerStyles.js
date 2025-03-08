@@ -30,15 +30,15 @@ export function getStyleFunction(name) {
                 };
             case 'parking':
                 return {
-                  ...baseStyle,
-                  color: 'lightblue',
-                  fillOpacity: 0.25,
+                    ...baseStyle,
+                    color: 'lightblue',
+                    fillOpacity: 0.25,
                 };
             case 'norg':
                 return {
-                  ...baseStyle,
-                  color: 'orange',
-                  fillOpacity: 0.5,
+                    ...baseStyle,
+                    color: 'orange',
+                    fillOpacity: 0.5,
                 };
             case 'friends':
                 return {

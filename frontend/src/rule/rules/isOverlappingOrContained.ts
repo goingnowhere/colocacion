@@ -5,12 +5,11 @@ export const isOverlappingOrContained = (layerGroup: any, severity: Severity, sh
     new Rule(severity, shortMsg, message, (entity) => {
         let geoJson = entity.toGeoJSON();
 
-
         let overlap = false;
 
         // Don't apply the rule if the layer group doesn't exist
         if (!layerGroup) {
-          return { triggered: false };
+            return { triggered: false };
         }
 
         layerGroup.eachLayer((layer) => {
