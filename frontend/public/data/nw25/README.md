@@ -5,10 +5,28 @@
 The global permiter of the event. Nothing should be outside this line.
 Features should have the property `type: "perimeter"`.
 
+> Note: current file is just a placeholder
+
 ## placement-areas.geojson
 
 The zones where users should be allowed to place their entities.
 Features should have the property `type: "area"`.
+
+> Note: current file is just a placeholder
+
+## roads.geojson
+
+Contains the paths that should not be blocked by structures.
+Features can either have `type: "fireroad"` or `type: "minorroad"`.
+Fire roads are displayed in red, while minorroads are displayed in black.
+
+> Note: current file contains roads for 2024 (comes from roads2024-bufferedsingleparts.geojson)
+
+## norg.geojson
+
+Contains immovable areas that have a predefined purpose, such as the parking lot, the gate etc.
+
+> Note: current file is for 2024
 
 TODO:
 - roads

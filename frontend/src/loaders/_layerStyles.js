@@ -28,6 +28,18 @@ export function getStyleFunction(name) {
                     color: '#e77409',
                     weight: 1,
                 };
+            case 'parking':
+                return {
+                  ...baseStyle,
+                  color: 'lightblue',
+                  fillOpacity: 0.25,
+                };
+            case 'norg':
+                return {
+                  ...baseStyle,
+                  color: 'orange',
+                  fillOpacity: 0.5,
+                };
             case 'friends':
                 return {
                     ...baseStyle,
@@ -54,7 +66,6 @@ export function getStyleFunction(name) {
                 };
             case 'oktocamp':
             case 'publicplease':
-            case 'parking':
                 return {
                     ...baseStyle,
                     color: 'lightblue',
