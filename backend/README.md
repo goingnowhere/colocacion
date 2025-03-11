@@ -30,3 +30,23 @@ Run migrations to set up the database:
 `dotnet publish`
 
 The database file path can be configured using the environment variable `DATABASE_FILEPATH`
+
+## Docker
+
+### Build
+
+```bash
+docker build -t placement-map:latest .
+```
+
+### Run
+
+The server will apply migrations on startup and create the database file if it doesn't exist. see the [entrypoint.sh](entrypoint.sh) script for more details.
+
+```bash
+docker run --rm -it \
+    -p 8080:8080 \
+    -e DATABASE_FILEPATH=/database/placement-map.db \
+    -v ~/.cache/BLMap/dev-database:/database \
+    placement-map:latest
+```
