@@ -6,6 +6,7 @@ import '@geoman-io/leaflet-geoman-free';
 import ToKML from '@maphubs/tokml';
 import { addPowerGridTomap } from './_addPowerGrid';
 import { addPointsOfInterestsTomap } from './_addPOI';
+import { addLightningRodsToMap } from './_addLightningRods';
 import { addQuarterLabelsToMap, addNeighbourhoodLabelsToMap, addPlazaLabelsToMap } from './_addLabels';
 import { addLegends } from './_addLegends';
 
@@ -33,6 +34,7 @@ export const createMap = async () => {
 
     // Create map groups
     map.groups = {
+        lightningRods: new L.LayerGroup(),
         placement: new L.LayerGroup(),
         mapstuff: new L.LayerGroup(),
         neighbourhoods: new L.LayerGroup(),
@@ -191,6 +193,7 @@ export const createMap = async () => {
         POI: map.groups.poi,
         PowerGrid: map.groups.powergrid,
         Soundguide: map.groups.soundguide,
+        LightningRods: map.groups.lightningRods,
         Slope: map.groups.slopemap,
         Height: map.groups.heightmap,
         Terrain: map.groups.terrain,
@@ -341,6 +344,9 @@ export const createMap = async () => {
 
     // Add points of interests to the map
     await addPointsOfInterestsTomap('poi.json', map.groups.poi);
+
+    // Add lightning rods to map
+    await addLightningRodsToMap(map.groups.lightningRods);
 
     // Add the power grid to the map
     await addPowerGridTomap(map.groups.powergrid);
