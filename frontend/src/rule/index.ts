@@ -106,8 +106,8 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
         Rules.isNotInsideBoundaries(
             groups.lightningRods,
             3,
-            'Not protected from lighting',
-            'You are too far from a lighting rod. Maximum distance to rods is 90m.',
+            'Not protected from lightning',
+            'You are too far from a lightning rod. Maximum distance to rods is 90m.',
         ),
         // NOT NEEDED: Better to use the inside bounderies of groups.area
         // Rules.isNotInsideBoundaries(
