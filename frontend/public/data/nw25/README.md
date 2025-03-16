@@ -32,7 +32,6 @@ Features should either have `type: "norg"` or `type: "parking"`.
 ## lightning-rods.geojson
 
 Contains the placement of the rods (points).
-TODO: a rule to make sure placement is inside the covered zone.
 
 TODO:
 - soundzones
