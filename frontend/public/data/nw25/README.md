@@ -25,8 +25,14 @@ Fire roads are displayed in red, while minorroads are displayed in black.
 ## norg.geojson
 
 Contains immovable areas that have a predefined purpose, such as the parking lot, the gate etc.
+Features should either have `type: "norg"` or `type: "parking"`.
 
-> Note: current file is for 2024
+> Note: comes from the NorgStructures2024.geojson file
+
+## lightning-rods.geojson
+
+Contains the placement of the rods (points).
+TODO: a rule to make sure placement is inside the covered zone.
 
 TODO:
 - soundzones
