@@ -103,6 +103,12 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Outside placement areas.',
             'You are outside the main placement area (yellow border). Make sure you know what you are doing.',
         ),
+        Rules.isNotInsideBoundaries(
+            groups.lightningRods,
+            3,
+            'Not protected from lighting',
+            'You are too far from a lighting rod. Maximum distance to rods is 90m.',
+        ),
         // NOT NEEDED: Better to use the inside bounderies of groups.area
         // Rules.isNotInsideBoundaries(
         //     groups.oktocamp,

@@ -23,6 +23,10 @@ const checkEntityBoundaries = (
             // Loop through all features if it is a feature collection
             if (otherGeoJson.features) {
                 for (let i = 0; i < otherGeoJson.features.length; i++) {
+                    // Ignore points (they can't contain anything)
+                    if (Turf.getType(otherGeoJson.features[i]) === 'Point') {
+                        continue;
+                    }
                     if (Turf.booleanContains(otherGeoJson.features[i], entity.toGeoJSON())) {
                         return { triggered: shouldBeInside };
                     }
