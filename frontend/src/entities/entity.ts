@@ -83,6 +83,7 @@ export class MapEntity implements EntityDTO {
     public amplifiedSound: number;
     public color: string;
     public supressWarnings: boolean = false;
+    public soundZone: string;
 
     /** Calculated area needed for this map entity from the given information */
     public get calculatedAreaNeeded(): number {
@@ -186,6 +187,7 @@ export class MapEntity implements EntityDTO {
         }
         this.color = geoJson.properties.color ?? DefaultColor;
         this.supressWarnings = geoJson.properties.supressWarnings ?? false;
+        this.soundZone = geoJson.properties.soundZone;
 
         this.updateBufferedLayer();
     }
@@ -281,6 +283,7 @@ export class MapEntity implements EntityDTO {
         geoJson.properties.amplifiedSound = this.amplifiedSound;
         geoJson.properties.color = this.color;
         geoJson.properties.supressWarnings = this.supressWarnings;
+        geoJson.properties.soundZone = this.soundZone;
 
         return geoJson;
     }

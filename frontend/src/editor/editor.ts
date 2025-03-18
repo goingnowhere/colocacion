@@ -11,6 +11,7 @@ import 'leaflet.path.drag';
 import 'leaflet-search';
 import { EntityDifferences } from '../entities/entity';
 import { PopupContentFactory } from './popupContentFactory';
+import { getSoundZone } from '../utils/getSoundZone';
 
 /**
  * The Editor class keeps track of the user status regarding editing and
@@ -263,6 +264,11 @@ export class Editor {
         if (this.isAreaTooBig(entity.toGeoJSON())) {
             return;
         }
+
+        //@ts-ignore
+        const geoJson = entity.layer.toGeoJSON().features[0];
+        entity.soundZone = getSoundZone(geoJson, this._groups);
+
         // Update the entity with the response from the API
         const entityInResponse = await this._repository.updateEntity(entity);
 
@@ -288,6 +294,8 @@ export class Editor {
             this._map.removeLayer(layer);
             return;
         }
+
+        geoJson.properties.soundZone = getSoundZone(geoJson, this._groups);
 
         // Save it to the entity API
         const entityInResponse = await this._repository.createEntity(geoJson);
