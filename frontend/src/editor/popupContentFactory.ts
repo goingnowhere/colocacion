@@ -54,6 +54,8 @@ export class PopupContentFactory {
                                     <b style="text-align:right;">Power:</b> ${entityPowerNeed}
                                     </br>
                                     <b style="text-align:right;">Sound:</b> ${entitySoundAmp}
+                                    </br>
+                                    <b style="text-align:right;">Sound Zone:</b> ${entity.soundZone}
                                     </p>
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
                                         <b>${entity.area}</b> m² -
