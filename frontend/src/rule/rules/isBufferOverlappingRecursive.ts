@@ -3,6 +3,7 @@ import * as L from 'leaflet';
 import { MAX_CLUSTER_SIZE, FIRE_BUFFER_IN_METER } from '../../../SETTINGS';
 import { Severity, Rule, clusterCache, ruler } from '../index';
 import { compareLayers, getBBoxForCoords, fastIsOverlap } from './utils';
+import { FeatureCollection, Polygon } from 'geojson';
 
 const CHEAP_RULER_BUFFER: number = FIRE_BUFFER_IN_METER + 1; // We add a little extra to the buffer, to compensate for usign the approximation method from cheapruler
 
@@ -106,7 +107,7 @@ function _getTotalAreaOfOverlappingEntities(
                     //@ts-ignore
                     let buffer = Turf.buffer(layer.toGeoJSON(), FIRE_BUFFER_IN_METER, {
                         units: 'meters',
-                    }) as Turf.helpers.FeatureCollection<Turf.helpers.Polygon>;
+                    }) as FeatureCollection<Polygon>;
                     if (
                         Turf.booleanOverlap(buffer.features[0], otherLayerPolygon) ||
                         Turf.booleanContains(buffer.features[0], otherLayerPolygon)

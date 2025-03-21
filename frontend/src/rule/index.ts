@@ -4,6 +4,7 @@ import CheapRuler from 'cheap-ruler';
 import type { MapEntity } from '../entities/entity';
 import { ClusterCache } from '../entities/ClusterCache';
 import * as Rules from './rules';
+import { Feature, Geometry } from 'geojson';
 
 export const clusterCache = new ClusterCache(); // instantiate here and use it as a global cache when calculating clusters
 export const ruler = new CheapRuler(57.5, 'meters');
@@ -102,6 +103,12 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Outside placement areas.',
             'You are outside the main placement area (yellow border). Make sure you know what you are doing.',
         ),
+        Rules.isNotInsideBoundaries(
+            groups.lightningRods,
+            3,
+            'Not protected from lightning',
+            'You are too far from a lightning rod. Maximum distance to rods is 90m.',
+        ),
         // NOT NEEDED: Better to use the inside bounderies of groups.area
         // Rules.isNotInsideBoundaries(
         //     groups.oktocamp,
@@ -150,7 +157,7 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
 // Function not used?
 /** Utility function to calculate the ovelap between a geojson and layergroup */
 function _isGeoJsonOverlappingLayergroup(
-    geoJson: Turf.helpers.Feature<any, Turf.helpers.Properties> | Turf.helpers.Geometry,
+    geoJson: Feature | Geometry,
     layerGroup: L.GeoJSON,
 ): boolean {
     //NOTE: Only checks overlaps, not if its inside or covers completely

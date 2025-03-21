@@ -2,13 +2,16 @@ import L from 'leaflet';
 
 const iconsSize = 32;
 const iconAnchor = iconsSize * 0.5;
-const centeredIcon: any = L.Icon.extend({
-    options: {
-        iconSize: [iconsSize, iconsSize],
-        iconAnchor: [iconAnchor, iconAnchor],
-        popupAnchor: [0, -iconsSize * 0.25],
-    },
-});
+export class CenteredIcon extends L.Icon {
+    constructor(options: L.IconOptions) {
+        super({
+            iconSize: [iconsSize, iconsSize],
+            iconAnchor: [iconAnchor, iconAnchor],
+            popupAnchor: [0, -iconsSize * 0.25],
+            ...options,
+        });
+    }
+}
 
 export const addPointsOfInterestsTomap = async (filename: string, layerGroup: L.LayerGroup) => {
     let json = await (await fetch(`./data/nw25/poi/${filename}`)).json();
@@ -21,7 +24,7 @@ export const addPointsOfInterestsTomap = async (filename: string, layerGroup: L.
         const lat = place.geometry.coordinates[1];
 
         // Load the icon
-        if (!iconDict[category]) iconDict[category] = new centeredIcon({ iconUrl: './img/icons/' + category + '.png' });
+        if (!iconDict[category]) iconDict[category] = new CenteredIcon({ iconUrl: './img/icons/' + category + '.png' });
 
         // Add links
         if (link && description) {
