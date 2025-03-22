@@ -29,11 +29,17 @@ Features should either have `type: "norg"` or `type: "parking"`.
 
 > Note: comes from the NorgStructures2024.geojson file
 
+## poi/poi.json
+
+Contains points of interests such as toilets, emerency exits, etc.
+Their icon is mapped to their `type` property by `POI_ICON_TYPES` in `_addPOI.ts`.
+
+> Note: comes from the 2024_POI.geojson file
+
 ## lightning-rods.geojson
 
 Contains the placement of the rods (points).
 
 TODO:
 - soundzones
-- points of interest
 - ...
