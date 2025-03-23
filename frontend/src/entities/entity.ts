@@ -51,6 +51,16 @@ export const DangerLayerStyle: L.PathOptions = {
     weight: 5,
 };
 
+export class ContainerEntity {
+    public name: string;
+    public remarks: string;
+
+    constructor(name: string, remarks: string) {
+        this.name = DOMPurify.sanitize(name);
+        this.remarks = DOMPurify.sanitize(remarks);
+    }
+}
+
 /**
  * Represents the fields and data for single Map Entity and includes
  * methods both for persisting and updating it, and representing it on a map
@@ -83,6 +93,7 @@ export class MapEntity implements EntityDTO {
     public amplifiedSound: number;
     public color: string;
     public supressWarnings: boolean = false;
+    public containers: Array<ContainerEntity>;
 
     /** Calculated area needed for this map entity from the given information */
     public get calculatedAreaNeeded(): number {
@@ -142,6 +153,50 @@ export class MapEntity implements EntityDTO {
         return geoJson;
     }
 
+    private parseGeoJson(geoJson: any) {
+        // The geoJson can container two things:
+        // - A single feature if this is a barrio without containers
+        // - A feature collection if this is a barrio with containers
+        if (geoJson.type === 'Feature') {
+            return {
+                layer: new L.GeoJSON(geoJson, {
+                    pmIgnore: false,
+                    interactive: true,
+                    bubblingMouseEvents: false,
+                    snapIgnore: true,
+                    style: (/*feature*/) => this.GetDefaultLayerStyle(),
+                }),
+                properties: geoJson.properties,
+                containers: [],
+            };
+        } else if (geoJson.type === 'FeatureCollection') {
+            const barrioFeature = geoJson.features.find(f => f.properties.isContainer === undefined)[0];
+            const containerFeatures = geoJson.features.filter(f => f.properties.isContainer);
+            return {
+                layer: new L.GeoJSON(barrioFeature, {
+                    pmIgnore: false,
+                    interactive: true,
+                    bubblingMouseEvents: false,
+                    snapIgnore: true,
+                    style: (/*feature*/) => this.GetDefaultLayerStyle(),
+                }),
+                properties: barrioFeature.properties,
+                containers: containerFeatures.map(f => {
+                    return {
+                        layer: new L.GeoJSON(f, {
+                            pmIgnore: false,
+                            interactive: true,
+                            bubblingMouseEvents: false,
+                            snapIgnore: true,
+                            style: (/*feature*/) => this.GetDefaultLayerStyle(),
+                        }),
+                        properties: f.properties
+                    };
+                }),
+            };
+        }
+    }
+
     constructor(data: EntityDTO, rules: Array<Rule>) {
         this.id = data.id;
         this._rules = rules;
@@ -154,17 +209,10 @@ export class MapEntity implements EntityDTO {
         this._originalGeoJson = data.geoJson;
 
         // Extract the geoJson data from the DTO
-        const geoJson = JSON.parse(data.geoJson);
+        const geoJsonData = JSON.parse(data.geoJson);
+        const geoJson = this.parseGeoJson(geoJsonData);
 
-        // Create a leaflet layer
-        this.layer = new L.GeoJSON(geoJson, {
-            pmIgnore: false,
-            interactive: true,
-            bubblingMouseEvents: false,
-            snapIgnore: true,
-            style: (/*feature*/) => this.GetDefaultLayerStyle(),
-        });
-
+        this.layer = geoJson.layer;
         this.revisions = {};
 
         // Extract information fields from the geoJson
@@ -186,6 +234,8 @@ export class MapEntity implements EntityDTO {
         }
         this.color = geoJson.properties.color ?? DefaultColor;
         this.supressWarnings = geoJson.properties.supressWarnings ?? false;
+
+        this.containers = geoJson.containers.map(c => new ContainerEntity( c.properties.name, c.properties.remarks));
 
         this.updateBufferedLayer();
     }
