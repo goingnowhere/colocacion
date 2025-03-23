@@ -60,7 +60,7 @@ export const DangerLayerStyle: L.PathOptions = {
     weight: 5,
 };
 
-export class ContainerEntity {
+export class ShippingContainerEntity {
     public name: string;
     public layer: L.Layer & { pm?: any };
     public remarks: string;
@@ -93,7 +93,7 @@ export class ContainerEntity {
     }
 }
 
-// Sometimes leaflet's .toGeoJSON() method returns a feature collection event thought the layer is a single feature.
+// Sometimes leaflet's .toGeoJSON() method returns a feature collection even thought the layer is a single feature.
 // This little utility can be used to fix it up when we want to be sure.
 const _ensureSingleFeature = (featureOrCollection: Feature | FeatureCollection): Feature => {
     return featureOrCollection.type === 'Feature' ? featureOrCollection : featureOrCollection.features[0];
@@ -131,7 +131,7 @@ export class MapEntity implements EntityDTO {
     public amplifiedSound: number;
     public color: string;
     public supressWarnings: boolean = false;
-    public containers: Array<ContainerEntity>;
+    public containers: Array<ShippingContainerEntity>;
 
     /** Calculated area needed for this map entity from the given information */
     public get calculatedAreaNeeded(): number {
@@ -206,7 +206,7 @@ export class MapEntity implements EntityDTO {
             bubblingMouseEvents: false,
             snapIgnore: true,
             style: (/*feature*/) => this.GetDefaultLayerStyle(),
-        }),
+        });
 
         this.revisions = {};
 
@@ -230,7 +230,7 @@ export class MapEntity implements EntityDTO {
         this.color = barrioFeature.properties.color ?? DefaultColor;
         this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
 
-        this.containers = containerFeatures.map(containerFeature => new ContainerEntity(containerFeature));
+        this.containers = containerFeatures.map(containerFeature => new ShippingContainerEntity(containerFeature));
 
         this.updateBufferedLayer();
     }
