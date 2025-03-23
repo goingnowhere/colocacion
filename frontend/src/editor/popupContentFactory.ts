@@ -3,7 +3,7 @@ import { MapEntity, MapEntityRepository } from '../entities';
 import * as Buttons from './buttonsFactory';
 import { EntityDifferences } from '../entities/entity';
 import L from 'leaflet';
-import { SOUND_ZONE_COLORS } from '../utils/getSoundZone';
+import { SOUND_ZONE_COLORS } from '../utils/getCurrentSoundZone';
 
 export class PopupContentFactory {
     private _formatDate(
