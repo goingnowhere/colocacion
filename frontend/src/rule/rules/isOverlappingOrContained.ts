@@ -3,7 +3,7 @@ import { Severity, Rule } from '../index';
 
 export const isOverlappingOrContained = (layerGroup: any, severity: Severity, shortMsg: string, message: string) =>
     new Rule(severity, shortMsg, message, (entity) => {
-        let geoJson = entity.toGeoJSON();
+        let geoJson = entity.toGeoJSON().features[0];
 
         let overlap = false;
 
