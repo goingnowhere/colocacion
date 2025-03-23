@@ -3,6 +3,7 @@ import { MapEntity, MapEntityRepository } from '../entities';
 import * as Buttons from './buttonsFactory';
 import { EntityDifferences } from '../entities/entity';
 import L from 'leaflet';
+import { SOUND_ZONE_COLORS } from '../utils/getSoundZone';
 
 export class PopupContentFactory {
     private _formatDate(
@@ -40,6 +41,7 @@ export class PopupContentFactory {
             entity.amplifiedSound != -1
                 ? `${entity.amplifiedSound} Watts`
                 : 'Please set sound amplification! Set to 0 if you wont have speakers.';
+        const entitySoundZone = entity.soundZone || 'Please set sound zone!';
 
         let descriptionSanitized = DOMPurify.sanitize(entityDescription);
         // URLs starting with http://, https://, or ftp://
@@ -55,7 +57,7 @@ export class PopupContentFactory {
                                     </br>
                                     <b style="text-align:right;">Sound:</b> ${entitySoundAmp}
                                     </br>
-                                    <b style="text-align:right;">Sound Zone:</b> ${entity.soundZone}
+                                    <b style="text-align:right;">Sound Zone:</b> ${entitySoundZone}
                                     </p>
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
                                         <b>${entity.area}</b> m² -
@@ -296,6 +298,31 @@ export class PopupContentFactory {
             updateOnScreenDisplay(entity);
         };
         content.appendChild(soundField);
+
+        content.appendChild(document.createElement('br'));
+        content.appendChild(document.createElement('b')).innerHTML = 'Sound zone: ';
+
+        const soundZoneField = document.createElement('select');
+        soundZoneField.style.width = '5em';
+        soundZoneField.style.fontWeight = 'normal';
+        soundZoneField.title =
+            'Check soundguide layer to see sound zone locations';
+        soundZoneField.style.marginBottom = '7px';
+        soundZoneField.style.marginLeft = '140px';
+        SOUND_ZONE_COLORS.forEach((color) => {
+            const option = document.createElement('option');
+            option.value = color;
+            option.text = color;
+            soundZoneField.appendChild(option);
+        })
+        soundZoneField.value = String(entity.soundZone);
+        soundZoneField.oninput = () => {
+            //@ts-ignore
+            entity.soundZone = soundZoneField.value;
+            refreshEntity(entity);
+            updateOnScreenDisplay(entity);
+        };
+        content.appendChild(soundZoneField);
 
         content.appendChild(document.createElement('p'));
 
