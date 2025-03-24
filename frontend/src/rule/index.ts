@@ -156,10 +156,7 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
 
 // Function not used?
 /** Utility function to calculate the ovelap between a geojson and layergroup */
-function _isGeoJsonOverlappingLayergroup(
-    geoJson: Feature | Geometry,
-    layerGroup: L.GeoJSON,
-): boolean {
+function _isGeoJsonOverlappingLayergroup(geoJson: Feature | Geometry, layerGroup: L.GeoJSON): boolean {
     //NOTE: Only checks overlaps, not if its inside or covers completely
 
     let overlap = false;

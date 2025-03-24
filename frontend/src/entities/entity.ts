@@ -87,8 +87,8 @@ export class ShippingContainerEntity {
                 ...feature.properties,
                 isContainer: true,
                 name: DOMPurify.sanitize(this.name),
-                remarks: DOMPurify.sanitize(this.remarks)
-            }
+                remarks: DOMPurify.sanitize(this.remarks),
+            };
         }
         return feature;
     }
@@ -248,7 +248,7 @@ export class MapEntity implements EntityDTO {
         this.color = barrioFeature.properties.color ?? DefaultColor;
         this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
 
-        this.containers = containerFeatures.map(containerFeature => new ShippingContainerEntity(containerFeature));
+        this.containers = containerFeatures.map((containerFeature) => new ShippingContainerEntity(containerFeature));
 
         this.updateBufferedLayer();
     }
@@ -340,7 +340,7 @@ export class MapEntity implements EntityDTO {
         if (withEntityProperties) {
             barrioFeature.properties = {
                 ...barrioFeature.properties,
-                isContainer:false,
+                isContainer: false,
                 name: DOMPurify.sanitize(this.name).substring(0, 100),
                 description: DOMPurify.sanitize(this.description).substring(0, 1000),
                 contactInfo: DOMPurify.sanitize(this.contactInfo),
@@ -350,13 +350,13 @@ export class MapEntity implements EntityDTO {
                 powerNeed: this.powerNeed,
                 amplifiedSound: this.amplifiedSound,
                 color: this.color,
-                supressWarnings: this.supressWarnings
+                supressWarnings: this.supressWarnings,
             };
         }
         geoJson.features.push(barrioFeature);
 
         // Add all the shipping containers, in the same order as they were loaded
-        geoJson.features.push(... this.containers.map(container => container.toGeoJSON(withEntityProperties)));
+        geoJson.features.push(...this.containers.map((container) => container.toGeoJSON(withEntityProperties)));
 
         return geoJson;
     }
