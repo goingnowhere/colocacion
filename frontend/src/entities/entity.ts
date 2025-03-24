@@ -105,16 +105,27 @@ const _ensureSingleFeature = (featureOrCollection: Feature | FeatureCollection):
  * - A single feature (this is the old data format before shipping containers were added)
  * - A feature collection containing at least one feature that is not a container (therefore it's the barrio limits)
  */
-export function getBarrioFeature(mapEntityGeoJson: FeatureCollection | Feature) {
+export function normalizeMapEntityGeoJson(mapEntityGeoJson: Feature | FeatureCollection): FeatureCollection {
     if (mapEntityGeoJson.type === 'Feature') {
-        return mapEntityGeoJson;
+        return {
+            type: 'FeatureCollection',
+            features: [mapEntityGeoJson],
+        };
     } else if (mapEntityGeoJson.type === 'FeatureCollection') {
-        return mapEntityGeoJson.features.find((f) => f.properties.isContainer !== true);
+        return mapEntityGeoJson;
     } else {
         throw new InvalidMapEntityGeoJSONError(
             "A MapEntity's GeoJSON should be either a Feature or a FeatureCollection",
         );
     }
+}
+
+export function getBarrioFeature(mapEntityGeoJson: FeatureCollection): Feature {
+    return mapEntityGeoJson.features.find((f) => f.properties.isContainer !== true);
+}
+
+export function getContainersFeatures(mapEntityGeoJson: FeatureCollection): Feature[] {
+    return mapEntityGeoJson.features.filter((f) => f.properties.isContainer === true);
 }
 
 /**
@@ -203,20 +214,10 @@ export class MapEntity implements EntityDTO {
 
         // Extract the geoJson data from the DTO
         let geoJson = JSON.parse(data.geoJson);
-
-        // The geoJson can have two formats
-        // - A single feature (this is the old data format before shipping containers were added)
-        // - A feature collection
-        // Normalize to the feature collection format, until we can reset the data and drop this code
-        if (geoJson.type === 'Feature') {
-            geoJson = {
-                type: 'FeatureCollection',
-                features: [geoJson],
-            };
-        }
+        geoJson = normalizeMapEntityGeoJson(geoJson);
 
         const barrioFeature = getBarrioFeature(geoJson);
-        const containerFeatures = geoJson.features.filter((f) => f.properties.isContainer === true);
+        const containerFeatures = getContainersFeatures(geoJson);
 
         this.layer = new L.GeoJSON(barrioFeature, {
             pmIgnore: false,
