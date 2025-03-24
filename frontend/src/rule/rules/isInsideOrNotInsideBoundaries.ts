@@ -27,12 +27,17 @@ const checkEntityBoundaries = (
                     if (Turf.getType(otherGeoJson.features[i]) === 'Point') {
                         continue;
                     }
-                    if (Turf.booleanContains(otherGeoJson.features[i], entity.toGeoJSON())) {
+
+                    const barrioFeature = entity.toGeoJSON().features[0];
+                    if (Turf.booleanContains(otherGeoJson.features[i], barrioFeature)) {
                         return { triggered: shouldBeInside };
                     }
                 }
-            } else if (Turf.booleanContains(otherGeoJson, entity.toGeoJSON())) {
-                return { triggered: shouldBeInside };
+            } else {
+                const barrioFeature = entity.toGeoJSON().features[0];
+                if (Turf.booleanContains(otherGeoJson, barrioFeature)) {
+                    return { triggered: shouldBeInside };
+                }
             }
         }
 
