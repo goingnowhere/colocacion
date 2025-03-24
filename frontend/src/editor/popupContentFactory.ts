@@ -305,8 +305,7 @@ export class PopupContentFactory {
         const soundZoneField = document.createElement('select');
         soundZoneField.style.width = '5em';
         soundZoneField.style.fontWeight = 'normal';
-        soundZoneField.title =
-            'Check soundguide layer to see sound zone locations';
+        soundZoneField.title = 'Check soundguide layer to see sound zone locations';
         soundZoneField.style.marginBottom = '7px';
         soundZoneField.style.marginLeft = '140px';
         SOUND_ZONE_COLORS.forEach((color) => {
@@ -314,7 +313,7 @@ export class PopupContentFactory {
             option.value = color;
             option.text = color;
             soundZoneField.appendChild(option);
-        })
+        });
         soundZoneField.value = String(entity.soundZone);
         soundZoneField.oninput = () => {
             //@ts-ignore
