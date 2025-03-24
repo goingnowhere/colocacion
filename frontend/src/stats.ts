@@ -1,6 +1,7 @@
 import { TabulatorFull } from 'tabulator-tables';
 import ExcelJS from 'exceljs';
 import { REPOSITORY_URL } from '../SETTINGS';
+import { getBarrioFeature, getContainersFeatures, normalizeMapEntityGeoJson } from './entities/entity';
 
 /** The URL to the API */
 const ENTITIES_URL = REPOSITORY_URL + '/api/v1/mapentities';
@@ -27,6 +28,7 @@ const COLUMNS: Array<{ title: String; field: keyof Entity; [key: string]: any }>
     { title: 'Contact Info', field: 'contactInfo' },
     { title: 'Nr of People', field: 'nrOfPeople' },
     { title: 'Nr of Vechiles', field: 'nrOfVechiles' },
+    { title: 'Nr of Containers', field: 'nrOfContainers' },
     { title: 'Color', field: 'color', formatter: 'color' },
     { title: 'Additional Square meters (m2)', field: 'additionalSqm' },
     { title: 'Amplified Sound (watts)', field: 'amplifiedSound' },
@@ -54,6 +56,7 @@ type Entity = {
     description: string;
     nrOfPeople: number;
     nrOfVechiles: number;
+    nrOfContainers: number;
     powerNeed: number;
     revision: number;
     supressWarnings: number;
@@ -98,7 +101,9 @@ export const createStats = async () => {
     };
 
     for (const entry of entries) {
-        const { properties } = JSON.parse(entry.geoJson);
+        const geoJSON = normalizeMapEntityGeoJson(JSON.parse(entry.geoJson));
+        const { properties } = getBarrioFeature(geoJSON);
+        const containers = getContainersFeatures(geoJSON);
         const entity: Entity = {
             id: Number(entry.id),
             name: String(properties.name),
@@ -112,6 +117,7 @@ export const createStats = async () => {
             description: String(properties.description),
             nrOfPeople: Number(properties.nrOfPeople),
             nrOfVechiles: Number(properties.nrOfVechiles),
+            nrOfContainers: Number(containers.length),
             powerNeed: Number(properties.powerNeed),
             revision: Number(entry.revision),
             supressWarnings: Number(properties.supressWarnings),
