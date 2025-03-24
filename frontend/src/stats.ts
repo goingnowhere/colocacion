@@ -1,6 +1,7 @@
 import { TabulatorFull } from 'tabulator-tables';
 import ExcelJS from 'exceljs';
 import { REPOSITORY_URL } from '../SETTINGS';
+import { getBarrioFeature } from './entities/entity';
 
 /** The URL to the API */
 const ENTITIES_URL = REPOSITORY_URL + '/api/v1/mapentities';
@@ -98,7 +99,8 @@ export const createStats = async () => {
     };
 
     for (const entry of entries) {
-        const { properties } = JSON.parse(entry.geoJson);
+        const geoJSON = JSON.parse(entry.geoJson)
+        const { properties } = getBarrioFeature(geoJSON);
         const entity: Entity = {
             id: Number(entry.id),
             name: String(properties.name),

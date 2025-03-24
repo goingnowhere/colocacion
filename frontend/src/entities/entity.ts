@@ -4,6 +4,7 @@ import * as Turf from '@turf/turf';
 import type { Rule } from '../rule';
 import DOMPurify from 'dompurify';
 import { GeoJSON, Feature, FeatureCollection } from 'geojson';
+import { InvalidMapEntityGeoJSONError } from './errors';
 
 // For some reason leaflet doesn't export the type of this function, so
 // let's patch it here
@@ -97,6 +98,23 @@ export class ShippingContainerEntity {
 // This little utility can be used to fix it up when we want to be sure.
 const _ensureSingleFeature = (featureOrCollection: Feature | FeatureCollection): Feature => {
     return featureOrCollection.type === 'Feature' ? featureOrCollection : featureOrCollection.features[0];
+};
+
+/**
+ * A MapEntity's GeoJSON can have two formats:
+ * - A single feature (this is the old data format before shipping containers were added)
+ * - A feature collection containing at least one feature that is not a container (therefore it's the barrio limits)
+ */
+export function getBarrioFeature(mapEntityGeoJson: FeatureCollection | Feature) {
+    if (mapEntityGeoJson.type === 'Feature') {
+        return mapEntityGeoJson;
+    } else if (mapEntityGeoJson.type === 'FeatureCollection') {
+        return mapEntityGeoJson.features.find((f) => f.properties.isContainer !== true);
+    } else {
+        throw new InvalidMapEntityGeoJSONError(
+            "A MapEntity's GeoJSON should be either a Feature or a FeatureCollection",
+        );
+    }
 }
 
 /**
@@ -194,11 +212,11 @@ export class MapEntity implements EntityDTO {
             geoJson = {
                 type: 'FeatureCollection',
                 features: [geoJson],
-            }
+            };
         }
 
-        const barrioFeature = geoJson.features.find(f => f.properties.isContainer !== true);
-        const containerFeatures = geoJson.features.filter(f => f.properties.isContainer === true);
+        const barrioFeature = getBarrioFeature(geoJson);
+        const containerFeatures = geoJson.features.filter((f) => f.properties.isContainer === true);
 
         this.layer = new L.GeoJSON(barrioFeature, {
             pmIgnore: false,
