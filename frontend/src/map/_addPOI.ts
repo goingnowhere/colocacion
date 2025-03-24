@@ -13,18 +13,26 @@ export class CenteredIcon extends L.Icon {
     }
 }
 
+// Map the POI types with corresponding icons
+const POI_ICON_TYPES = {
+    'meeting point': 'meetuppoint',
+    'emergency exit': 'emergencyexit',
+    'red cross': 'ambulance',
+    toilet: 'toilet',
+    toilets: 'toilet',
+} as const;
+
 export const addPointsOfInterestsTomap = async (filename: string, layerGroup: L.LayerGroup) => {
     let json = await (await fetch(`./data/nw25/poi/${filename}`)).json();
-    let iconDict = {};
 
     for (let place of json['features']) {
-        let { name, description, category, link } = place.properties;
+        let { name, description, type, link } = place.properties;
 
         const lng = place.geometry.coordinates[0];
         const lat = place.geometry.coordinates[1];
 
         // Load the icon
-        if (!iconDict[category]) iconDict[category] = new CenteredIcon({ iconUrl: './img/icons/' + category + '.png' });
+        const icon = new CenteredIcon({ iconUrl: './img/icons/' + (POI_ICON_TYPES[type] ?? type) + '.png' });
 
         // Add links
         if (link && description) {
@@ -33,7 +41,12 @@ export const addPointsOfInterestsTomap = async (filename: string, layerGroup: L.
         }
 
         // Add the marker
-        const content = `<h3>${name}</h3> <p>${description}</p>`;
-        L.marker([lat, lng], { icon: iconDict[category] }).addTo(layerGroup).bindPopup(content);
+        const marker = L.marker([lat, lng], { icon }).addTo(layerGroup);
+
+        // Add a popup with the info if present
+        if (name) {
+            const content = `<h3>${name}</h3> <p>${description}</p>`;
+            marker.bindPopup(content);
+        }
     }
 };
