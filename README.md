@@ -13,6 +13,7 @@ This is essentially a client-side web app, using [Leaflet](https://leafletjs.com
 It's source code lives in the `frontend` directory.
 
 The `backend` consists of a light API to create, edit or remove `MapEntities`, which are persisted in a SQLite databse.
+Each `MapEntity` is contains either a GeoJSON Feature representing a barrios' limits, or a GeoJSON FeatureCollection with one feature as its limits and other features representing objects that belong to the camp, such as containers.
 
 All base data is commited as GeoJSON files (for vector tiles) or images (for raster tiles) in `frontend/public/data`.
 The rules that should be check to place a `MapEntity` are implemented in `frontend/src/rule`.

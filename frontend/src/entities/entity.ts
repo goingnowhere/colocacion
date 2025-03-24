@@ -3,6 +3,16 @@ import '@geoman-io/leaflet-geoman-free';
 import * as Turf from '@turf/turf';
 import type { Rule } from '../rule';
 import DOMPurify from 'dompurify';
+import { GeoJSON, Feature, FeatureCollection } from 'geojson';
+import { InvalidMapEntityGeoJSONError } from './errors';
+
+// For some reason leaflet doesn't export the type of this function, so
+// let's patch it here
+declare module 'leaflet' {
+    interface Layer {
+        toGeoJSON(): GeoJSON.Feature;
+    }
+}
 
 /** The representation of a Map Entity in the API */
 export interface EntityDTO {
@@ -51,6 +61,73 @@ export const DangerLayerStyle: L.PathOptions = {
     weight: 5,
 };
 
+export class ShippingContainerEntity {
+    public name: string;
+    public layer: L.Layer & { pm?: any };
+    public remarks: string;
+    public readonly isContainer = true;
+
+    constructor(feature: Feature) {
+        this.layer = new L.GeoJSON(feature, {
+            pmIgnore: false,
+            interactive: true,
+            bubblingMouseEvents: false,
+            snapIgnore: true,
+            style: DefaultLayerStyle,
+        });
+        this.name = DOMPurify.sanitize(feature.properties.name);
+        this.remarks = DOMPurify.sanitize(feature.properties.remarks);
+    }
+
+    toGeoJSON(withEntityProperties: boolean = true): Feature {
+        const feature: Feature = _ensureSingleFeature(this.layer.toGeoJSON());
+        feature.properties = feature.properties ?? {};
+        if (withEntityProperties) {
+            feature.properties = {
+                ...feature.properties,
+                isContainer: true,
+                name: DOMPurify.sanitize(this.name),
+                remarks: DOMPurify.sanitize(this.remarks),
+            };
+        }
+        return feature;
+    }
+}
+
+// Sometimes leaflet's .toGeoJSON() method returns a feature collection even thought the layer is a single feature.
+// This little utility can be used to fix it up when we want to be sure.
+const _ensureSingleFeature = (featureOrCollection: Feature | FeatureCollection): Feature => {
+    return featureOrCollection.type === 'Feature' ? featureOrCollection : featureOrCollection.features[0];
+};
+
+/**
+ * A MapEntity's GeoJSON can have two formats:
+ * - A single feature (this is the old data format before shipping containers were added)
+ * - A feature collection containing at least one feature that is not a container (therefore it's the barrio limits)
+ */
+export function normalizeMapEntityGeoJson(mapEntityGeoJson: Feature | FeatureCollection): FeatureCollection {
+    if (mapEntityGeoJson.type === 'Feature') {
+        return {
+            type: 'FeatureCollection',
+            features: [mapEntityGeoJson],
+        };
+    } else if (mapEntityGeoJson.type === 'FeatureCollection') {
+        return mapEntityGeoJson;
+    } else {
+        throw new InvalidMapEntityGeoJSONError(
+            "A MapEntity's GeoJSON should be either a Feature or a FeatureCollection",
+        );
+    }
+}
+
+export function getBarrioFeature(mapEntityGeoJson: FeatureCollection): Feature {
+    return mapEntityGeoJson.features.find((f) => f.properties.isContainer !== true);
+}
+
+export function getContainersFeatures(mapEntityGeoJson: FeatureCollection): Feature[] {
+    return mapEntityGeoJson.features.filter((f) => f.properties.isContainer === true);
+}
+
 /**
  * Represents the fields and data for single Map Entity and includes
  * methods both for persisting and updating it, and representing it on a map
@@ -83,6 +160,8 @@ export class MapEntity implements EntityDTO {
     public amplifiedSound: number;
     public color: string;
     public supressWarnings: boolean = false;
+    public soundZone: string;
+    public containers: Array<ShippingContainerEntity>;
 
     /** Calculated area needed for this map entity from the given information */
     public get calculatedAreaNeeded(): number {
@@ -120,26 +199,7 @@ export class MapEntity implements EntityDTO {
 
     /** Calculated area from the leaflet layer */
     public get area(): number {
-        return Math.round(Turf.area(this.calculateGeoJson()));
-    }
-
-    /** The GeoJSON representation of this entity as a string */
-    public get geoJson(): string {
-        return JSON.stringify(this.toGeoJSON());
-    }
-
-    /** Extracts the GeoJson from the internal Leaflet layer to make sure its up-to-date */
-    private calculateGeoJson() {
-        //@ts-ignore
-        let geoJson = this.layer.toGeoJSON();
-
-        // Make sure that its a single features and not a collection, as Geoman
-        // sometimes mess it up
-        if (geoJson.features && geoJson.features[0]) {
-            geoJson = geoJson.features[0];
-        }
-
-        return geoJson;
+        return Math.round(Turf.area(this.layer.toGeoJSON()));
     }
 
     constructor(data: EntityDTO, rules: Array<Rule>) {
@@ -154,10 +214,13 @@ export class MapEntity implements EntityDTO {
         this._originalGeoJson = data.geoJson;
 
         // Extract the geoJson data from the DTO
-        const geoJson = JSON.parse(data.geoJson);
+        let geoJson = JSON.parse(data.geoJson);
+        geoJson = normalizeMapEntityGeoJson(geoJson);
 
-        // Create a leaflet layer
-        this.layer = new L.GeoJSON(geoJson, {
+        const barrioFeature = getBarrioFeature(geoJson);
+        const containerFeatures = getContainersFeatures(geoJson);
+
+        this.layer = new L.GeoJSON(barrioFeature, {
             pmIgnore: false,
             interactive: true,
             bubblingMouseEvents: false,
@@ -168,24 +231,27 @@ export class MapEntity implements EntityDTO {
         this.revisions = {};
 
         // Extract information fields from the geoJson
-        this.name = DOMPurify.sanitize(geoJson.properties.name);
-        this.contactInfo = DOMPurify.sanitize(geoJson.properties.contactInfo) ?? '';
-        this.description = DOMPurify.sanitize(geoJson.properties.description) ?? '';
-        this.nrOfPeople = geoJson.properties.nrOfPeople ?? 0;
-        this.nrOfVehicles = geoJson.properties.nrOfVechiles ?? 0;
-        this.additionalSqm = geoJson.properties.additionalSqm ?? 0;
-        if (Number.isNaN(Number(geoJson.properties.powerNeed))) {
+        this.name = DOMPurify.sanitize(barrioFeature.properties.name);
+        this.contactInfo = DOMPurify.sanitize(barrioFeature.properties.contactInfo) ?? '';
+        this.description = DOMPurify.sanitize(barrioFeature.properties.description) ?? '';
+        this.nrOfPeople = barrioFeature.properties.nrOfPeople ?? 0;
+        this.nrOfVehicles = barrioFeature.properties.nrOfVechiles ?? 0;
+        this.additionalSqm = barrioFeature.properties.additionalSqm ?? 0;
+        if (Number.isNaN(Number(barrioFeature.properties.powerNeed))) {
             this.powerNeed = -1;
         } else {
-            this.powerNeed = Number(geoJson.properties.powerNeed);
+            this.powerNeed = Number(barrioFeature.properties.powerNeed);
         }
-        if (Number.isNaN(Number(geoJson.properties.amplifiedSound))) {
+        if (Number.isNaN(Number(barrioFeature.properties.amplifiedSound))) {
             this.amplifiedSound = -1;
         } else {
-            this.amplifiedSound = Number(geoJson.properties.amplifiedSound);
+            this.amplifiedSound = Number(barrioFeature.properties.amplifiedSound);
         }
-        this.color = geoJson.properties.color ?? DefaultColor;
-        this.supressWarnings = geoJson.properties.supressWarnings ?? false;
+        this.color = barrioFeature.properties.color ?? DefaultColor;
+        this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
+        this.soundZone = barrioFeature.properties.soundZone;
+
+        this.containers = containerFeatures.map((containerFeature) => new ShippingContainerEntity(containerFeature));
 
         this.updateBufferedLayer();
     }
@@ -262,27 +328,46 @@ export class MapEntity implements EntityDTO {
         }
     }
 
-    /** Converts a the current map entity data represented as GeoJSON */
-    public toGeoJSON() {
-        // Get the up-to-date geo json data from the layer
-        const geoJson = this.calculateGeoJson();
+    /**
+     * Converts the current map entity data represented as GeoJSON
+     * Pass withEntityProperties = false if you only need the geometries for calculations
+     */
+    public toGeoJSON(withEntityProperties: boolean = true): FeatureCollection {
+        const geoJson: FeatureCollection = {
+            type: 'FeatureCollection',
+            features: [],
+        };
 
-        // Make sure that properties exist
-        geoJson.properties = geoJson.properties || {};
+        // Add the main barrio perimeter feature, always as the first one
+        const barrioFeature = _ensureSingleFeature(this.layer.toGeoJSON());
+        if (withEntityProperties) {
+            barrioFeature.properties = {
+                ...barrioFeature.properties,
+                isContainer: false,
+                name: DOMPurify.sanitize(this.name).substring(0, 100),
+                description: DOMPurify.sanitize(this.description).substring(0, 1000),
+                contactInfo: DOMPurify.sanitize(this.contactInfo),
+                nrOfPeople: this.nrOfPeople,
+                nrOfVechiles: this.nrOfVehicles,
+                additionalSqm: this.additionalSqm,
+                powerNeed: this.powerNeed,
+                amplifiedSound: this.amplifiedSound,
+                color: this.color,
+                supressWarnings: this.supressWarnings,
+                soundZone: this.soundZone,
+            };
+        }
+        geoJson.features.push(barrioFeature);
 
-        // Add all information fields as properties
-        geoJson.properties.name = DOMPurify.sanitize(this.name).substring(0, 100);
-        geoJson.properties.description = DOMPurify.sanitize(this.description).substring(0, 1000);
-        geoJson.properties.contactInfo = DOMPurify.sanitize(this.contactInfo);
-        geoJson.properties.nrOfPeople = this.nrOfPeople;
-        geoJson.properties.nrOfVechiles = this.nrOfVehicles;
-        geoJson.properties.additionalSqm = this.additionalSqm;
-        geoJson.properties.powerNeed = this.powerNeed;
-        geoJson.properties.amplifiedSound = this.amplifiedSound;
-        geoJson.properties.color = this.color;
-        geoJson.properties.supressWarnings = this.supressWarnings;
+        // Add all the shipping containers, in the same order as they were loaded
+        geoJson.features.push(...this.containers.map((container) => container.toGeoJSON(withEntityProperties)));
 
         return geoJson;
+    }
+
+    /** The GeoJSON representation of this entity as a string, including all properties */
+    public get geoJson(): string {
+        return JSON.stringify(this.toGeoJSON(true));
     }
 
     /** Returns true if the geo-json of this map entity has been modified since last saved */

@@ -151,15 +151,13 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'In the western meadow',
             "You're in the western meadow, please be extra careful of keeping the land in good condition and do not put your overnight camp here unless necessary, public dreams are prefered",
         ),
+        Rules.isOutsideSoundZone(groups),
     ];
 }
 
 // Function not used?
 /** Utility function to calculate the ovelap between a geojson and layergroup */
-function _isGeoJsonOverlappingLayergroup(
-    geoJson: Feature | Geometry,
-    layerGroup: L.GeoJSON,
-): boolean {
+function _isGeoJsonOverlappingLayergroup(geoJson: Feature | Geometry, layerGroup: L.GeoJSON): boolean {
     //NOTE: Only checks overlaps, not if its inside or covers completely
 
     let overlap = false;
