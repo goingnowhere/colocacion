@@ -263,6 +263,7 @@ export class Editor {
         if (this.isAreaTooBig(entity.toGeoJSON())) {
             return;
         }
+
         // Update the entity with the response from the API
         const entityInResponse = await this._repository.updateEntity(entity);
 

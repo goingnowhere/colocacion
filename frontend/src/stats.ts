@@ -33,6 +33,7 @@ const COLUMNS: Array<{ title: String; field: keyof Entity; [key: string]: any }>
     { title: 'Additional Square meters (m2)', field: 'additionalSqm' },
     { title: 'Amplified Sound (watts)', field: 'amplifiedSound' },
     { title: 'Power need (watts)', field: 'powerNeed' },
+    { title: 'Sound Zone', field: 'soundZone', formatter: 'color' },
     {
         title: 'Description',
         field: 'description',
@@ -60,6 +61,7 @@ type Entity = {
     powerNeed: number;
     revision: number;
     supressWarnings: number;
+    soundZone: string;
 };
 
 const createRowFromEntity = (row: Entity) => {
@@ -121,6 +123,7 @@ export const createStats = async () => {
             powerNeed: Number(properties.powerNeed),
             revision: Number(entry.revision),
             supressWarnings: Number(properties.supressWarnings),
+            soundZone: String(properties.soundZone),
         };
         stats.totalNrOfPeople.value += +entity.nrOfPeople;
         stats.totalNrOfVechiles.value += entity.nrOfVechiles;

@@ -160,6 +160,7 @@ export class MapEntity implements EntityDTO {
     public amplifiedSound: number;
     public color: string;
     public supressWarnings: boolean = false;
+    public soundZone: string;
     public containers: Array<ShippingContainerEntity>;
 
     /** Calculated area needed for this map entity from the given information */
@@ -248,6 +249,7 @@ export class MapEntity implements EntityDTO {
         }
         this.color = barrioFeature.properties.color ?? DefaultColor;
         this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
+        this.soundZone = barrioFeature.properties.soundZone;
 
         this.containers = containerFeatures.map((containerFeature) => new ShippingContainerEntity(containerFeature));
 
@@ -352,6 +354,7 @@ export class MapEntity implements EntityDTO {
                 amplifiedSound: this.amplifiedSound,
                 color: this.color,
                 supressWarnings: this.supressWarnings,
+                soundZone: this.soundZone,
             };
         }
         geoJson.features.push(barrioFeature);

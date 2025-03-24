@@ -34,6 +34,13 @@ Features should either have `type: "norg"` or `type: "parking"`.
 Contains the placement of the rods (points).
 
 TODO:
-- soundzones
 - points of interest
 - ...
+
+## soundguide.json
+
+The sound zones.
+Features should have the property `type: "<color>soundzone"`.
+Colors: blue, green, yellow, orange, red.
+
+> Note: current file is just a placeholder
