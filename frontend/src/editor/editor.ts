@@ -797,7 +797,7 @@ export class Editor {
         //so that the correct buttons are shown
         this.setPopup('info', this._selected);
 
-        if (this._isEditMode == false && this._mode != 'selected') {
+        if (this._isEditMode == false) {
             this.setMode('none');
         }
 
