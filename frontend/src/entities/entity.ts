@@ -157,7 +157,6 @@ export class MapEntity implements EntityDTO {
     public nrOfVehicles: number;
     public additionalSqm: number;
     public powerNeed: number;
-    public amplifiedSound: number;
     public color: string;
     public supressWarnings: boolean = false;
     public soundZone: string;
@@ -242,11 +241,6 @@ export class MapEntity implements EntityDTO {
         } else {
             this.powerNeed = Number(barrioFeature.properties.powerNeed);
         }
-        if (Number.isNaN(Number(barrioFeature.properties.amplifiedSound))) {
-            this.amplifiedSound = -1;
-        } else {
-            this.amplifiedSound = Number(barrioFeature.properties.amplifiedSound);
-        }
         this.color = barrioFeature.properties.color ?? DefaultColor;
         this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
         this.soundZone = barrioFeature.properties.soundZone;
@@ -291,9 +285,9 @@ export class MapEntity implements EntityDTO {
             this.layer.setStyle({ color: color, fillColor: color, fillOpacity: 0.3, weight: 1 });
         } else if (mode == 'sound') {
             let color = Colors.Green;
-            if (!this.amplifiedSound) color = Colors.LightGrey;
-            else if (this.amplifiedSound > 2000) color = Colors.Red;
-            else if (this.amplifiedSound > 120) color = Colors.Orange;
+            // if (!this.amplifiedSound) color = Colors.LightGrey;
+            // else if (this.amplifiedSound > 2000) color = Colors.Red;
+            // else if (this.amplifiedSound > 120) color = Colors.Orange;
             //@ts-ignore
             this.layer.setStyle({ color: color, fillColor: color, fillOpacity: 0.3, weight: 1 });
         }
@@ -351,7 +345,6 @@ export class MapEntity implements EntityDTO {
                 nrOfVechiles: this.nrOfVehicles,
                 additionalSqm: this.additionalSqm,
                 powerNeed: this.powerNeed,
-                amplifiedSound: this.amplifiedSound,
                 color: this.color,
                 supressWarnings: this.supressWarnings,
                 soundZone: this.soundZone,

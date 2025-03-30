@@ -11,7 +11,6 @@ export const hasMissingFields = () =>
                     !entity.name ||
                     !entity.contactInfo ||
                     entity.powerNeed === -1 ||
-                    entity.amplifiedSound === -1 ||
                     !entity.soundZone,
             };
         },

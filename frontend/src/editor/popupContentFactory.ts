@@ -37,10 +37,6 @@ export class PopupContentFactory {
             entity.powerNeed != -1
                 ? `${entity.powerNeed} Watts`
                 : 'Please state your power need! Set to 0 if you will not use electricity.';
-        const entitySoundAmp =
-            entity.amplifiedSound != -1
-                ? `${entity.amplifiedSound} Watts`
-                : 'Please set sound amplification! Set to 0 if you wont have speakers.';
         const entitySoundZone = entity.soundZone || 'Please set sound zone!';
 
         let descriptionSanitized = DOMPurify.sanitize(entityDescription);
@@ -54,8 +50,6 @@ export class PopupContentFactory {
                                     <b>Contact:</b> ${DOMPurify.sanitize(entityContactInfo)}
                                     </br>
                                     <b style="text-align:right;">Power:</b> ${entityPowerNeed}
-                                    </br>
-                                    <b style="text-align:right;">Sound:</b> ${entitySoundAmp}
                                     </br>
                                     <b style="text-align:right;">Sound Zone:</b> ${entitySoundZone}
                                     </p>
@@ -277,27 +271,6 @@ export class PopupContentFactory {
             updateOnScreenDisplay(entity);
         };
         content.appendChild(powerField);
-
-        content.appendChild(document.createElement('br'));
-        content.appendChild(document.createElement('b')).innerHTML = 'Sound amplification (Watts) ';
-
-        const soundField = document.createElement('input');
-        soundField.style.width = '5em';
-        soundField.title =
-            'If over 100W then you are considered a sound camp.\nPlease get in contact with the sound lead.';
-        soundField.style.marginBottom = '7px';
-        soundField.style.marginLeft = '60px';
-        soundField.type = 'number';
-        soundField.value = String(entity.amplifiedSound);
-        soundField.min = '0';
-        soundField.placeholder = '?';
-        soundField.oninput = () => {
-            //@ts-ignore
-            entity.amplifiedSound = soundField.value;
-            refreshEntity(entity);
-            updateOnScreenDisplay(entity);
-        };
-        content.appendChild(soundField);
 
         content.appendChild(document.createElement('br'));
         content.appendChild(document.createElement('b')).innerHTML = 'Sound zone: ';
@@ -551,7 +524,6 @@ export class PopupContentFactory {
                         entity.nrOfVehicles = entity.revisions[revisionentity].nrOfVehicles;
                         entity.additionalSqm = entity.revisions[revisionentity].additionalSqm;
                         entity.powerNeed = entity.revisions[revisionentity].powerNeed;
-                        entity.amplifiedSound = entity.revisions[revisionentity].amplifiedSound;
                         entity.color = entity.revisions[revisionentity].color;
                         entity.supressWarnings = entity.revisions[revisionentity].supressWarnings;
                     };

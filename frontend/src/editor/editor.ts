@@ -733,13 +733,6 @@ export class Editor {
                 changeLong: `Someone changed power need from ${previous.powerNeed} to ${current.powerNeed}.`,
             });
         }
-        if (current.amplifiedSound != previous.amplifiedSound) {
-            differences.push({
-                what: 'AmplifiedSound',
-                changeShort: 'AmplifiedSound Changed',
-                changeLong: `Someone changed amplified sound from ${previous.amplifiedSound} to ${current.amplifiedSound}.`,
-            });
-        }
         if (current.color != previous.color) {
             differences.push({
                 what: 'Color',
