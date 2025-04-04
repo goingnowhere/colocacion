@@ -307,24 +307,25 @@ export const createMap = async () => {
     });
     coordinatesControl.addTo(map);
 
-    // Make all layers in the URL hash visible on load
-    map.on('hashmetainit', function (initState) {
-        hash.decode(initState.meta);
-        hash.layers.filter((name) => name in availableLayers).forEach((layerName) => visibleLayers.add(layerName));
-        visibleLayers.forEach((layer) => map.addLayer(availableLayers[layer]));
-    });
+    // FIXME fisabled the layer synchronisation with the URL, that's messing up with the order of the layers
+    // // Make all layers in the URL hash visible on load
+    // map.on('hashmetainit', function (initState) {
+    //     hash.decode(initState.meta);
+    //     hash.layers.filter((name) => name in availableLayers).forEach((layerName) => visibleLayers.add(layerName));
+    visibleLayers.forEach((layer) => map.addLayer(availableLayers[layer]));
+    // });
 
-    // Add any visible layers to in the URL hash
-    map.on('overlayadd', function (event) {
-        visibleLayers.add(event.name);
-        hash.layers = visibleLayers;
-    });
+    // // Add any visible layers to in the URL hash
+    // map.on('overlayadd', function (event) {
+    //     visibleLayers.add(event.name);
+    //     hash.layers = visibleLayers;
+    // });
 
-    // Remove any hidden layers from the URL hash
-    map.on('overlayremove', function (event) {
-        visibleLayers.delete(event.name);
-        hash.layers = visibleLayers;
-    });
+    // // Remove any hidden layers from the URL hash
+    // map.on('overlayremove', function (event) {
+    //     visibleLayers.delete(event.name);
+    //     hash.layers = visibleLayers;
+    // });
 
     // ON LOAD
 
@@ -332,7 +333,7 @@ export const createMap = async () => {
     hash.map = map;
 
     // Force the URL hash to update on the initial load.
-    hash.layers = visibleLayers;
+    // hash.layers = visibleLayers;
 
     // Log the the lat and long to the console when clicking the map or a layer or marker
     map.on('click', function (e) {
