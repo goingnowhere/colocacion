@@ -3,7 +3,7 @@ import { Rule } from '../index';
 
 export const isBiggerThanNeeded = () =>
     new Rule(
-        2,
+        1,
         'Bigger than needed?',
         'Your area is quite big for the amount of people/vehicles and extras you have typed in.',
         (entity) => {
