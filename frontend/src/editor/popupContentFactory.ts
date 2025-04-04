@@ -31,20 +31,16 @@ export class PopupContentFactory {
         const entityContactInfo = entity.contactInfo
             ? entity.contactInfo
             : 'Please add contact info! Without it, your area might be removed.';
-        const entityPowerNeed =
-            entity.powerNeed != -1
-                ? `${entity.powerNeed} Watts`
-                : 'Please state your power need! Set to 0 if you will not use electricity.';
         const entitySoundZone = entity.soundZone || 'Please set sound zone!';
 
         content.innerHTML = `<h2 style="margin-bottom: 0">${DOMPurify.sanitize(entityName)}</h2>
                                     <p style="font-size:14px; margin-top:0px !important; margin-bottom:0px !important">
                                     <b>Contact:</b> ${DOMPurify.sanitize(entityContactInfo)}
                                     </br>
-                                    <b style="text-align:right;">Power:</b> ${entityPowerNeed}
-                                    </br>
                                     <b style="text-align:right;">Sound Zone:</b> ${entitySoundZone}
                                     </p>
+                                    <b style="text-align:right;">Power needed:</b> ${entity.powerNeed ? 'yes' : 'no'}
+                                    </br>
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
                                         <b>${entity.area}</b> m² -
                                         ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''}
@@ -203,27 +199,6 @@ export class PopupContentFactory {
         areaInfo.style.fontSize = '12px';
         updateTextAboutNeededSpace(entity, areaInfo);
 
-        content.appendChild(document.createElement('b')).innerHTML = 'Power need (Watts) ';
-
-        const powerField = document.createElement('input');
-        powerField.title =
-            'A water boiler is about 2000W, a fridge is about 100W,\na laptop is about 50W, a phone charger is about 10W.';
-        powerField.style.width = '5em';
-        powerField.style.marginTop = '7px';
-        powerField.style.marginBottom = '7px';
-        powerField.style.marginLeft = '110px';
-        powerField.type = 'number';
-        powerField.value = String(entity.powerNeed);
-        powerField.placeholder = '?';
-        powerField.min = '0';
-        powerField.oninput = () => {
-            //@ts-ignore
-            entity.powerNeed = powerField.value;
-            refreshEntity(entity);
-            updateOnScreenDisplay(entity);
-        };
-        content.appendChild(powerField);
-
         content.appendChild(document.createElement('br'));
 
         const soundZoneLabelAndInput = document.createElement('div');
@@ -237,7 +212,7 @@ export class PopupContentFactory {
         soundZoneInputLabel.id = 'soundZoneInputLabel';
         soundZoneLabelAndInput.appendChild(soundZoneInputLabel);
 
-        const soundZoneField = document.createElement('select');
+        const soundZoneField = document.createElement('select') as HTMLSelectElement;
         soundZoneField.id = 'soundZoneInput';
         soundZoneField.ariaLabelledBy = 'soundZoneInputLabel';
         soundZoneField.title = 'Check soundguide layer to see sound zone locations';
@@ -257,6 +232,32 @@ export class PopupContentFactory {
         soundZoneLabelAndInput.appendChild(soundZoneField);
 
         content.appendChild(soundZoneLabelAndInput);
+
+        const powerNeededLabelAndInput = document.createElement('div');
+        powerNeededLabelAndInput.style.display = 'flex';
+        powerNeededLabelAndInput.style.flexDirection = 'row';
+        powerNeededLabelAndInput.style.alignItems = 'baseline';
+        powerNeededLabelAndInput.style.justifyContent = 'space-between';
+
+        const powerNeededInputLabel = document.createElement('b');
+        powerNeededInputLabel.innerHTML = 'Power needed';
+        powerNeededInputLabel.id = 'powerNeededInputLabel';
+        powerNeededLabelAndInput.appendChild(powerNeededInputLabel);
+
+        const powerNeededInput = document.createElement('input') as HTMLInputElement;
+        powerNeededInput.title = 'Check if you would need to be connected to a generator';
+        powerNeededInput.type = 'checkbox';
+        powerNeededInput.ariaLabelledBy = 'powerNeededInputLabel';
+        powerNeededInput.checked = Boolean(entity.powerNeed);
+        powerNeededInput.oninput = () => {
+            //@ts-ignore
+            entity.powerNeed = powerNeededInput.checked;
+            refreshEntity(entity);
+            updateOnScreenDisplay(entity);
+        };
+        powerNeededLabelAndInput.appendChild(powerNeededInput);
+
+        content.appendChild(powerNeededLabelAndInput);
 
         content.appendChild(document.createElement('p'));
 

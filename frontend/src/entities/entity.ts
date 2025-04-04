@@ -154,7 +154,7 @@ export class MapEntity implements EntityDTO {
     public contactInfo: string;
     public nrOfPeople: number;
     public additionalSqm: number;
-    public powerNeed: number;
+    public powerNeed: boolean;
     public color: string;
     public supressWarnings: boolean = false;
     public soundZone: string;
@@ -229,11 +229,7 @@ export class MapEntity implements EntityDTO {
         this.contactInfo = DOMPurify.sanitize(barrioFeature.properties.contactInfo) ?? '';
         this.nrOfPeople = barrioFeature.properties.nrOfPeople ?? 0;
         this.additionalSqm = barrioFeature.properties.additionalSqm ?? 0;
-        if (Number.isNaN(Number(barrioFeature.properties.powerNeed))) {
-            this.powerNeed = -1;
-        } else {
-            this.powerNeed = Number(barrioFeature.properties.powerNeed);
-        }
+        this.powerNeed = Boolean(barrioFeature.properties.powerNeed);
         this.color = barrioFeature.properties.color ?? DefaultColor;
         this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
         this.soundZone = barrioFeature.properties.soundZone;
@@ -270,17 +266,7 @@ export class MapEntity implements EntityDTO {
                 this.layer.setStyle(this.GetDefaultLayerStyle(mode == 'cleancolors'));
             }
         } else if (mode == 'power') {
-            let color = Colors.Green;
-            if (!this.powerNeed) color = Colors.LightGrey;
-            else if (this.powerNeed > 9000) color = Colors.Red;
-            else if (this.powerNeed > 1000) color = Colors.Orange;
-            //@ts-ignore
-            this.layer.setStyle({ color: color, fillColor: color, fillOpacity: 0.3, weight: 1 });
-        } else if (mode == 'sound') {
-            let color = Colors.Green;
-            // if (!this.amplifiedSound) color = Colors.LightGrey;
-            // else if (this.amplifiedSound > 2000) color = Colors.Red;
-            // else if (this.amplifiedSound > 120) color = Colors.Orange;
+            const color = this.powerNeed ? Colors.Green : Colors.LightGrey;
             //@ts-ignore
             this.layer.setStyle({ color: color, fillColor: color, fillOpacity: 0.3, weight: 1 });
         }
