@@ -37,10 +37,8 @@ Their icon is mapped to their `type` property by `POI_ICON_TYPES` in `_addPOI.ts
 
 Contains the placement of the rods (points).
 
-## soundguide.json
+## SoundZone.geojson
 
 The sound zones.
-Features should have the property `type: "<color>soundzone"`.
+Features should have the property `soundZone: "<color>"`.
 Colors: blue, green, yellow, orange, red.
-
-> Note: current file is just a placeholder
