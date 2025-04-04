@@ -1,18 +1,16 @@
 # Nowhere 2025 map layers
 
+## CampingZones.geojson
+
+The zones where users should be allowed to place their entities.
+
 ## permimeter.geojson
 
 The global permiter of the event. Nothing should be outside this line.
 Features should have the property `type: "perimeter"`.
 
 > Note: current file is just a placeholder
-
-## placement-areas.geojson
-
-The zones where users should be allowed to place their entities.
-Features should have the property `type: "area"`.
-
-> Note: current file is just a placeholder
+TODO: obsolete, to remove
 
 ## roads.geojson
 

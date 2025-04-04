@@ -69,8 +69,11 @@ export const createMap = async () => {
     //     });
 
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson'); // FIXME kept because all the necessary layers it contains are not yet in nw25/placement-areas.geojson
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/placement-areas.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/perimeter.geojson');
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/CampingZones.geojson', false, (props) => ({
+        ...props,
+        type: 'area',
+    }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/roads.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', true, (props) => ({
         ...props,

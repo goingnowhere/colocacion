@@ -99,9 +99,9 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
         ),
         Rules.isNotInsideBoundaries(
             groups.area,
-            2,
+            3,
             'Outside placement areas.',
-            'You are outside the main placement area (yellow border). Make sure you know what you are doing.',
+            'You are outside the camping areas (yellow borders).',
         ),
         Rules.isNotInsideBoundaries(
             groups.lightningRods,
