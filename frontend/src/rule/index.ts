@@ -52,7 +52,6 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
     return () => [
         Rules.isBiggerThanNeeded(),
         Rules.isCalculatedAreaTooBig(),
-        Rules.hasLargeEnergyNeed(),
         Rules.hasMissingFields(),
         Rules.isOverlapping(
             placementLayers,
