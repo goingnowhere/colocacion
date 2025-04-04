@@ -7,14 +7,28 @@ import { getStyleFunction } from './_layerStyles';
 // styleFunction is a function that returns the style for a feature, so that different styles can be applied to different groups
 // filename is the name of the file to load
 // map is the map to add the layers to
-export const loadGeoJsonFeatureCollections = async (map, groupByProperty, filename, tooltips: boolean = false) => {
+// mapProperties is a function to adapt properties, applied to each feature
+export const loadGeoJsonFeatureCollections = async (
+    map,
+    groupByProperty,
+    filename,
+    tooltips: boolean = false,
+    mapProperties?: (props: { [k: string]: any }) => { [k: string]: any },
+) => {
     const response = await fetch(filename);
     const geojsonData = await response.json();
+
+    // Add default properties
+    if (mapProperties) {
+        geojsonData.features.forEach((f) => {
+            f.properties = mapProperties(f.properties);
+        });
+    }
 
     // Find unique names
     const uniqueNames = new Set<string>(geojsonData.features.map((feature) => feature.properties[groupByProperty]));
 
-    //Create groups per type
+    // Create groups per type
     uniqueNames.forEach((value) => {
         const geojsonLayer = L.geoJSON(geojsonData, {
             filter: filterByProperty(groupByProperty, value),

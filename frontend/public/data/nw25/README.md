@@ -25,9 +25,6 @@ Fire roads are displayed in red, while minorroads are displayed in black.
 ## norg.geojson
 
 Contains immovable areas that have a predefined purpose, such as the parking lot, the gate etc.
-Features should either have `type: "norg"` or `type: "parking"`.
-
-> Note: comes from the NorgStructures2024.geojson file
 
 ## poi/poi.json
 

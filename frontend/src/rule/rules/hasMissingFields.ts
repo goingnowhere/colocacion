@@ -7,11 +7,7 @@ export const hasMissingFields = () =>
         'Fill in name, contact info, power need, sound amplification and sound zone please.',
         (entity) => {
             return {
-                triggered:
-                    !entity.name ||
-                    !entity.contactInfo ||
-                    entity.powerNeed === -1 ||
-                    !entity.soundZone,
+                triggered: !entity.name || !entity.contactInfo || entity.powerNeed === -1 || !entity.soundZone,
             };
         },
     );
