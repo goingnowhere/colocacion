@@ -691,13 +691,6 @@ export class Editor {
                 changeLong: `Someone changed the name from ${previous.name} to ${current.name}.`,
             });
         }
-        if (current.description != previous.description) {
-            differences.push({
-                what: 'Description',
-                changeShort: 'Description Changed',
-                changeLong: `Someone changed the description from ${previous.description} to ${current.description}.`,
-            });
-        }
         if (current.contactInfo != previous.contactInfo) {
             differences.push({
                 what: 'Contact Info',
@@ -710,13 +703,6 @@ export class Editor {
                 what: 'NrOfPeople',
                 changeShort: 'NrOfPeople Changed',
                 changeLong: `Someone changed the number of people from ${previous.nrOfPeople} to ${current.nrOfPeople}.`,
-            });
-        }
-        if (current.nrOfVehicles != previous.nrOfVehicles) {
-            differences.push({
-                what: 'NrOfVehicles',
-                changeShort: 'NrOfVehicles Changed',
-                changeLong: `Someone changed the number of vehicles from ${previous.nrOfVehicles} to ${current.nrOfVehicles}.`,
             });
         }
         if (current.additionalSqm != previous.additionalSqm) {
