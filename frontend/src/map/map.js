@@ -7,12 +7,9 @@ import ToKML from '@maphubs/tokml';
 import { addPowerGridTomap } from './_addPowerGrid';
 import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
-import { addQuarterLabelsToMap, addNeighbourhoodLabelsToMap, addPlazaLabelsToMap } from './_addLabels';
 import { addLegends } from './_addLegends';
 
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
-
-import { loadImageOverlay } from '../loaders/loadImageOverlay';
 
 import { hash } from '../utils';
 import { showNotification, showDrawer } from '../messages';
@@ -64,11 +61,10 @@ export const createMap = async () => {
         ...props,
         type: 'area',
     }));
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/roads.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', true, (props) => ({
         ...props,
         name: props.Name,
-        type: props.Name === "Parking lot" ? 'parking' : 'norg',
+        type: props.Name === 'Parking lot' ? 'parking' : 'norg',
     }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/SoundZone.geojson', false, (props) => ({
         type: `${props.soundZone}soundzone`,
@@ -78,37 +74,21 @@ export const createMap = async () => {
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/neighbourhoods.geojson');
 
     // Combine the Placement Area layers
-    // map.groups.minorroad.addTo(map.groups.mapstuff);
-    // map.removeLayer(map.groups.minorroad);
-    map.groups.fireroad.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.fireroad);
-    // map.groups.publicplease.addTo(map.groups.mapstuff);
-    // map.removeLayer(map.groups.publicplease);
-    // map.groups.oktocamp.addTo(map.groups.mapstuff);
-    // map.removeLayer(map.groups.oktocamp);
-    //map.groups.closetosanctuary.addTo(map.groups.mapstuff);
-    //map.removeLayer(map.groups.closetosanctuary);
     map.groups.area.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.area);
     map.groups.hiddenforbidden.addTo(map.groups.mapstuff);
 
     // Add known objects
-    map.groups.container.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.container);
     map.groups.parking.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.parking);
     map.groups.norg.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.norg);
-    map.groups.toilet.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.toilet);
-    map.groups.bridge.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.bridge);
 
     // Camp names layer - used by the editor to render names of placement
     map.groups.names = new L.LayerGroup();
     map.groups.names.addTo(map);
 
-    // Combine and add sound guide
+    // Combine and add sound zones
     map.groups.soundguide = new L.LayerGroup();
     map.groups.bluesoundzone.addTo(map.groups.soundguide);
     map.removeLayer(map.groups.bluesoundzone);
@@ -119,7 +99,7 @@ export const createMap = async () => {
     map.groups.orangesoundzone.addTo(map.groups.soundguide);
     map.removeLayer(map.groups.orangesoundzone);
     map.groups.redsoundzone.addTo(map.groups.soundguide);
-    //map.removeLayer(map.groups.redsoundzone);
+    map.removeLayer(map.groups.redsoundzone);
 
     // TODO: Its unknown what this does
     map.on('overlayadd', function (eventLayer) {
@@ -133,76 +113,14 @@ export const createMap = async () => {
         }
     });
 
-    // Load and add the terrain layer
-    map.groups.terrain = await loadImageOverlay(map, './data/terrain.png', [
-        [57.6156422900704257, 14.9150971736724536],
-        [57.6291230394961715, 14.9362178462290363],
-    ]);
-
-    // Load and add the hand drawn layer
-    map.groups.drawn = await loadImageOverlay(map, './data/drawn.jpg', [
-        [57.6306870895, 14.9142416425],
-        [57.6178189445, 14.9386124973],
-    ]);
-
-    // Load and add the height map layer
-    map.groups.heightmap = L.tileLayer('./data/analysis/height/{z}/{x}/{y}.jpg', {
-        minZoom: 13,
-        maxZoom: 21,
-        minNativeZoom: 16,
-        maxNativeZoom: 17,
-        tms: false,
-    });
-
-    // Load and add the slop map layer
-    map.groups.slopemap = L.tileLayer('./data/analysis/slope/{z}/{x}/{y}.png', {
-        minZoom: 13,
-        maxZoom: 21,
-        minNativeZoom: 16,
-        maxNativeZoom: 17,
-        tms: false,
-    });
-
-    // Load and add the after match layer for borderland 23
-    map.groups.aftermath = L.tileLayer('./data/bl23/aftermath/{z}/{x}/{y}.png', {
-        minZoom: 0,
-        maxZoom: 21,
-        minNativeZoom: 0,
-        maxNativeZoom: 20,
-        tms: false,
-    });
-
-    // Load and add the after match layer for borderland 22
-    map.groups.aftermath22 = L.tileLayer('./data/bl22/aftermath/{z}/{x}/{y}.png', {
-        minZoom: 0,
-        maxZoom: 21,
-        minNativeZoom: 0,
-        maxNativeZoom: 20,
-        tms: false,
-    });
-
-    map.groups.plaza.addTo(map.groups.plazas);
-    map.removeLayer(map.groups.plaza);
-    map.groups.neighbourhood.addTo(map.groups.neighbourhoods);
-    map.removeLayer(map.groups.neighbourhood);
-
     var availableLayers = {
         Placement_map: map.groups.mapstuff,
         POI: map.groups.poi,
         PowerGrid: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
         Soundguide: map.groups.soundguide,
-        Slope: map.groups.slopemap,
-        Height: map.groups.heightmap,
-        Terrain: map.groups.terrain,
-        Handdrawn: map.groups.drawn,
-        Plazas: map.groups.plazas,
         Placement: map.groups.placement,
         Names: map.groups.names,
-        Neighbourhoods: map.groups.neighbourhoods,
-        Quarters: map.groups.quarters,
-        Aftermath22: map.groups.aftermath22,
-        Aftermath23: map.groups.aftermath,
     };
 
     // Initialize the editor
@@ -354,11 +272,6 @@ export const createMap = async () => {
     await addPointsOfInterestsTomap('soundspots.json', map.groups.soundspots);
     map.groups.soundspots.addTo(map.groups.soundguide);
     map.removeLayer(map.groups.soundspots);
-
-    // Add text labels to the map
-    addQuarterLabelsToMap(map.groups.quarters);
-    addPlazaLabelsToMap(map.groups.plazas);
-    addNeighbourhoodLabelsToMap(map.groups.neighbourhoods);
 
     // Add layer control and legends
     await addLegends(map, availableLayers, visibleLayers);

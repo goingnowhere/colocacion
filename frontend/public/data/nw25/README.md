@@ -4,14 +4,6 @@
 
 The zones where users should be allowed to place their entities.
 
-## roads.geojson
-
-Contains the paths that should not be blocked by structures.
-Features can either have `type: "fireroad"` or `type: "minorroad"`.
-Fire roads are displayed in red, while minorroads are displayed in black.
-
-> Note: current file contains roads for 2024 (comes from roads2024-bufferedsingleparts.geojson)
-
 ## norg.geojson
 
 Contains immovable areas that have a predefined purpose, such as the parking lot, the gate etc.

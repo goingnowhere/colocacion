@@ -54,42 +54,11 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
         Rules.isCalculatedAreaTooBig(),
         Rules.hasLargeEnergyNeed(),
         Rules.hasMissingFields(),
-        // Rules.hasManyCoordinates(),
-        // Rules.isBreakingSoundLimit(
-        //     groups.soundguide,
-        //     2,
-        //     'Making too much noise?',
-        //     'Seems like you wanna play louder than your neighbors might expect? Check the sound guider layer!',
-        // ),
         Rules.isOverlapping(
             placementLayers,
             2,
             'Overlapping other area!',
             'Your area is overlapping someone elses, plz fix <3',
-        ),
-        Rules.isOverlappingOrContained(
-            groups.slope,
-            1,
-            'Slope warning!',
-            'Your area is in slopey or uneven terrain, make sure to check the slope map layer to make sure that you know what you are doing :)',
-        ),
-        Rules.isOverlappingOrContained(
-            groups.fireroad,
-            3,
-            'Touching fireroad!',
-            'Plz move this area away from the fire road!',
-        ),
-        Rules.isOverlappingOrContained(
-            groups.hiddenforbidden,
-            3,
-            'Inside forbidden zone!',
-            'You are inside a zone that can not be used this year.',
-        ),
-        Rules.isBufferOverlappingRecursive(
-            placementLayers,
-            3,
-            'Too large/close to others!',
-            'For fire safety, we need to add a bit of open space (5m2) between these camps (or if not next to any camps, this camp simply to big)',
         ),
         Rules.isNotInsideBoundaries(
             groups.area,
@@ -99,24 +68,10 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
         ),
         Rules.isNotInsideBoundaries(
             groups.lightningRods,
-            3,
+            2,
             'Not protected from lightning',
             'You are too far from a lightning rod. Maximum distance to rods is 90m.',
         ),
-        // NOT NEEDED: Better to use the inside bounderies of groups.area
-        // Rules.isNotInsideBoundaries(
-        //     groups.oktocamp,
-        //     2,
-        //     'Far from a fire road.',
-        //     'You are right now more than 50 meters away from a fire road. Make sure you know what you are doing.',
-        // ),
-        // NW25: we do not have publicplease layer yet
-        // Rules.isOverlappingOrContained(
-        //     groups.publicplease,
-        //     1,
-        //     'Close to fire road',
-        //     'You are adjucant to a fire road, please use this space for public offerings and not just for sleeping',
-        // ),
         Rules.isOverlappingOrContained(
             groups.minorroad,
             2,
@@ -131,50 +86,6 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Overlapping parking',
             'This space is reserved for the parking lot, please let it free!',
         ),
-        // Special notification when close to sanctuary
-        Rules.isOverlappingOrContained(
-            groups.closetosanctuary,
-            1,
-            'Close to the  sanctuary',
-            'This area is in the viscinity of the sanctuary, please be mindful of what energy your camp is releasing and how it may effect the santuarcy',
-        ),
-        // Special notification when on the western meadow
-        Rules.isOverlappingOrContained(
-            groups.redsoundzone,
-            1,
-            'In the western meadow',
-            "You're in the western meadow, please be extra careful of keeping the land in good condition and do not put your overnight camp here unless necessary, public dreams are prefered",
-        ),
         Rules.isOutsideSoundZone(groups),
     ];
-}
-
-// Function not used?
-/** Utility function to calculate the ovelap between a geojson and layergroup */
-function _isGeoJsonOverlappingLayergroup(geoJson: Feature | Geometry, layerGroup: L.GeoJSON): boolean {
-    //NOTE: Only checks overlaps, not if its inside or covers completely
-
-    let overlap = false;
-    layerGroup.eachLayer((layer) => {
-        //@ts-ignore
-        let otherGeoJson = layer.toGeoJSON();
-
-        //Loop through all features if it is a feature collection
-        if (otherGeoJson.features) {
-            for (let i = 0; i < otherGeoJson.features.length; i++) {
-                if (Turf.booleanOverlap(geoJson, otherGeoJson.features[i])) {
-                    overlap = true;
-                    return; // Break out of the inner loop
-                }
-            }
-        } else if (Turf.booleanOverlap(geoJson, otherGeoJson)) {
-            overlap = true;
-        }
-
-        if (overlap) {
-            return; // Break out of the loop once an overlap is found
-        }
-    });
-
-    return overlap;
 }
