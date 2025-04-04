@@ -225,14 +225,22 @@ export class PopupContentFactory {
         content.appendChild(powerField);
 
         content.appendChild(document.createElement('br'));
-        content.appendChild(document.createElement('b')).innerHTML = 'Sound zone: ';
+
+        const soundZoneLabelAndInput = document.createElement('div');
+        soundZoneLabelAndInput.style.display = 'flex';
+        soundZoneLabelAndInput.style.flexDirection = 'row';
+        soundZoneLabelAndInput.style.alignItems = 'baseline';
+        soundZoneLabelAndInput.style.justifyContent = 'space-between';
+
+        const soundZoneInputLabel = document.createElement('b');
+        soundZoneInputLabel.innerHTML = 'Sound zone';
+        soundZoneInputLabel.id = 'soundZoneInputLabel';
+        soundZoneLabelAndInput.appendChild(soundZoneInputLabel);
 
         const soundZoneField = document.createElement('select');
-        soundZoneField.style.width = '5em';
-        soundZoneField.style.fontWeight = 'normal';
+        soundZoneField.id = 'soundZoneInput';
+        soundZoneField.ariaLabelledBy = 'soundZoneInputLabel';
         soundZoneField.title = 'Check soundguide layer to see sound zone locations';
-        soundZoneField.style.marginBottom = '7px';
-        soundZoneField.style.marginLeft = '140px';
         SOUND_ZONE_COLORS.forEach((color) => {
             const option = document.createElement('option');
             option.value = color;
@@ -246,7 +254,9 @@ export class PopupContentFactory {
             refreshEntity(entity);
             updateOnScreenDisplay(entity);
         };
-        content.appendChild(soundZoneField);
+        soundZoneLabelAndInput.appendChild(soundZoneField);
+
+        content.appendChild(soundZoneLabelAndInput);
 
         content.appendChild(document.createElement('p'));
 
