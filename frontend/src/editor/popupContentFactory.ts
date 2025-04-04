@@ -27,9 +27,7 @@ export class PopupContentFactory {
         const content = document.createElement('div');
 
         const personText = entity.nrOfPeople === 1 ? ' person,' : ' people,';
-        const vehicleText = entity.nrOfVehicles === 1 ? '> vehicle,' : ' vehicles,';
         const entityName = entity.name ? entity.name : 'No name yet';
-        const entityDescription = entity.description || 'No description';
         const entityContactInfo = entity.contactInfo
             ? entity.contactInfo
             : 'Please add contact info! Without it, your area might be removed.';
@@ -39,13 +37,7 @@ export class PopupContentFactory {
                 : 'Please state your power need! Set to 0 if you will not use electricity.';
         const entitySoundZone = entity.soundZone || 'Please set sound zone!';
 
-        let descriptionSanitized = DOMPurify.sanitize(entityDescription);
-        // URLs starting with http://, https://, or ftp://
-        let replacePattern1 = /(\b(https?|ftp):\/\/[-A-Z0-9+&@#\/%?=~_|!:,.;]*[-A-Z0-9+&@#\/%=~_|])/gim;
-        let descriptionWithLinks = descriptionSanitized.replace(replacePattern1, '<a href="$1" target="_blank">$1</a>');
-
         content.innerHTML = `<h2 style="margin-bottom: 0">${DOMPurify.sanitize(entityName)}</h2>
-                                    <p class="scrollable">${descriptionWithLinks}</p>
                                     <p style="font-size:14px; margin-top:0px !important; margin-bottom:0px !important">
                                     <b>Contact:</b> ${DOMPurify.sanitize(entityContactInfo)}
                                     </br>
@@ -56,11 +48,6 @@ export class PopupContentFactory {
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
                                         <b>${entity.area}</b> m² -
                                         ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''}
-                                        ${
-                                            entity.nrOfVehicles > 0
-                                                ? '<b>' + entity.nrOfVehicles + '</b>' + vehicleText
-                                                : ''
-                                        }
                                         ${
                                             entity.additionalSqm > 0
                                                 ? '<b>' + entity.additionalSqm + '</b> m² other'
@@ -136,7 +123,7 @@ export class PopupContentFactory {
                 areaInfo = div;
             }
             areaInfo.innerHTML =
-                'With this amount of people, vehicles and extra m² such as art, kitchen tents and structures, a suggested camp size is <b>' +
+                'With this amount of people and extra m² such as art, kitchen tents and structures, a suggested camp size is <b>' +
                 entity?.calculatedAreaNeeded +
                 'm²</b>. Currently the area is <b>' +
                 entity?.area +
@@ -159,20 +146,6 @@ export class PopupContentFactory {
         content.appendChild(nameField);
 
         content.appendChild(document.createElement('br'));
-        content.appendChild(document.createElement('label')).innerHTML = 'Description';
-
-        const descriptionField = document.createElement('textarea');
-        descriptionField.value = entity.description;
-        descriptionField.maxLength = 300;
-        descriptionField.placeholder =
-            'Describe your barrio/area here as much as you want. Remember that this information is public. 300 characters max.';
-        descriptionField.style.height = '100px';
-        descriptionField.oninput = () => {
-            entity.description = descriptionField.value;
-            refreshEntity(entity);
-            updateOnScreenDisplay(entity);
-        };
-        content.appendChild(descriptionField);
 
         content.appendChild(document.createElement('label')).innerHTML = 'Contact info';
         const contactField = document.createElement('input');
@@ -207,27 +180,6 @@ export class PopupContentFactory {
         personText.innerHTML = ' x 10m²';
         personText.style.fontSize = '12px';
         content.appendChild(personText);
-
-        content.appendChild(document.createElement('br'));
-        content.appendChild(document.createElement('b')).innerHTML = ' Vehicles inside barrio';
-        const vehiclesField = document.createElement('input');
-        vehiclesField.title = '25m² per vehicle';
-        vehiclesField.style.width = '5em';
-        vehiclesField.style.marginBottom = '7px';
-        vehiclesField.style.marginLeft = '60px';
-        vehiclesField.type = 'number';
-        vehiclesField.value = String(entity.nrOfVehicles);
-        vehiclesField.min = '0';
-        vehiclesField.oninput = () => {
-            entity.nrOfVehicles = Number(vehiclesField.value);
-            updateTextAboutNeededSpace(entity);
-        };
-        content.appendChild(vehiclesField);
-
-        const vehicleText = document.createElement('span');
-        vehicleText.innerHTML = ' x 25m²';
-        vehicleText.style.fontSize = '12px';
-        content.appendChild(vehicleText);
 
         content.appendChild(document.createElement('br'));
         content.appendChild(document.createElement('b')).innerHTML = 'Other stuff in m²';
@@ -518,10 +470,8 @@ export class PopupContentFactory {
                     btnRestoreDetails.onclick = () => {
                         console.log(`Restores detailes from revision ${revisionentity}.`);
                         entity.name = entity.revisions[revisionentity].name;
-                        entity.description = entity.revisions[revisionentity].description;
                         entity.contactInfo = entity.revisions[revisionentity].contactInfo;
                         entity.nrOfPeople = entity.revisions[revisionentity].nrOfPeople;
-                        entity.nrOfVehicles = entity.revisions[revisionentity].nrOfVehicles;
                         entity.additionalSqm = entity.revisions[revisionentity].additionalSqm;
                         entity.powerNeed = entity.revisions[revisionentity].powerNeed;
                         entity.color = entity.revisions[revisionentity].color;

@@ -151,10 +151,8 @@ export class MapEntity implements EntityDTO {
 
     // Information fields
     public name: string;
-    public description: string;
     public contactInfo: string;
     public nrOfPeople: number;
-    public nrOfVehicles: number;
     public additionalSqm: number;
     public powerNeed: number;
     public color: string;
@@ -169,9 +167,6 @@ export class MapEntity implements EntityDTO {
 
             if (this.nrOfPeople) {
                 calculatedareaneed += this.nrOfPeople * this._sqmPerPerson;
-            }
-            if (this.nrOfVehicles) {
-                calculatedareaneed += this.nrOfVehicles * this._sqmPerVehicle;
             }
             if (this.additionalSqm) {
                 calculatedareaneed += this.additionalSqm;
@@ -232,9 +227,7 @@ export class MapEntity implements EntityDTO {
         // Extract information fields from the geoJson
         this.name = DOMPurify.sanitize(barrioFeature.properties.name);
         this.contactInfo = DOMPurify.sanitize(barrioFeature.properties.contactInfo) ?? '';
-        this.description = DOMPurify.sanitize(barrioFeature.properties.description) ?? '';
         this.nrOfPeople = barrioFeature.properties.nrOfPeople ?? 0;
-        this.nrOfVehicles = barrioFeature.properties.nrOfVechiles ?? 0;
         this.additionalSqm = barrioFeature.properties.additionalSqm ?? 0;
         if (Number.isNaN(Number(barrioFeature.properties.powerNeed))) {
             this.powerNeed = -1;
@@ -339,10 +332,8 @@ export class MapEntity implements EntityDTO {
                 ...barrioFeature.properties,
                 isContainer: false,
                 name: DOMPurify.sanitize(this.name).substring(0, 100),
-                description: DOMPurify.sanitize(this.description).substring(0, 1000),
                 contactInfo: DOMPurify.sanitize(this.contactInfo),
                 nrOfPeople: this.nrOfPeople,
-                nrOfVechiles: this.nrOfVehicles,
                 additionalSqm: this.additionalSqm,
                 powerNeed: this.powerNeed,
                 color: this.color,

@@ -4,10 +4,10 @@ export const hasMissingFields = () =>
     new Rule(
         2,
         'Missing info',
-        'Fill in name, contact info, power need, sound amplification and sound zone please.',
+        'Fill in name, contact info and sound zone please.',
         (entity) => {
             return {
-                triggered: !entity.name || !entity.contactInfo || entity.powerNeed === -1 || !entity.soundZone,
+                triggered: !entity.name || !entity.contactInfo || !entity.soundZone,
             };
         },
     );
