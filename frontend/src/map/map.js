@@ -56,7 +56,6 @@ export const createMap = async () => {
     //         L.geoJSON(response.features, { style: { color: '#ffffff', weight: 1 } }).addTo(map.groups.mapstuff);
     //     });
 
-    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson'); // FIXME kept because all the necessary layers it contains are not yet in nw25/placement-areas.geojson
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/CampingZones.geojson', false, (props) => ({
         ...props,
         type: 'area',
@@ -70,13 +69,9 @@ export const createMap = async () => {
         type: `${props.soundZone}soundzone`,
     }));
 
-    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/plazas.geojson');
-    await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/neighbourhoods.geojson');
-
     // Combine the Placement Area layers
     map.groups.area.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.area);
-    map.groups.hiddenforbidden.addTo(map.groups.mapstuff);
 
     // Add known objects
     map.groups.parking.addTo(map.groups.mapstuff);
