@@ -118,7 +118,7 @@ export function getStyleFunction(name) {
             case 'area':
                 return {
                     dashArray: '5',
-                    color: '#e7e309',
+                    color: 'black',
                     fillOpacity: 0,
                     weight: 2,
                 };
