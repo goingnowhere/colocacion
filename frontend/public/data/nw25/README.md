@@ -4,14 +4,6 @@
 
 The zones where users should be allowed to place their entities.
 
-## permimeter.geojson
-
-The global permiter of the event. Nothing should be outside this line.
-Features should have the property `type: "perimeter"`.
-
-> Note: current file is just a placeholder
-TODO: obsolete, to remove
-
 ## roads.geojson
 
 Contains the paths that should not be blocked by structures.

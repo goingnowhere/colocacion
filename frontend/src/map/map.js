@@ -52,15 +52,6 @@ export const createMap = async () => {
         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
     }).addTo(map);
 
-    // Load contours
-    fetch('./data/nw25/perimeter.geojson')
-        .then((response) => response.json())
-        .then((response) => {
-            L.geoJSON(response.features, { style: { color: '#ffffff', weight: 1, opacity: 0.5 } }).addTo(
-                map.groups.mapstuff,
-            );
-        });
-
     // Load reference drawings
     // fetch('./data/analysis/references.geojson')
     //     .then((response) => response.json())
@@ -69,7 +60,6 @@ export const createMap = async () => {
     //     });
 
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/placement_areas.geojson'); // FIXME kept because all the necessary layers it contains are not yet in nw25/placement-areas.geojson
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/perimeter.geojson');
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/CampingZones.geojson', false, (props) => ({
         ...props,
         type: 'area',
@@ -88,8 +78,6 @@ export const createMap = async () => {
     await loadGeoJsonFeatureCollections(map, 'type', './data/bl24/neighbourhoods.geojson');
 
     // Combine the Placement Area layers
-    map.groups.perimeter.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.perimeter);
     // map.groups.minorroad.addTo(map.groups.mapstuff);
     // map.removeLayer(map.groups.minorroad);
     map.groups.fireroad.addTo(map.groups.mapstuff);

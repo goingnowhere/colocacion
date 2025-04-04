@@ -22,12 +22,6 @@ export function getStyleFunction(name) {
                     color: '#00b521',
                     weight: 3,
                 };
-            case 'perimeter':
-                return {
-                    ...baseStyle,
-                    color: '#e77409',
-                    weight: 1,
-                };
             case 'parking':
                 return {
                     ...baseStyle,

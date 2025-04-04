@@ -79,12 +79,6 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Touching fireroad!',
             'Plz move this area away from the fire road!',
         ),
-        Rules.isNotInsideBoundaries(
-            groups.perimeter,
-            3,
-            'Outside perimeter!',
-            'You have placed yourself outside the perimeter, please fix that <3',
-        ),
         Rules.isOverlappingOrContained(
             groups.hiddenforbidden,
             3,
