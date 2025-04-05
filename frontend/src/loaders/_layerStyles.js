@@ -164,6 +164,13 @@ export function getStyleFunction(name) {
                     fillOpacity: 0.75,
                     weight: 0,
                 };
+            case 'powergrid':
+                return {
+                    ...baseStyle,
+                    color: 'yellow',
+                    fillOpacity: 0.5,
+                    weight: 0,
+                };
 
             default:
                 return {

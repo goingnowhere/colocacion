@@ -24,3 +24,9 @@ Contains the placement of the rods (points).
 The sound zones.
 Features should have the property `soundZone: "<color>"`.
 Colors: blue, green, yellow, orange, red.
+
+## PowerZone.geojson
+
+The power zones.
+
+Note: current file is just a placeholder

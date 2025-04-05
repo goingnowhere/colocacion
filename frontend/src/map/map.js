@@ -68,6 +68,10 @@ export const createMap = async () => {
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/SoundZone.geojson', false, (props) => ({
         type: `${props.soundZone}soundzone`,
     }));
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/PowerZones.geojson', false, (props) => ({
+        ...props,
+        type: 'powergrid',
+    }));
 
     // Combine the Placement Area layers
     map.groups.area.addTo(map.groups.mapstuff);
@@ -96,15 +100,20 @@ export const createMap = async () => {
     map.groups.redsoundzone.addTo(map.groups.soundguide);
     map.removeLayer(map.groups.redsoundzone);
 
-    // TODO: Its unknown what this does
+    // Move layers behind barrios
     map.on('overlayadd', function (eventLayer) {
         map.groups.names.setZIndex(101);
-        if (eventLayer.name === 'Soundguide') {
-            map.groups.bluesoundzone.bringToBack();
-            map.groups.greensoundzone.bringToBack();
-            map.groups.yellowsoundzone.bringToBack();
-            map.groups.orangesoundzone.bringToBack();
-            map.groups.redsoundzone.bringToBack();
+        switch (eventLayer.name) {
+            case 'Soundguide': {
+                map.groups.bluesoundzone.bringToBack();
+                map.groups.greensoundzone.bringToBack();
+                map.groups.yellowsoundzone.bringToBack();
+                map.groups.orangesoundzone.bringToBack();
+                map.groups.redsoundzone.bringToBack();
+            }
+            case 'PowerGrid': {
+                map.groups.powergrid.bringToBack();
+            }
         }
     });
 
@@ -261,7 +270,7 @@ export const createMap = async () => {
     await addLightningRodsToMap(map.groups.lightningRods);
 
     // Add the power grid to the map
-    await addPowerGridTomap(map.groups.powergrid);
+    // await addPowerGridTomap(map.groups.powergrid);
 
     // Add soundspots and add it to the soundguide layer
     await addPointsOfInterestsTomap('soundspots.json', map.groups.soundspots);

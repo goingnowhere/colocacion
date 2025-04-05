@@ -79,5 +79,6 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'This space is reserved for the parking lot, please let it free!',
         ),
         Rules.isOutsideSoundZone(groups),
+        Rules.isOutsidePowerZone(groups.powergrid),
     ];
 }
