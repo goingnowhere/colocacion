@@ -64,6 +64,7 @@ jobs:
         with:
           host: ${{ vars.DEV_SERVER_HOST }}
           username: ${{ vars.DEV_SERVER_USER }}
+          key: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
           script: |
             docker image pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
             docker container rm -f backend-dev
