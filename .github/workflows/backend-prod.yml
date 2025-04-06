@@ -1,4 +1,4 @@
-name: Deploy prod backend
+name: Deploy production backend
 
 on:
   push:
