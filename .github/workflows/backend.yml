@@ -57,6 +57,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      packages: read
 
     steps:
       - name: Deploy to dev server
@@ -66,7 +68,7 @@ jobs:
           username: ${{ vars.DEV_SERVER_USER }}
           key: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
           script: |
-            echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u $GITHUB_ACTOR --password-stdin
+            echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker image pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
             docker container rm -f backend-dev
             docker run -d --restart always --name backend-dev -p 8080:8080 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} -e DATABASE_FILEPATH=/data/dev/database.db
