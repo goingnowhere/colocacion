@@ -15,8 +15,8 @@ public class MapEntitiesController : ControllerBase
     public async Task<ActionResult<IEnumerable<GetMapEntityRequest>>> GetLatestMapEntitiesAsync()
     {
         var latestMapEntities = await _context.MapEntities
-            .Where(x => x.IsDeleted == false)
             .GroupBy(x => x.Id)
+            .Where(x => x.All(y => y.IsDeleted == false)) // Don't select entity if a revisions have been deleted
             .Select(x => x.OrderByDescending(y => y.Revision).First())
             .ToListAsync();
 
@@ -72,8 +72,8 @@ public class MapEntitiesController : ControllerBase
     }
 
     /// <summary>
-    /// A PUT endpoint to update a MapEntity from a PostMapEntityRequest. 
-    /// It will return a 404 if the MapEntity does not exist. 
+    /// A PUT endpoint to update a MapEntity from a PostMapEntityRequest.
+    /// It will return a 404 if the MapEntity does not exist.
     /// It will increase revision by 1 and update the GeoJson field.
     /// </summary>
     [HttpPut("{id:int}")]
@@ -126,9 +126,9 @@ public class MapEntitiesController : ControllerBase
         var mapEntity = await GetLatestMapEntityRevision(id);
         if (mapEntity == null) return NotFound("Whoopsie, trying to delete a MapEntity that doesn't exist are we?");
 
-        MapEntity newMapEntityRevision = new(mapEntity, true, reason, HttpContext?.Connection?.RemoteIpAddress!);
+        mapEntity.MarkDeleted(reason, HttpContext?.Connection?.RemoteIpAddress!);
 
-        _context.MapEntities.Add(newMapEntityRevision);
+        _context.Entry(mapEntity).State = EntityState.Modified;
         await _context.SaveChangesAsync();
 
         return NoContent();

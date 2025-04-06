@@ -31,15 +31,10 @@ public class MapEntity
         IPAddress = ipaddress.ToString();
     }
 
-    //Used when creating marking an existing MapEntity as deleted
-    public MapEntity(MapEntity mapEntity, bool isDeleted, string reason, IPAddress ipaddress)
+    public void MarkDeleted(string reason, IPAddress ipAddress)
     {
-        Id = mapEntity.Id;
-        Revision = mapEntity.Revision + 1;
-        GeoJson = mapEntity.GeoJson;
-        TimeStamp = mapEntity.TimeStamp;
-        IsDeleted = isDeleted;
+        IsDeleted = true;
         DeleteReason = reason;
-        IPAddress = ipaddress.ToString();
+        IPAddress = ipAddress.ToString();
     }
 }
