@@ -4,7 +4,6 @@ import 'leaflet.polylinemeasure';
 import 'leaflet-copy-coordinates-control';
 import '@geoman-io/leaflet-geoman-free';
 import ToKML from '@maphubs/tokml';
-import { addPowerGridTomap } from './_addPowerGrid';
 import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
 import { addLegends } from './_addLegends';
@@ -18,7 +17,7 @@ import { Editor } from '../editor';
 /** Initializes the leaflet map and load data to create layers */
 export const createMap = async () => {
     // Define the default visible map layers
-    let visibleLayers = new Set(['Placement', 'Placement_map', 'POI']);
+    let visibleLayers = new Set(['Points of Interest']);
 
     // Create map
     const map = L.map('map', {
@@ -34,12 +33,8 @@ export const createMap = async () => {
         lightningRods: new L.LayerGroup(),
         placement: new L.LayerGroup(),
         mapstuff: new L.LayerGroup(),
-        neighbourhoods: new L.LayerGroup(),
-        quarters: new L.LayerGroup(),
-        plazas: new L.LayerGroup(),
         poi: new L.LayerGroup(),
         powergrid: new L.LayerGroup(),
-        soundspots: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -83,10 +78,6 @@ export const createMap = async () => {
     map.groups.norg.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.norg);
 
-    // Camp names layer - used by the editor to render names of placement
-    map.groups.names = new L.LayerGroup();
-    map.groups.names.addTo(map);
-
     // Combine and add sound zones
     map.groups.soundguide = new L.LayerGroup();
     map.groups.bluesoundzone.addTo(map.groups.soundguide);
@@ -99,32 +90,29 @@ export const createMap = async () => {
     map.removeLayer(map.groups.orangesoundzone);
     map.groups.redsoundzone.addTo(map.groups.soundguide);
     map.removeLayer(map.groups.redsoundzone);
+    map.addLayer(map.groups.mapstuff);
 
     // Move layers behind barrios
     map.on('overlayadd', function (eventLayer) {
-        map.groups.names.setZIndex(101);
         switch (eventLayer.name) {
-            case 'Soundguide': {
+            case 'Sound': {
                 map.groups.bluesoundzone.bringToBack();
                 map.groups.greensoundzone.bringToBack();
                 map.groups.yellowsoundzone.bringToBack();
                 map.groups.orangesoundzone.bringToBack();
                 map.groups.redsoundzone.bringToBack();
             }
-            case 'PowerGrid': {
+            case 'Power': {
                 map.groups.powergrid.bringToBack();
             }
         }
     });
 
     var availableLayers = {
-        Placement_map: map.groups.mapstuff,
-        POI: map.groups.poi,
-        PowerGrid: map.groups.powergrid,
+        "Points of Interest": map.groups.poi,
+        Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
-        Soundguide: map.groups.soundguide,
-        Placement: map.groups.placement,
-        Names: map.groups.names,
+        Sound: map.groups.soundguide,
     };
 
     // Initialize the editor
@@ -175,9 +163,6 @@ export const createMap = async () => {
                     ['poi'],
                     ['powergrid'],
                     ['soundguide'],
-                    ['plazas'],
-                    ['names'],
-                    ['neighbourhoods'],
                     ['placement'],
                 ];
                 showNotification('Downloading map data...');
@@ -271,11 +256,6 @@ export const createMap = async () => {
 
     // Add the power grid to the map
     // await addPowerGridTomap(map.groups.powergrid);
-
-    // Add soundspots and add it to the soundguide layer
-    await addPointsOfInterestsTomap('soundspots.json', map.groups.soundspots);
-    map.groups.soundspots.addTo(map.groups.soundguide);
-    map.removeLayer(map.groups.soundspots);
 
     // Add layer control and legends
     await addLegends(map, availableLayers, visibleLayers);

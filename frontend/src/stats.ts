@@ -27,11 +27,10 @@ const COLUMNS: Array<{ title: String; field: keyof Entity; [key: string]: any }>
     { title: 'Name', field: 'name' },
     { title: 'Contact Info', field: 'contactInfo' },
     { title: 'Nr of People', field: 'nrOfPeople' },
-    { title: 'Nr of Vechiles', field: 'nrOfVechiles' },
     { title: 'Nr of Containers', field: 'nrOfContainers' },
     { title: 'Color', field: 'color', formatter: 'color' },
     { title: 'Additional Square meters (m2)', field: 'additionalSqm' },
-    { title: 'Power need (watts)', field: 'powerNeed' },
+    { title: 'Power need', field: 'powerNeed' },
     { title: 'Sound Zone', field: 'soundZone', formatter: 'color' },
     {
         title: 'Description',
@@ -54,9 +53,8 @@ type Entity = {
     contactInfo: string;
     description: string;
     nrOfPeople: number;
-    nrOfVechiles: number;
     nrOfContainers: number;
-    powerNeed: number;
+    powerNeed: boolean;
     revision: number;
     supressWarnings: number;
     soundZone: string;
@@ -95,7 +93,6 @@ export const createStats = async () => {
     const stats = {
         nrOfMembershipsSold: { value: TOTAL_MEMBERSHIPS_SOLD, title: 'total nr. of memberships', unit: 'memberships' },
         totalNrOfPeople: { value: 0, title: 'total nr. of campers', unit: 'persons' },
-        totalNrOfVechiles: { value: 0, title: 'total nr. of vechiles', unit: 'automobiles' },
         totalPowerNeed: { value: 0, title: 'total power need of all camps', unit: 'watts' },
         totalNrOfEntries: { value: entries.length, title: 'total nr. of shapes on the map', unit: 'shapes' },
     };
@@ -115,16 +112,13 @@ export const createStats = async () => {
             contactInfo: String(properties.contactInfo),
             description: String(properties.description),
             nrOfPeople: Number(properties.nrOfPeople),
-            nrOfVechiles: Number(properties.nrOfVechiles),
             nrOfContainers: Number(containers.length),
-            powerNeed: Number(properties.powerNeed),
+            powerNeed: Boolean(properties.powerNeed),
             revision: Number(entry.revision),
             supressWarnings: Number(properties.supressWarnings),
             soundZone: String(properties.soundZone),
         };
         stats.totalNrOfPeople.value += +entity.nrOfPeople;
-        stats.totalNrOfVechiles.value += entity.nrOfVechiles;
-        stats.totalPowerNeed.value += entity.powerNeed;
         parsedEntries.push(entity);
     }
 

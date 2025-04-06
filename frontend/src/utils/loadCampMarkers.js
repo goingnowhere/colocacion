@@ -54,32 +54,3 @@ export const loadCampNames = async (map) => {
     });
     return group;
 };
-
-export const loadClusterNames = async (map) => {
-    let group = new L.LayerGroup();
-    map.eachLayer(function (layer) {
-        if (layer.feature && layer.feature.properties) {
-            if (layer.feature.properties.sheetname) {
-                let size_radious = 0.1;
-                let combinedNames = '';
-                let clusterName = '';
-                clusterName += '<h3>';
-                clusterName += layer.feature.properties.sheetname;
-                clusterName += ':</h3>';
-                var areaName = L.circle(layer.getBounds().getCenter(), {
-                    color: 'ddd',
-                    fillColor: '#fff',
-                    fillOpacity: 0.0,
-                    radius: size_radious,
-                });
-                group.addLayer(areaName);
-                areaName.bindTooltip(clusterName, {
-                    permanent: true,
-                    direction: 'center',
-                    className: 'camps-list-tooltip',
-                });
-            }
-        }
-    });
-    return group;
-};

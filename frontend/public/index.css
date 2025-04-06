@@ -191,10 +191,10 @@ textarea {
 }
 
 .camps-list-tooltip {
-    color: #fff;
+    color: #000;
     font-size: 0.8rem;
     opacity: 1;
-    text-shadow: 1px 1px #000;
+    text-shadow: 1px 1px #fff;
 }
 
 .delete-button {
@@ -443,12 +443,12 @@ body,
 
 .name-tooltip,
 .shape-tooltip {
-    color: #fff;
-    font-size: 1rem;
+    color: #000;
+    font-size: 0.8rem;
     font-weight: 700;
     opacity: 1;
     text-align: center;
-    text-shadow: 1px 1px #000;
+    text-shadow: 1px 1px #fff;
 }
 
 @font-face {

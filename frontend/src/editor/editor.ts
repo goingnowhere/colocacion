@@ -47,7 +47,6 @@ export class Editor {
     private _autoRefreshIntervall: number;
 
     private sqmTooltip: L.Tooltip; //The tooltip that shows the areasize of the current layer
-    private _nameTooltips: Record<number, L.Marker>;
 
     /** Updates current editor status - blur indicates that the current mode should be redacted */
     private async setMode(nextMode: Editor['_mode'] | 'blur', nextEntity?: MapEntity) {
@@ -216,7 +215,6 @@ export class Editor {
                 this._ghostLayers,
                 this.setMode.bind(this),
                 this.getEntityDifferences.bind(this),
-                this.removeEntityNameTooltip.bind(this),
                 this.removeEntityFromLayers.bind(this),
                 this.addEntityToMap.bind(this),
             );
@@ -341,8 +339,10 @@ export class Editor {
         });
 
         // Add name tooltips
-        this._nameTooltips[entity.id] = this.createEntityTooltip(entity);
-        this._nameTooltips[entity.id].addTo(this._groups['names']);
+      entity.layer.bindTooltip(entity.name ?? '<Unnamed>', {
+        permanent: true,
+        className: 'camps-list-tooltip'
+      });
 
         // Update the buffered layer when the layer is being edited
         entity.layer.on('pm:markerdrag', () => {
@@ -387,30 +387,6 @@ export class Editor {
     private refreshEntity(entity: MapEntity, checkRules: boolean = true) {
         if (entity == null) {
             return;
-        }
-
-        // Update the entities name marker
-        let a: L.Marker = entity.nameMarker;
-        let posMarker = entity.nameMarker.getLatLng();
-        let posEntity = entity.layer.getBounds().getCenter();
-
-        if (posEntity.lat != posMarker.lat || posEntity.lng != posMarker.lng) {
-            // console.log('entity pos changed');
-            entity.nameMarker.setLatLng(posEntity);
-        }
-        if (entity.nameMarker._tooltip._content != entity.name) {
-            // console.log('tooltip content changed', entity.nameMarker._tooltip);
-            entity.nameMarker.setTooltipContent(entity.name);
-        }
-
-        // Only show the name if zoomed beyond 19
-        var zoom = this._map.getZoom();
-        if (zoom >= 19) {
-            //@ts-ignore
-            this._nameTooltips[entity.id]._tooltip.setOpacity(1);
-        } else {
-            //@ts-ignore
-            this._nameTooltips[entity.id]._tooltip.setOpacity(0);
         }
 
         if (checkRules) {
@@ -488,14 +464,6 @@ export class Editor {
         this._repository.deleteEntity(entity, deleteReason);
     }
 
-    private removeEntityNameTooltip(entity: MapEntity) {
-        // Remove entity name-tooltip
-        entity.nameMarker.unbindTooltip();
-        this._groups['names'].removeLayer(entity.nameMarker);
-        entity.nameMarker = null;
-        delete this._nameTooltips[entity.id];
-    }
-
     private removeEntityFromLayers(entity: MapEntity) {
         // Remove entity from layers
         this._placementLayers.removeLayer(entity.layer);
@@ -505,7 +473,6 @@ export class Editor {
     }
 
     private removeEntity(entity: MapEntity, removeInRepository: boolean = true) {
-        this.removeEntityNameTooltip(entity);
         this.removeEntityFromLayers(entity);
 
         // Remove from current
@@ -553,15 +520,6 @@ export class Editor {
                 } else {
                     //@ts-ignore
                     layer.setStyle({ opacity: 0 });
-                }
-            });
-
-            // Hide name tooltips when zoomed out
-            this.groups['names'].getLayers().forEach(function (layer: any) {
-                if (zoom >= 19) {
-                    layer._tooltip.setOpacity(1);
-                } else {
-                    layer._tooltip.setOpacity(0);
                 }
             });
         });
@@ -625,7 +583,6 @@ export class Editor {
         this.sqmTooltip.setLatLng([0, 0]);
         this.sqmTooltip.addTo(this._map);
         this.sqmTooltip.closeTooltip();
-        this._nameTooltips = {};
 
         document.onkeydown = (evt: Event) => {
             this.keyEscapeListener(evt);

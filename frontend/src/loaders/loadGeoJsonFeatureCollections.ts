@@ -35,7 +35,10 @@ export const loadGeoJsonFeatureCollections = async (
             style: getStyleFunction(value),
             onEachFeature: function (feature, layer) {
                 if (tooltips) {
-                    layer.bindTooltip(feature.properties.name);
+                    layer.bindTooltip(feature.properties.name, {
+                      // permanent: true,
+                      className: 'name-tooltip'
+                    });
                 }
             },
         });

@@ -215,7 +215,7 @@ export class PopupContentFactory {
         const soundZoneField = document.createElement('select') as HTMLSelectElement;
         soundZoneField.id = 'soundZoneInput';
         soundZoneField.ariaLabelledBy = 'soundZoneInputLabel';
-        soundZoneField.title = 'Check soundguide layer to see sound zone locations';
+        soundZoneField.title = 'Check sound zones layer to see their locations';
         SOUND_ZONE_COLORS.forEach((color) => {
             const option = document.createElement('option');
             option.value = color;
