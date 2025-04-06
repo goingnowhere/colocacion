@@ -71,4 +71,4 @@ jobs:
             echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker image pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main
             docker container rm -f backend-dev
-            docker run -d --restart always --name backend-dev -p 8080:8080 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} -e DATABASE_FILEPATH=/data/dev/database.db
+            docker run -d --restart always --name backend-dev -p 8080:8080 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main -e DATABASE_FILEPATH=/data/dev/database.db
