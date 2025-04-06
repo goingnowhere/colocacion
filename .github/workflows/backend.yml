@@ -1,4 +1,4 @@
-name: Deploy backend
+name: Deploy dev backend
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
       packages: read
 
     steps:
-      - name: Deploy to dev server
+      - name: Deploy to server
         uses: appleboy/ssh-action@v1.2.2
         with:
           host: ${{ vars.DEV_SERVER_HOST }}
@@ -70,5 +70,5 @@ jobs:
           script: |
             echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker image pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main
-            docker container rm -f backend-dev
-            docker run -d --restart always --name backend-dev -p 8080:8080 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main -e DATABASE_FILEPATH=/data/dev/database.db
+            docker rm -f backend-dev
+            docker run -d --restart always --name backend-dev -p 8080:8080 -e DATABASE_FILEPATH=/data/database.db -v /data/dev/database.db:/data/database.db ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main

@@ -1,4 +1,4 @@
-name: Deploy frontend
+name: Deploy dev frontend
 
 on:
   push:
