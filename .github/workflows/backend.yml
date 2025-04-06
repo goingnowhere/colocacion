@@ -12,47 +12,69 @@ defaults:
   run:
     working-directory: backend
 
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}-backend
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
 
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
+      - name: Log in to the Container registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
         with:
-          dotnet-version: 8
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install dependencies
-        run: dotnet restore
-
-      - name: Build
-        run: dotnet publish
-
-      - name: Archive build artifacts
-        uses: actions/upload-artifact@v4
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@9ec57ed1fcdbf14dcef7dfbe97b2010124a938b7
         with:
-          name: backend-build
-          path: backend/bin/Release/net8.0
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
-  deploy:
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - name: Retrieve build artifacts
-        uses: actions/download-artifact@v4
+      - name: Build and push Docker image
+        id: push
+        uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
         with:
-          name: backend-build
-          path: backend-build/
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
 
-      - name: Deploy to dev server
-        uses: easingthemes/ssh-deploy@v5.1.1
+      - name: Generate artifact attestation
+        uses: actions/attest-build-provenance@v2
         with:
-          SSH_PRIVATE_KEY: ${{ secrets.DEV_SERVER_SSH_PRIVATE_KEY }}
-          SOURCE: backend-build/
-          REMOTE_HOST: ${{ vars.DEV_SERVER_HOST }}
-          REMOTE_USER: ${{ vars.DEV_SERVER_USER }}
-          TARGET: ${{ vars.DEV_SERVER_BACKEND_PATH }}
-          SCRIPT_AFTER: systemctl restart mapserver.service
-          SCRIPT_AFTER_REQUIRED: true
+          subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+  # deploy:
+  #   runs-on: ubuntu-latest
+  #   needs: build
+
+  #   steps:
+  #     - name: Retrieve build artifacts
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: backend-build
+  #         path: backend-build/
+
+  #     - name: Deploy to dev server
+  #       uses: appleboy/ssh-action@1.2.2
+  #       with:
+  #         host: ${{ vars.DEV_SERVER_HOST }}
+  #         username: ${{ vars.DEV_SERVER_USER }}
+  #         script: |
+  #           docker image pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+  #           docker container stop flask
+  #           docker container rm flask
+  #           docker container -d --restart always --name backend-dev -p 8080:8080 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} -e DATABASE_FILEPATH=/data/dev/database.db

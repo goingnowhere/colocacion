@@ -14,7 +14,7 @@ npm run serve
 ## Build for production
 
 ```bash
-npm run ci
+npm ci
 npm run build
 ```
 
