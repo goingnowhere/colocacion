@@ -9,3 +9,4 @@ export { isSmallerThanNeeded } from './isSmallerThanNeeded';
 export { isBufferOverlappingRecursive } from './isBufferOverlappingRecursive';
 export { isOutsideSoundZone } from './isOutsideSoundZone';
 export { isOutsidePowerZone } from './isOutsidePowerZone';
+export { isInsideKidsFriendlyZone } from './isInsideKidsFriendlyZone';

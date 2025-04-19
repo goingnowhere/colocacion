@@ -38,9 +38,11 @@ export class PopupContentFactory {
                                     <b>Contact:</b> ${DOMPurify.sanitize(entityContactInfo)}
                                     </br>
                                     <b style="text-align:right;">Sound Zone:</b> ${entitySoundZone}
-                                    </p>
+                                    </br>
                                     <b style="text-align:right;">Power needed:</b> ${entity.powerNeed ? 'yes' : 'no'}
                                     </br>
+                                    <b style="text-align:right;">Adult:</b> ${entity.adult ? 'yes' : 'no'}
+                                    </p>
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
                                         <b>${entity.area}</b> m² -
                                         ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''}
@@ -258,6 +260,33 @@ export class PopupContentFactory {
         powerNeededLabelAndInput.appendChild(powerNeededInput);
 
         content.appendChild(powerNeededLabelAndInput);
+
+
+        const adultLabelAndInput = document.createElement('div');
+        adultLabelAndInput.style.display = 'flex';
+        adultLabelAndInput.style.flexDirection = 'row';
+        adultLabelAndInput.style.alignItems = 'baseline';
+        adultLabelAndInput.style.justifyContent = 'space-between';
+
+        const adultInputLabel = document.createElement('b');
+        adultInputLabel.innerHTML = 'Adult';
+        adultInputLabel.id = 'adultInputLabel';
+        adultLabelAndInput.appendChild(adultInputLabel);
+
+        const adultInput = document.createElement('input') as HTMLInputElement;
+        adultInput.title = 'Check if your barrio is not kids-friendly';
+        adultInput.type = 'checkbox';
+        adultInput.ariaLabelledBy = 'adultInputLabel';
+        adultInput.checked = Boolean(entity.adult);
+        adultInput.oninput = () => {
+            //@ts-ignore
+            entity.adult = adultInput.checked;
+            refreshEntity(entity);
+            updateOnScreenDisplay(entity);
+        };
+        adultLabelAndInput.appendChild(adultInput);
+
+        content.appendChild(adultLabelAndInput);
 
         content.appendChild(document.createElement('p'));
 
@@ -485,6 +514,7 @@ export class PopupContentFactory {
                         entity.nrOfPeople = entity.revisions[revisionentity].nrOfPeople;
                         entity.additionalSqm = entity.revisions[revisionentity].additionalSqm;
                         entity.powerNeed = entity.revisions[revisionentity].powerNeed;
+                        entity.adult = entity.revisions[revisionentity].adult;
                         entity.color = entity.revisions[revisionentity].color;
                         entity.supressWarnings = entity.revisions[revisionentity].supressWarnings;
                     };

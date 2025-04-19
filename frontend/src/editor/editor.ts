@@ -676,6 +676,13 @@ export class Editor {
                 changeLong: `Someone changed power need from ${previous.powerNeed} to ${current.powerNeed}.`,
             });
         }
+        if (current.adult != previous.adult) {
+            differences.push({
+                what: 'Adult',
+                changeShort: 'Adult Changed',
+                changeLong: `Someone changed adult from ${previous.adult} to ${current.adult}.`,
+            });
+        }
         if (current.color != previous.color) {
             differences.push({
                 what: 'Color',

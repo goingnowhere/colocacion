@@ -154,6 +154,7 @@ export class MapEntity implements EntityDTO {
     public nrOfPeople: number;
     public additionalSqm: number;
     public powerNeed: boolean;
+    public adult: boolean;
     public color: string;
     public supressWarnings: boolean = false;
     public soundZone: string;
@@ -229,6 +230,7 @@ export class MapEntity implements EntityDTO {
         this.nrOfPeople = barrioFeature.properties.nrOfPeople ?? 0;
         this.additionalSqm = barrioFeature.properties.additionalSqm ?? 0;
         this.powerNeed = Boolean(barrioFeature.properties.powerNeed);
+        this.adult = Boolean(barrioFeature.properties.adult);
         this.color = barrioFeature.properties.color ?? DefaultColor;
         this.supressWarnings = barrioFeature.properties.supressWarnings ?? false;
         this.soundZone = barrioFeature.properties.soundZone;
@@ -321,6 +323,7 @@ export class MapEntity implements EntityDTO {
                 nrOfPeople: this.nrOfPeople,
                 additionalSqm: this.additionalSqm,
                 powerNeed: this.powerNeed,
+                adult: this.adult,
                 color: this.color,
                 supressWarnings: this.supressWarnings,
                 soundZone: this.soundZone,
