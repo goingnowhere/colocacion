@@ -42,3 +42,11 @@ Note: current file is just a placeholder
 ## KidsFriendlyZone.geojson
 
 To not be warned in this zone, entities should be kids friendly.
+
+## barriosData.json
+
+Data extracted from the barrio registration form. Used to pre-populate values for barrios.
+
+If you have access to the spreadsheet of responses, there is a menu on top:
+Nowhere > Export barrios data for the placement map
+that generates its content.

@@ -4,6 +4,7 @@
         "module": "NodeNext",
         "moduleResolution": "nodenext",
         "target": "es2020",
-        "allowSyntheticDefaultImports": true
+        "allowSyntheticDefaultImports": true,
+        "resolveJsonModule": true
     }
 }

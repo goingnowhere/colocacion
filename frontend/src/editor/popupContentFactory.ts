@@ -5,6 +5,10 @@ import { EntityDifferences } from '../entities/entity';
 import L from 'leaflet';
 import { SOUND_ZONE_COLORS } from '../utils/getCurrentSoundZone';
 
+import BARRIOS_DATA from './barriosData.json';
+
+const collator = Intl.Collator(undefined, {caseFirst: 'false'});
+
 export class PopupContentFactory {
     private _formatDate(
         timeStamp: any,
@@ -132,13 +136,40 @@ export class PopupContentFactory {
         content.innerHTML = ``;
         content.appendChild(document.createElement('label')).innerHTML = 'Name of barrio/area';
 
-        const nameField = document.createElement('input');
-        nameField.type = 'text';
+        const barriosNamesList: HTMLOptionElement[] = BARRIOS_DATA.map((b) => b.name).sort(collator.compare).map((b) => {
+          const el: HTMLOptionElement = document.createElement(('option'));
+          el.text = b;
+          return el;
+        });
+
+        const nameField: HTMLSelectElement = document.createElement('select');
+        nameField.append(...barriosNamesList);
         nameField.value = entity.name;
-        nameField.maxLength = 100;
-        nameField.placeholder = 'Enter barrio/area name here..';
         nameField.oninput = () => {
             entity.name = nameField.value;
+
+            // Prefill the info we got from the JSON file when changing the barrio
+            const barrioData = BARRIOS_DATA.find((b) => b.name === nameField.value);
+            if (barrioData) {
+              entity.contactInfo = barrioData.contact;
+              contactField.value = barrioData.contact;
+
+              entity.adult = barrioData.adult;
+              adultInput.checked = barrioData.adult;
+
+              entity.powerNeed = barrioData.powerNeed;
+              powerNeededInput.checked = barrioData.powerNeed;
+
+              entity.nrOfPeople = barrioData.people;
+              peopleField.value = String(barrioData.people);
+
+              entity.soundZone = barrioData.soundZone;
+              soundZoneField.value = barrioData.soundZone;
+
+              entity.additionalSqm = barrioData.size - barrioData.people * 10;
+              otherSqm.value = String(entity.additionalSqm);
+            }
+
             refreshEntity(entity);
         };
         content.appendChild(nameField);
