@@ -38,3 +38,7 @@ Colors: blue, green, yellow, orange, red.
 The power zones.
 
 Note: current file is just a placeholder
+
+## KidsFriendlyZone.geojson
+
+To not be warned in this zone, entities should be kids friendly.

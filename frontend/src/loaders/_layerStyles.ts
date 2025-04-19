@@ -156,7 +156,6 @@ export function getStyleFunction(name): StyleFunction {
                     fillOpacity: 0.75,
                     weight: 0,
                 };
-            case 'closetosanctuary':
             case 'greensoundzone':
                 return {
                     ...baseStyle,
@@ -175,6 +174,13 @@ export function getStyleFunction(name): StyleFunction {
                 return {
                     ...baseStyle,
                     color: 'yellow',
+                    fillOpacity: 0.5,
+                    weight: 0,
+                };
+            case 'kidsfriendly':
+                return {
+                    ...baseStyle,
+                    color: 'aquamarine',
                     fillOpacity: 0.5,
                     weight: 0,
                 };
