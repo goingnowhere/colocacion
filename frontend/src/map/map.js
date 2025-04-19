@@ -125,7 +125,7 @@ export const createMap = async () => {
     var availableLayers = {
         "Points of Interest": map.groups.poi,
         "Free Camping": map.groups.freecamping,
-        Power: map.groups.powergrid,
+        // Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
         Sound: map.groups.soundguide,
         "Roads": map.groups.road,

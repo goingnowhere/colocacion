@@ -85,6 +85,6 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'The roads should not be obstructed.',
         ),
         Rules.isOutsideSoundZone(groups),
-        Rules.isOutsidePowerZone(groups.powergrid),
+        // Rules.isOutsidePowerZone(groups.powergrid),
     ];
 }
