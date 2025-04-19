@@ -53,7 +53,11 @@ export const createMap = async () => {
 
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/CampingZones.geojson', false, (props) => ({
         ...props,
-        type: props.label === 'freecamping' ? 'freecamping' : 'area',
+        type: 'area',
+    }));
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/freecamping.geojson', false, (props) => ({
+        ...props,
+        type: 'freecamping',
     }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', true, (props) => ({
         ...props,
@@ -113,7 +117,7 @@ export const createMap = async () => {
 
     var availableLayers = {
         "Points of Interest": map.groups.poi,
-        "Free camping": map.groups.freecamping,
+        "Free Camping": map.groups.freecamping,
         Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
         Sound: map.groups.soundguide,

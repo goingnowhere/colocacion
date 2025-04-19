@@ -4,7 +4,9 @@
 
 The zones where users should be allowed to place their entities.
 
-Some features have a property `"label": "freecamping"` which means entities can't be placed here.
+## freecamping.geojson
+
+Areas reserved for free camping, which means entities can't be placed here.
 
 ## norg.geojson
 
