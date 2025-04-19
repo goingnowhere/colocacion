@@ -17,7 +17,7 @@ import { Editor } from '../editor';
 /** Initializes the leaflet map and load data to create layers */
 export const createMap = async () => {
     // Define the default visible map layers
-    let visibleLayers = new Set(['Points of Interest', 'Free Camping']);
+    let visibleLayers = new Set(['Roads', 'Free Camping', 'Points of Interest']);
 
     // Create map
     const map = L.map('map', {
@@ -58,6 +58,10 @@ export const createMap = async () => {
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/freecamping.geojson', false, (props) => ({
         ...props,
         type: 'freecamping',
+    }));
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/roads.geojson', false, (props) => ({
+        ...props,
+        type: 'road',
     }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', true, (props) => ({
         ...props,
@@ -109,6 +113,9 @@ export const createMap = async () => {
             case 'Free Camping': {
                 map.groups.freecamping.bringToBack();
             }
+            case 'Roads': {
+                map.groups.road.bringToBack();
+            }
             case 'Power': {
                 map.groups.powergrid.bringToBack();
             }
@@ -121,6 +128,7 @@ export const createMap = async () => {
         Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
         Sound: map.groups.soundguide,
+        "Roads": map.groups.road,
     };
 
     // Initialize the editor

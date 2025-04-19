@@ -8,6 +8,10 @@ The zones where users should be allowed to place their entities.
 
 Areas reserved for free camping, which means entities can't be placed here.
 
+## roads.geojson
+
+Area covered by the roads, not to be obstructed.
+
 ## norg.geojson
 
 Contains immovable areas that have a predefined purpose, such as the parking lot, the gate etc.

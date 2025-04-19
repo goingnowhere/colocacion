@@ -78,6 +78,12 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Overlapping parking',
             'This space is reserved for the parking lot, please let it free!',
         ),
+        Rules.isOverlappingOrContained(
+            groups.road,
+            3,
+            'Overlapping road',
+            'The roads should not be obstructed.',
+        ),
         Rules.isOutsideSoundZone(groups),
         Rules.isOutsidePowerZone(groups.powergrid),
     ];

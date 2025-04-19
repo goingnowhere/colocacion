@@ -1,5 +1,7 @@
+import type { StyleFunction } from "leaflet";
+
 /** Returns a a function that takes a gives back a style definition based on the given name of a geojson feature */
-export function getStyleFunction(name) {
+export function getStyleFunction(name): StyleFunction {
     return function () {
         const baseStyle = {
             opacity: 1,
@@ -71,11 +73,10 @@ export function getStyleFunction(name) {
                     fillOpacity: 0,
                     opacity: 0,
                 };
-            case 'fireroad':
+            case 'road':
                 return {
                     ...baseStyle,
-                    weight: 1.5,
-                    dashArray: '2',
+                    stroke: false,
                     color: '#f05039',
                     fillOpacity: 0.15,
                 };
