@@ -33,7 +33,7 @@ export function getStyleFunction(name): StyleFunction {
             case 'norg':
                 return {
                     ...baseStyle,
-                    color: 'orange',
+                    color: 'grey40',
                     fillOpacity: 0.5,
                 };
             case 'friends':
