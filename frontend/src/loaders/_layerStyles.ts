@@ -138,35 +138,35 @@ export function getStyleFunction(name): StyleFunction {
             case 'redsoundzone':
                 return {
                     ...baseStyle,
-                    color: '#b60d0d',
+                    color: '#F18289',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'orangesoundzone':
                 return {
                     ...baseStyle,
-                    color: '#ff6f16',
+                    color: '#FBC98E',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'yellowsoundzone':
                 return {
                     ...baseStyle,
-                    color: '#f4e512',
+                    color: '#FFEE7F',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'greensoundzone':
                 return {
                     ...baseStyle,
-                    color: '#00e300',
+                    color: '#CAE08F',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'bluesoundzone':
                 return {
                     ...baseStyle,
-                    color: '#29b6f3',
+                    color: '#8EB8DB',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
