@@ -122,6 +122,12 @@ export function getStyleFunction(name) {
                     fillOpacity: 0,
                     weight: 2,
                 };
+            case 'freecamping':
+                return {
+                    ...baseStyle,
+                    color: 'gray',
+                    fillOpacity: 0.5,
+                };
             case 'hiddenforbidden':
                 return {
                     color: 'black',
