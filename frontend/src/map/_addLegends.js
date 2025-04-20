@@ -6,7 +6,7 @@ export const addLegends = async (map, toggableLayers, visibleLayers) => {
     soundLegend.onAdd = function (map) {
         var div = L.DomUtil.create('div', 'legend');
         div.innerHTML +=
-            '<a target="blank" href="https://docs.google.com/document/d/1JjJArPpIsX-F82Xmcr2Y2dSPHtu2TjGTeYbP4ASkOWY"><img src="./img/soundlegend.png" alt="legend" width="150" height="165"></a>';
+            '<img src="./img/soundlegend.png" alt="legend"height="165">';
         return div;
     };
 
