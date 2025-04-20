@@ -1,5 +1,6 @@
 export { hasManyCoordinates } from './hasManyCoordinates';
 export { hasMissingFields } from './hasMissingFields';
+export { isBiggerThanAsked } from './isBiggerThanAsked';
 export { isBiggerThanNeeded } from './isBiggerThanNeeded';
 export { isCalculatedAreaTooBig } from './isCalculatedAreaTooBig';
 export { isInsideBoundaries, isNotInsideBoundaries } from './isInsideOrNotInsideBoundaries';

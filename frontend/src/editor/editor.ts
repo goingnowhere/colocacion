@@ -662,11 +662,11 @@ export class Editor {
                 changeLong: `Someone changed the number of people from ${previous.nrOfPeople} to ${current.nrOfPeople}.`,
             });
         }
-        if (current.additionalSqm != previous.additionalSqm) {
+        if (current.sizeSqm != previous.sizeSqm) {
             differences.push({
-                what: 'AdditionalSqm',
-                changeShort: 'AdditionalSqm Changed',
-                changeLong: `Someone changed additional Sqm from ${previous.additionalSqm} to ${current.additionalSqm}.`,
+                what: 'SizeSqm',
+                changeShort: 'SizeSqm Changed',
+                changeLong: `Someone changed requested size from ${previous.sizeSqm} to ${current.sizeSqm}.`,
             });
         }
         if (current.powerNeed != previous.powerNeed) {

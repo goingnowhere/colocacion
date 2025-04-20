@@ -29,7 +29,7 @@ const COLUMNS: Array<{ title: String; field: keyof Entity; [key: string]: any }>
     { title: 'Nr of People', field: 'nrOfPeople' },
     { title: 'Nr of Containers', field: 'nrOfContainers' },
     { title: 'Color', field: 'color', formatter: 'color' },
-    { title: 'Additional Square meters (m2)', field: 'additionalSqm' },
+    { title: 'Requested size (m2)', field: 'sizeSqm' },
     { title: 'Power need', field: 'powerNeed' },
     { title: 'Sound Zone', field: 'soundZone', formatter: 'color' },
     {
@@ -48,7 +48,7 @@ type Entity = {
     timeStamp: Date;
     isDeleted: boolean;
     deleteReason: string;
-    additionalSqm: number;
+    sizeSqm: number;
     color: string;
     contactInfo: string;
     description: string;
@@ -107,7 +107,7 @@ export const createStats = async () => {
             timeStamp: new Date(entry.timeStamp),
             isDeleted: Boolean(entry.isDeleted),
             deleteReason: String(entry.deleteReason),
-            additionalSqm: Number(properties.additionalSqm),
+            sizeSqm: Number(properties.sizeSqm),
             color: String(properties.color),
             contactInfo: String(properties.contactInfo),
             description: String(properties.description),

@@ -152,7 +152,7 @@ export class MapEntity implements EntityDTO {
     public name: string;
     public contactInfo: string;
     public nrOfPeople: number;
-    public additionalSqm: number;
+    public sizeSqm: number;
     public powerNeed: boolean;
     public adult: boolean;
     public color: string;
@@ -167,9 +167,6 @@ export class MapEntity implements EntityDTO {
 
             if (this.nrOfPeople) {
                 calculatedareaneed += this.nrOfPeople * this._sqmPerPerson;
-            }
-            if (this.additionalSqm) {
-                calculatedareaneed += this.additionalSqm;
             }
 
             return calculatedareaneed;
@@ -228,7 +225,7 @@ export class MapEntity implements EntityDTO {
         this.name = DOMPurify.sanitize(barrioFeature.properties.name);
         this.contactInfo = DOMPurify.sanitize(barrioFeature.properties.contactInfo) ?? '';
         this.nrOfPeople = barrioFeature.properties.nrOfPeople ?? 0;
-        this.additionalSqm = barrioFeature.properties.additionalSqm ?? 0;
+        this.sizeSqm = barrioFeature.properties.sizeSqm ?? 0;
         this.powerNeed = Boolean(barrioFeature.properties.powerNeed);
         this.adult = Boolean(barrioFeature.properties.adult);
         this.color = barrioFeature.properties.color ?? DefaultColor;
@@ -321,7 +318,7 @@ export class MapEntity implements EntityDTO {
                 name: DOMPurify.sanitize(this.name).substring(0, 100),
                 contactInfo: DOMPurify.sanitize(this.contactInfo),
                 nrOfPeople: this.nrOfPeople,
-                additionalSqm: this.additionalSqm,
+                sizeSqm: this.sizeSqm,
                 powerNeed: this.powerNeed,
                 adult: this.adult,
                 color: this.color,

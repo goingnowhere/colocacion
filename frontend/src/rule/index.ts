@@ -50,8 +50,7 @@ export class Rule {
 /** Utility function to generate a rule generator function to be used with the editor */
 export function generateRulesForEditor(groups: any, placementLayers: any): () => Array<Rule> {
     return () => [
-        Rules.isBiggerThanNeeded(),
-        Rules.isCalculatedAreaTooBig(),
+        Rules.isBiggerThanAsked(),
         Rules.hasMissingFields(),
         Rules.isOverlapping(
             placementLayers,

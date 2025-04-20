@@ -30,7 +30,7 @@ export class PopupContentFactory {
     ): HTMLElement {
         const content = document.createElement('div');
 
-        const personText = entity.nrOfPeople === 1 ? ' person,' : ' people,';
+        const personText = entity.nrOfPeople === 1 ? ' person,' : ' people';
         const entityName = entity.name ? entity.name : 'No name yet';
         const entityContactInfo = entity.contactInfo
             ? entity.contactInfo
@@ -48,13 +48,12 @@ export class PopupContentFactory {
                                     <b style="text-align:right;">Adult:</b> ${entity.adult ? 'yes' : 'no'}
                                     </p>
                                     <div style="font-size: 14px; color:#5c5c5c; margin-bottom: 10px !important">
-                                        <b>${entity.area}</b> m² -
-                                        ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''}
-                                        ${
-                                            entity.additionalSqm > 0
-                                                ? '<b>' + entity.additionalSqm + '</b> m² other'
+                                        <b>${entity.area}</b> m² ${
+                                            entity.sizeSqm > 0
+                                                ? '(' + entity.sizeSqm + ' m² requested)'
                                                 : ''
-                                        }
+                                        } -
+                                        ${entity.nrOfPeople > 0 ? '<b>' + entity.nrOfPeople + '</b>' + personText : ''}
                                     </div>
                                     `;
 
@@ -125,9 +124,7 @@ export class PopupContentFactory {
                 areaInfo = div;
             }
             areaInfo.innerHTML =
-                'With this amount of people and extra m² such as art, kitchen tents and structures, a suggested camp size is <b>' +
-                entity?.calculatedAreaNeeded +
-                'm²</b>. Currently the area is <b>' +
+                'Currently the drawn area on the map is <b>' +
                 entity?.area +
                 'm².</b>';
         };
@@ -161,13 +158,13 @@ export class PopupContentFactory {
               powerNeededInput.checked = barrioData.powerNeed;
 
               entity.nrOfPeople = barrioData.people;
-              peopleField.value = String(barrioData.people);
+              peopleInput.value = String(barrioData.people);
 
               entity.soundZone = barrioData.soundZone;
               soundZoneField.value = barrioData.soundZone;
 
-              entity.additionalSqm = barrioData.size - barrioData.people * 10;
-              otherSqm.value = String(entity.additionalSqm);
+              entity.sizeSqm = barrioData.size;
+              sizeSqmInput.value = String(barrioData.size);
             }
 
             refreshEntity(entity);
@@ -188,42 +185,59 @@ export class PopupContentFactory {
         };
         content.appendChild(contactField);
 
-        content.appendChild(document.createElement('br'));
-        content.appendChild(document.createElement('b')).innerHTML = 'People';
+        const peopleLabelAndInput = document.createElement('div');
+        peopleLabelAndInput.style.display = 'flex';
+        peopleLabelAndInput.style.flexDirection = 'row';
+        peopleLabelAndInput.style.alignItems = 'baseline';
+        peopleLabelAndInput.style.justifyContent = 'space-between';
 
-        const peopleField = document.createElement('input');
-        peopleField.title = '10m² per person';
-        peopleField.style.width = '5em';
-        peopleField.style.marginBottom = '7px';
-        peopleField.style.marginLeft = '150px';
-        peopleField.type = 'number';
-        peopleField.value = String(entity.nrOfPeople);
-        peopleField.min = '0';
-        peopleField.oninput = () => {
-            entity.nrOfPeople = Number(peopleField.value);
-            updateTextAboutNeededSpace(entity);
+        const peopleInputLabel = document.createElement('b');
+        peopleInputLabel.innerHTML = 'People';
+        peopleInputLabel.id = 'peopleInputLabel';
+        peopleLabelAndInput.appendChild(peopleInputLabel);
+
+        const peopleInput = document.createElement('input');
+        peopleInput.title = 'Number of people expected in the barrio';
+        peopleInput.ariaLabelledBy = 'peopleInputLabel';
+        peopleInput.style.width = '6em';
+        peopleInput.style.marginBottom = '7px';
+        peopleInput.type = 'number';
+        peopleInput.value = String(entity.nrOfPeople);
+        peopleInput.min = '0';
+        peopleInput.oninput = () => {
+            entity.nrOfPeople = Number(peopleInput.value);
         };
-        content.appendChild(peopleField);
+        peopleLabelAndInput.appendChild(peopleInput);
 
-        const personText = document.createElement('span');
-        personText.innerHTML = ' x 10m²';
-        personText.style.fontSize = '12px';
-        content.appendChild(personText);
+        content.appendChild(peopleLabelAndInput);
 
-        content.appendChild(document.createElement('br'));
-        content.appendChild(document.createElement('b')).innerHTML = 'Other stuff in m²';
-        const otherSqm = document.createElement('input');
-        otherSqm.title = 'Area needed for kitchen, storage, workshop tents etc.';
-        otherSqm.style.width = '5em';
-        otherSqm.style.marginLeft = '90px';
-        otherSqm.type = 'number';
-        otherSqm.value = String(entity.additionalSqm);
-        otherSqm.min = '0';
-        otherSqm.oninput = () => {
-            entity.additionalSqm = Number(otherSqm.value);
-            updateTextAboutNeededSpace(entity);
+        const sizeSqmLabelAndInput = document.createElement('div');
+        sizeSqmLabelAndInput.style.display = 'flex';
+        sizeSqmLabelAndInput.style.flexDirection = 'row';
+        sizeSqmLabelAndInput.style.alignItems = 'baseline';
+        sizeSqmLabelAndInput.style.justifyContent = 'space-between';
+
+        const sizeSqmInputLabel = document.createElement('b');
+        sizeSqmInputLabel.style.flex = "1";
+        sizeSqmInputLabel.style.whiteSpace = "no-wrap";
+        sizeSqmInputLabel.innerHTML = 'Expected size (in m²)';
+        sizeSqmInputLabel.id = 'sizeSqmInputLabel';
+        sizeSqmLabelAndInput.appendChild(sizeSqmInputLabel);
+
+        const sizeSqmInput = document.createElement('input');
+        sizeSqmInput.title = 'Number of sizeSqm expected in the barrio';
+        sizeSqmInput.ariaLabelledBy = 'sizeSqmInputLabel';
+        sizeSqmInput.style.width = '6em';
+        sizeSqmInput.style.marginBottom = '7px';
+        sizeSqmInput.type = 'number';
+        sizeSqmInput.value = String(entity.sizeSqm);
+        sizeSqmInput.min = '0';
+        sizeSqmInput.oninput = () => {
+            entity.sizeSqm = Number(sizeSqmInput.value);
         };
-        content.appendChild(otherSqm);
+        sizeSqmLabelAndInput.appendChild(sizeSqmInput);
+
+        content.appendChild(sizeSqmLabelAndInput);
 
         let areaInfo = content.appendChild(document.createElement('div'));
         areaInfo.id = 'areaInfo';
@@ -543,7 +557,7 @@ export class PopupContentFactory {
                         entity.name = entity.revisions[revisionentity].name;
                         entity.contactInfo = entity.revisions[revisionentity].contactInfo;
                         entity.nrOfPeople = entity.revisions[revisionentity].nrOfPeople;
-                        entity.additionalSqm = entity.revisions[revisionentity].additionalSqm;
+                        entity.sizeSqm = entity.revisions[revisionentity].sizeSqm;
                         entity.powerNeed = entity.revisions[revisionentity].powerNeed;
                         entity.adult = entity.revisions[revisionentity].adult;
                         entity.color = entity.revisions[revisionentity].color;
