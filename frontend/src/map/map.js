@@ -17,7 +17,7 @@ import { Editor } from '../editor';
 /** Initializes the leaflet map and load data to create layers */
 export const createMap = async () => {
     // Define the default visible map layers
-    let visibleLayers = new Set(['Roads', 'Free Camping', 'Points of Interest']);
+    let visibleLayers = new Set(['Roads', 'Free Camping']);
 
     // Create map
     const map = L.map('map', {
@@ -130,7 +130,7 @@ export const createMap = async () => {
     });
 
     var availableLayers = {
-        "Points of Interest": map.groups.poi,
+        "Points of Interest 2024": map.groups.poi,
         "Free Camping": map.groups.freecamping,
         // Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
