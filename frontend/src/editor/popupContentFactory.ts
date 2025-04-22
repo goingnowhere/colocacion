@@ -3,10 +3,10 @@ import { MapEntity, MapEntityRepository } from '../entities';
 import * as Buttons from './buttonsFactory';
 import { EntityDifferences } from '../entities/entity';
 import L from 'leaflet';
-import { SOUND_ZONE_COLORS } from '../utils/getCurrentSoundZone';
 
 import BARRIOS_DATA from './barriosData.json';
 
+const SOUND_ZONE_COLORS = ['blue', 'green', 'yellow', 'orange', 'red'];
 const collator = Intl.Collator(undefined, {caseFirst: 'false'});
 
 export class PopupContentFactory {
