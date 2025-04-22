@@ -247,7 +247,7 @@
     "adult": true,
     "people": 25,
     "size": 1000,
-    "soundZone": "orange",
+    "soundZone": "yellow",
     "containers": 1,
     "portakabins": 0,
     "powerNeed": false
@@ -425,6 +425,61 @@
     "size": 1000,
     "soundZone": "yellow",
     "containers": 0,
+    "portakabins": 0,
+    "powerNeed": true
+  },
+  {
+    "name": "Camp Cambio",
+    "contact": "Johann Kaden",
+    "adult": false,
+    "people": 60,
+    "size": 1500,
+    "soundZone": "orange",
+    "containers": 1,
+    "portakabins": 0,
+    "powerNeed": false
+  },
+  {
+    "name": "Übertown",
+    "contact": "Josh Forrester",
+    "adult": false,
+    "people": 60,
+    "size": 2800,
+    "soundZone": "red",
+    "containers": 5,
+    "portakabins": 6,
+    "powerNeed": true
+  },
+  {
+    "name": "Swiss Camp",
+    "contact": "Paul Pickup",
+    "adult": false,
+    "people": 25,
+    "size": 1000,
+    "soundZone": "yellow",
+    "containers": 1,
+    "portakabins": 1,
+    "powerNeed": true
+  },
+  {
+    "name": "VIP Freecamp",
+    "contact": "Sarrouy Mathieu",
+    "adult": false,
+    "people": 10,
+    "size": 300,
+    "soundZone": "green",
+    "containers": 2,
+    "portakabins": 0,
+    "powerNeed": false
+  },
+  {
+    "name": "No",
+    "contact": "Lennart Linde",
+    "adult": true,
+    "people": 55,
+    "size": 1000,
+    "soundZone": "yellow",
+    "containers": 2,
     "portakabins": 0,
     "powerNeed": true
   }
