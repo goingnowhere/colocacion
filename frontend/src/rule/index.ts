@@ -64,12 +64,12 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Outside camping zones.',
             'You are outside the authorized camping zones (black dashed lines).',
         ),
-        Rules.isNotInsideBoundaries(
-            groups.lightningRods,
-            2,
-            'Not protected from lightning',
-            'You are too far from a lightning rod. Maximum distance to rods is 90m.',
-        ),
+        // Rules.isNotInsideBoundaries(
+        //     groups.lightningRods,
+        //     2,
+        //     'Not protected from lightning',
+        //     'You are too far from a lightning rod. Maximum distance to rods is 90m.',
+        // ),
         Rules.isOverlappingOrContained(groups.norg, 3, 'Overlapping Norg', 'Please move away from Norg structures'),
         Rules.isOverlappingOrContained(
             groups.parking,
