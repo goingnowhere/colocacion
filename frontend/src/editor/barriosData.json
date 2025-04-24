@@ -482,5 +482,16 @@
     "containers": 2,
     "portakabins": 0,
     "powerNeed": true
+  },
+  {
+    "name": "Dusty Dreamers",
+    "contact": "Jeronimo",
+    "adult": false,
+    "people": 20,
+    "size": 500,
+    "soundZone": "yellow",
+    "containers": 0,
+    "portakabins": 0,
+    "powerNeed": false
   }
 ]
