@@ -315,16 +315,247 @@ export async function createMap() {
     },
   }).addTo(map);
 
+  // References for container editing
+  let activeContainer: L.GeoJSON | null = null;
+  let containerSaveForm: HTMLElement | null = null;
+  let instructionMsg: HTMLElement | null = null;
+
   L.geoJSON(containers, {
-    pmIgnore: true,
     style: getStyleFunction('container'),
     onEachFeature: function (feature, layer) {
         layer.bindTooltip(feature.properties.name, {
           className: 'name-tooltip'
         });
+
+        layer.pm.disable();
+
+        const popupContent = document.createElement('div');
+        popupContent.innerHTML = `
+          <b>${feature.properties.name}</b>
+        `;
+
+        // Add buttons container with styling
+        const buttonsContainer = document.createElement('div');
+        buttonsContainer.className = 'container-buttons';
+        buttonsContainer.style.marginTop = '10px';
+        buttonsContainer.style.display = 'flex';
+        buttonsContainer.style.gap = '8px';
+        popupContent.appendChild(buttonsContainer);
+
+        // Add edit button
+        const editButton = document.createElement('button');
+        editButton.textContent = 'Edit';
+        editButton.className = 'edit-container-btn';
+        buttonsContainer.appendChild(editButton);
+
+        // Add remove button
+        const removeButton = document.createElement('button');
+        removeButton.textContent = 'Remove';
+        removeButton.className = 'remove-container-btn';
+        buttonsContainer.appendChild(removeButton);
+
+        // Add event listeners
+        editButton.addEventListener('click', () => {
+          // Close the popup
+          layer.closePopup();
+
+          // Get the container feature and its barrio
+          const containerId = feature.properties.id;
+          const containerName = feature.properties.name;
+          const barrioId = feature.properties.barrioId;
+
+          console.log(`Editing container ${containerName} (${containerId}) from barrio ${barrioId}`);
+
+
+          // Create an editable version of the container
+          activeContainer = layer as L.GeoJSON;
+
+          // Enable editing with Leaflet-Geoman
+          activeContainer.pm.enable({
+            allowEditing: false,
+            allowRotation: true,
+            allowRemoval: false,
+            draggable: true,
+          });
+          map.pm.addControls({
+            drawControls: false,
+            editControls: true,
+            optionsControls: false,
+            customControls: false,
+
+            editMode: false,
+            cutPolygon: false,
+            dragMode: true,
+            rotateMode: true,
+            removalMode: false,
+          });
+
+          // Add instruction message
+          instructionMsg = document.createElement('div');
+          instructionMsg.style.position = 'fixed';
+          instructionMsg.style.top = '20px';
+          instructionMsg.style.left = '50%';
+          instructionMsg.style.transform = 'translateX(-50%)';
+          instructionMsg.style.padding = '10px';
+          instructionMsg.style.background = 'rgba(0, 0, 0, 0.7)';
+          instructionMsg.style.color = 'white';
+          instructionMsg.style.borderRadius = '5px';
+          instructionMsg.style.zIndex = '1000';
+          instructionMsg.style.textAlign = 'center';
+          instructionMsg.textContent = 'Use the move or rotate buttons on the left, and adjust the position of the container.';
+          document.body.appendChild(instructionMsg);
+
+          // Create container edit form
+          if (containerSaveForm) {
+            document.body.removeChild(containerSaveForm);
+          }
+
+          containerSaveForm = document.createElement('div');
+          containerSaveForm.className = 'container-save-form';
+          containerSaveForm.style.position = 'fixed';
+          containerSaveForm.style.bottom = '20px';
+          containerSaveForm.style.left = '20px';
+          containerSaveForm.style.padding = '15px';
+          containerSaveForm.style.background = 'white';
+          containerSaveForm.style.border = '1px solid #ccc';
+          containerSaveForm.style.borderRadius = '5px';
+          containerSaveForm.style.zIndex = '1000';
+
+          containerSaveForm.innerHTML = `
+            <h3>Edit Container</h3>
+            <div>
+              <label for="container-name">Name:</label>
+              <input type="text" id="container-name" value="${containerName}">
+            </div>
+            <div style="margin-top: 10px;">
+              <button id="save-container-btn">Save Changes</button>
+              <button id="cancel-container-btn">Cancel</button>
+            </div>
+          `;
+
+          document.body.appendChild(containerSaveForm);
+
+          // Add event listeners to save and cancel buttons
+          document.getElementById('save-container-btn')?.addEventListener('click', async () => {
+            if (!activeContainer) return;
+
+            // Get the updated GeoJSON after edits
+            const containerGeoJSON = ((activeContainer as L.GeoJSON).toGeoJSON() as FeatureCollection).features[0] as Feature<Polygon, { id: number; name: string; barrioId: number; type: 'container' }>;
+            const newContainerName = (document.getElementById('container-name') as HTMLInputElement).value;
+
+            // Update the properties
+            containerGeoJSON.properties.name = newContainerName;
+            containerGeoJSON.properties.id = containerId;
+            containerGeoJSON.properties.barrioId = barrioId;
+            containerGeoJSON.properties.type = 'container';
+
+            // Save the edited container inside its barrio
+            console.log('Saving edited container:', containerGeoJSON);
+
+            const barrio = barrios.find((b) => b.features[0].properties.id === barrioId);
+            const updatedFeatures = barrio.features.map(f =>
+              (f.properties.type === 'container' && f.properties.id === containerId)
+                ? containerGeoJSON : f
+            );
+            const updatedBarrio = { ...barrio, features: updatedFeatures };
+            const response = await fetch(`${ENTITY_API_ADDRESS}/${barrioId}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                id: containerGeoJSON.properties.barrioId,
+                timeStamp: (new Date()).toISOString(),
+                geoJson: JSON.stringify(updatedBarrio)
+              })
+            });
+            if (!response.ok) {
+              throw new Error(await response.text());
+            }
+
+            // Update the local data
+            barrios.splice(barrios.findIndex((fC) => fC.features[0].properties.id === containerGeoJSON.properties.barrioId), 1, updatedBarrio);
+
+            console.log('Container saved successfully');
+
+            // Cleanup
+            cleanup();
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.style.position = 'fixed';
+            successMsg.style.bottom = '20px';
+            successMsg.style.left = '20px';
+            successMsg.style.padding = '15px';
+            successMsg.style.background = 'rgba(76, 175, 80, 0.8)';
+            successMsg.style.color = 'white';
+            successMsg.style.borderRadius = '5px';
+            successMsg.style.zIndex = '1000';
+            successMsg.textContent = `Container "${newContainerName}" updated successfully!`;
+            document.body.appendChild(successMsg);
+
+            // Remove message after 3 seconds
+            setTimeout(() => {
+              document.body.removeChild(successMsg);
+            }, 3000);
+          });
+
+          document.getElementById('cancel-container-btn')?.addEventListener('click', () => {
+            cleanup();
+          });
+
+          // Helper function to clean up after editing
+          function cleanup() {
+            // Disable edit mode
+            map.pm.disableGlobalEditMode();
+            map.pm.removeControls();
+
+            // Remove the active container
+            if (activeContainer) {
+              activeContainer = null;
+            }
+
+            // Remove the form and instruction message
+            if (containerSaveForm) {
+              document.body.removeChild(containerSaveForm);
+              containerSaveForm = null;
+            }
+
+            if (instructionMsg) {
+              document.body.removeChild(instructionMsg);
+              instructionMsg = null;
+            }
+          }
+        });
+
+        removeButton.addEventListener('click', () => {
+          // Close the popup
+          layer.closePopup();
+
+          // Get the container feature and its barrio
+          const containerId = feature.properties.id;
+          const containerName = feature.properties.name;
+          const barrioId = feature.properties.barrioId;
+
+          // Ask for confirmation
+          if (confirm(`Are you sure you want to remove the container "${feature.properties.name}"?`)) {
+            // TODO: Implement the remove functionality
+            // 1. Find the parent barrio
+            // 2. Filter out this container from the barrio's features
+            // 3. Save the updated barrio to the backend
+            console.log(`Removing container ${containerName} (${containerId}) from barrio ${barrioId}`);
+
+            // Pseudocode:
+            // 1. Find barrio by barrioId
+            // 2. Filter out the container with containerId
+            // 3. Send PUT request to update the barrio without this container
+            // 4. Update the local data and refresh the map
+          }
+        });
+
+        layer.bindPopup(popupContent);
       }
     },
   ).addTo(map);
-
 
 }
