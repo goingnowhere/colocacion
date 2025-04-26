@@ -4,10 +4,10 @@
     "description": "A borderland map interface in Javascript",
     "main": "index.js",
     "scripts": {
-        "build": "esbuild src/main.js --minify --format=iife --bundle --outfile=public/bundle.js",
+        "build": "esbuild src/main.js src/containers.js --minify --format=iife --bundle --outdir=public",
         "format": "prettier --write .",
-        "watch": "esbuild src/main.js --sourcemap --format=iife --bundle --outfile=public/bundle.js --watch",
-        "serve": "esbuild src/main.js --sourcemap --format=iife --bundle --outfile=public/bundle.js --servedir=public --serve=127.0.0.1:3000"
+        "watch": "esbuild src/main.js src/containers.js --sourcemap --format=iife --bundle --outdir=public --watch",
+        "serve": "esbuild src/main.js src/containers.js --sourcemap --format=iife --bundle --outdir=public --servedir=public --serve=127.0.0.1:3000"
     },
     "repository": {
         "type": "git",

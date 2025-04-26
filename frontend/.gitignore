@@ -357,6 +357,10 @@ MigrationBackup/
 # generated code
 public/bundle.js
 public/bundle.js.map
+public/main.js
+public/main.js.map
+public/containers.js
+public/containers.js.map
 
 # Mac OS
 .DS_Store

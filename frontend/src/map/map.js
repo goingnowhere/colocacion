@@ -17,7 +17,7 @@ import { Editor } from '../editor';
 /** Initializes the leaflet map and load data to create layers */
 export const createMap = async () => {
     // Define the default visible map layers
-    let visibleLayers = new Set(['Roads', 'Free Camping']);
+    let visibleLayers = new Set(['Roads', 'Free Camping', 'Sound']);
 
     // Create map
     const map = L.map('map', {

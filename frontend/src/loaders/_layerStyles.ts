@@ -36,6 +36,12 @@ export function getStyleFunction(name): StyleFunction {
                     color: 'grey40',
                     fillOpacity: 0.5,
                 };
+            case 'barrio':
+                return {
+                    ...baseStyle,
+                    color: 'turquoise',
+                    fillOpacity: 0.5,
+                };
             case 'friends':
                 return {
                     ...baseStyle,
@@ -74,6 +80,7 @@ export function getStyleFunction(name): StyleFunction {
                     opacity: 0,
                 };
             case 'road':
+            case 'roads':
                 return {
                     ...baseStyle,
                     stroke: false,
