@@ -17,7 +17,15 @@ export function getStyleFunction(name): StyleFunction {
                     fillOpacity: 1,
                     color: '#c3c3c3',
                     weight: 0,
+                    dashArray: '',
                 };
+                case 'container:selected':
+                    return {
+                        ...baseStyle,
+                        fillOpacity: 1,
+                        color: 'red',
+                        weight: 0,
+                    };
             case 'naturereserve':
                 return {
                     ...baseStyle,
@@ -39,7 +47,13 @@ export function getStyleFunction(name): StyleFunction {
             case 'barrio':
                 return {
                     ...baseStyle,
-                    color: 'turquoise',
+                    color: 'lightblue',
+                    fillOpacity: 0.5,
+                };
+            case 'barrio:selected':
+                return {
+                    ...baseStyle,
+                    color: 'gold',
                     fillOpacity: 0.5,
                 };
             case 'friends':

@@ -1,12 +1,12 @@
-import { createMap } from './containers/map';
+import { createContainerMapForEntity } from './containers/map';
 
-/** Main method for index.html */
-async function index() {
-    // Create the map
-    try {
-        await createMap();
-    } catch (err) {
-        console.error(err);
-    }
+/** entityId should be provided in the URL, as parameter  */
+const url = new URL(window.location.href);
+const entityIdStr = url.searchParams.get('id');
+
+if (entityIdStr == null) {
+  throw new Error("Entity id should be provided in the URL");
 }
-window.indexMain = index;
+
+const entityId = parseInt(entityIdStr);
+createContainerMapForEntity(entityId);
