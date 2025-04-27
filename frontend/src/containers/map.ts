@@ -137,7 +137,7 @@ export async function createContainerMapForEntity(entityId: number) {
 
 
   // Add the selected barrio with a highlighted style
-  L.geoJSON(barrio, {
+  const barrioLayer = L.geoJSON(barrio, {
     pmIgnore: true,
     style: getStyleFunction('barrio:selected'),
     onEachFeature: function (feature, layer) {
@@ -155,7 +155,9 @@ export async function createContainerMapForEntity(entityId: number) {
       });
     }
   }).addTo(map);
-  // TODO Idea: center/fit the view on the barrio and containers
+
+  // Fit the view on the barrio
+  map.fitBounds(barrioLayer.getBounds());
 
   // Make the containers layer editable
   // They can be moved, rotated, removed, but we can't change their shapes
