@@ -3,6 +3,7 @@ import { MapEntity, MapEntityRepository } from '../entities';
 import * as Buttons from './buttonsFactory';
 import { EntityDifferences } from '../entities/entity';
 import L from 'leaflet';
+import { IS_EDITING_CONTAINERS_POSSIBLE } from '../../SETTINGS';
 
 import BARRIOS_DATA from './barriosData.json';
 
@@ -105,6 +106,20 @@ export class PopupContentFactory {
             });
             content.appendChild(editInfoButton);
         }
+
+        if (IS_EDITING_CONTAINERS_POSSIBLE) {
+          const containersText = document.createElement('p');
+          containersText.innerText = `Containers: ${entity.containers.length} currently placed`
+          content.appendChild(containersText);
+          // TODO idea: indicate how many containers are placed, versus the number indicated in the form
+          const editContainersButton = Buttons.simple('Place containers', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            window.location.href = `./containers.html?id=${entity.id}`;
+          });
+          content.appendChild(editContainersButton);
+        }
+
         return content;
     }
 

@@ -3,7 +3,7 @@ import '@geoman-io/leaflet-geoman-free';
 import * as Turf from '@turf/turf';
 import type { Rule } from '../rule';
 import DOMPurify from 'dompurify';
-import { GeoJSON, Feature, FeatureCollection } from 'geojson';
+import { GeoJSON, Feature, FeatureCollection, Polygon } from 'geojson';
 import { InvalidMapEntityGeoJSONError } from './errors';
 
 // For some reason leaflet doesn't export the type of this function, so
@@ -120,12 +120,31 @@ export function normalizeMapEntityGeoJson(mapEntityGeoJson: Feature | FeatureCol
     }
 }
 
-export function getBarrioFeature(mapEntityGeoJson: FeatureCollection): Feature {
-    return mapEntityGeoJson.features.find((f) => f.properties.isContainer !== true);
+export interface BarrioProperties {
+  name: string;
+  isContainer?: false;
+
+  contactInfo: string;
+  nrOfPeople: number;
+  sizeSqm: number;
+  powerNeed: boolean;
+  adult: boolean;
+  color: string;
+  supressWarnings?: boolean;
+  soundZone: string;
 }
 
-export function getContainersFeatures(mapEntityGeoJson: FeatureCollection): Feature[] {
-    return mapEntityGeoJson.features.filter((f) => f.properties.isContainer === true);
+export interface ContainerProperties {
+  isContainer: true;
+  name: string;
+}
+
+export function getBarrioFeature(mapEntityGeoJson: FeatureCollection<Polygon, BarrioProperties | ContainerProperties>): Feature<Polygon, BarrioProperties> {
+    return mapEntityGeoJson.features.find((f): f is Feature<Polygon, BarrioProperties> => f.properties.isContainer !== true);
+}
+
+export function getContainersFeatures(mapEntityGeoJson: FeatureCollection<Polygon, BarrioProperties | ContainerProperties>): Feature<Polygon, ContainerProperties>[] {
+    return mapEntityGeoJson.features.filter((f): f is Feature<Polygon, ContainerProperties> => f.properties.isContainer === true);
 }
 
 /**
