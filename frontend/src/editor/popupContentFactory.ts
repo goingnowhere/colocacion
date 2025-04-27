@@ -148,9 +148,6 @@ export class PopupContentFactory {
             // Prefill the info we got from the JSON file when changing the barrio
             const barrioData = BARRIOS_DATA.find((b) => b.name === nameField.value);
             if (barrioData) {
-              entity.contactInfo = barrioData.contact;
-              contactField.value = barrioData.contact;
-
               entity.adult = barrioData.adult;
               adultInput.checked = barrioData.adult;
 
