@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - containers
     paths:
       - frontend/**
       - .github/workflows/frontend.yml
