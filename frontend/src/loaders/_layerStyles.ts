@@ -94,7 +94,6 @@ export function getStyleFunction(name): StyleFunction {
                     opacity: 0,
                 };
             case 'road':
-            case 'roads':
                 return {
                     ...baseStyle,
                     stroke: false,
@@ -159,35 +158,35 @@ export function getStyleFunction(name): StyleFunction {
             case 'redsoundzone':
                 return {
                     ...baseStyle,
-                    fillColor: 'url(#stripes-red)',
+                    color: '#F18289',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'orangesoundzone':
                 return {
                     ...baseStyle,
-                    fillColor: 'url(#stripes-orange)',
+                    color: '#FBC98E',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'yellowsoundzone':
                 return {
                     ...baseStyle,
-                    fillColor: 'url(#stripes-yellow)',
+                    color: '#FFEE7F',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'greensoundzone':
                 return {
                     ...baseStyle,
-                    fillColor: 'url(#stripes-green)',
+                    color: '#CAE08F',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
             case 'bluesoundzone':
                 return {
                     ...baseStyle,
-                    fillColor: 'url(#stripes-blue)',
+                    color: '#8EB8DB',
                     fillOpacity: 0.75,
                     weight: 0,
                 };
