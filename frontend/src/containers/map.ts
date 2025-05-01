@@ -5,6 +5,7 @@ import { ENTITY_API_ADDRESS, MapEntityRepository } from "../entities/repository"
 import { featureCollection, center, point, polygon } from "@turf/turf";
 import "@geoman-io/leaflet-geoman-free";
 import { BarrioProperties, ContainerProperties } from "../entities/entity";
+import DOMPurify from "dompurify";
 
 /**
 * Creates a map to edit the containers of an entity
@@ -237,7 +238,7 @@ function generateContainer(barrioFeature: Feature<Polygon, BarrioProperties>, co
     [lng - lngOffset, lat + latOffset],
     [lng - lngOffset, lat - latOffset] // Close the polygon
   ]], {
-    name: containerName ?? `Container of ${barrioFeature.properties.name}`,
+    name: DOMPurify.sanitize(containerName) ?? `Container of ${barrioFeature.properties.name}`,
     isContainer: true,
   });
 }
