@@ -706,6 +706,15 @@ export class Editor {
                 changeLong: `Someone changed the polygon.`,
             });
         }
+        let currentContainers = JSON.stringify(current.containers.map((c) => c.toGeoJSON()));
+        let previousContainers = JSON.stringify(previous.containers.map((c) => c.toGeoJSON()));
+        if (currentContainers != previousContainers) {
+            differences.push({
+                what: 'Containers',
+                changeShort: 'Containers changed',
+                changeLong: `Someone changed the containers.`,
+            });
+        }
         if (differences.length == 0) {
             differences.push({
                 what: 'NoDifference',

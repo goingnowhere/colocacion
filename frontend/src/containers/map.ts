@@ -4,15 +4,7 @@ import { getStyleFunction } from "../loaders/_layerStyles";
 import { ENTITY_API_ADDRESS, MapEntityRepository } from "../entities/repository";
 import { featureCollection, center, point, polygon } from "@turf/turf";
 import "@geoman-io/leaflet-geoman-free";
-import { BarrioProperties, ContainerProperties, getBarrioFeature, getContainersFeatures } from "../entities/entity";
-
-
-// Represents an entity saved in the back-end
-interface Entity {
-  id: number;
-  // In an entity, the first feature of the collection is the barrio. The rest should be other objects, such as containers.
-  geojson: FeatureCollection<Polygon, BarrioProperties | ContainerProperties>;
-}
+import { BarrioProperties, ContainerProperties } from "../entities/entity";
 
 /**
 * Creates a map to edit the containers of an entity
@@ -56,22 +48,9 @@ export async function createContainerMapForEntity(entityId: number) {
   });
 
   // Loads entities (barrios and containers) from the back-end
-  const allEntities: Entity[] = (await fetch(ENTITY_API_ADDRESS).then((r) => r.json()))
-    .filter((f) => !f.isDeleted)
-    .map((f) => {
-      let geojson = JSON.parse(f.geoJson);
-      // Some barrios are only one feature (legacy data model), convert them as feature collection
-      if (geojson.type === 'Feature') {
-        geojson = featureCollection([geojson])
-      }
-      // Add the id of the barrio
-      geojson.features[0].properties.id = f.id;
-
-      return {
-        id: f.id,
-        geojson
-      };
-    });
+  const repository = new MapEntityRepository(() => []);
+  const allEntities = (await repository.entities())
+    .filter((f) => !f.isDeleted);
 
   // Find the selected barrio and isolate it
   const selectedEntity = allEntities.find((e) => e.id === entityId);
@@ -82,8 +61,8 @@ export async function createContainerMapForEntity(entityId: number) {
   }
 
   // Add all other barrios and containers as immovable entities to the map
-  const otherBarrios = featureCollection(otherEntities.map((b) => getBarrioFeature(b.geojson) as Feature<Polygon, BarrioProperties>));
-  const otherContainers = featureCollection(otherEntities.flatMap((b) => getContainersFeatures(b.geojson)));
+  const otherBarrios = featureCollection(otherEntities.map((b) => b.barrioFeature));
+  const otherContainers = featureCollection(otherEntities.flatMap((b) => b.containerFeatures));
   L.geoJSON(otherBarrios, {
     pmIgnore: true,
     style: getStyleFunction('barrio'),
@@ -103,14 +82,14 @@ export async function createContainerMapForEntity(entityId: number) {
     }
   }).addTo(map);
 
-  const barrio = getBarrioFeature(selectedEntity.geojson);
-  const containers = featureCollection(getContainersFeatures(selectedEntity.geojson));
+  const barrioFeature = selectedEntity.barrioFeature;
+  const containerFeatures = featureCollection(selectedEntity.containerFeatures);
 
   // Title
   const header = document.createElement('div');
   header.className= 'containers-map__header';
   const title = document.createElement('h1');
-  title.textContent = `Containers for ${barrio.properties.name}`;
+  title.textContent = `Containers for ${barrioFeature.properties.name}`;
   header.appendChild(title);
   const instructions = document.createElement('p');
   instructions.innerHTML = `Add ${leafletControlIcon('icon-add-container')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} containers using the buttons on the left.`;
@@ -128,8 +107,7 @@ export async function createContainerMapForEntity(entityId: number) {
 
   cancelButton.onclick = function cancel() {
     if (window.confirm('Your modification will be discarded. Are you sure?')) {
-      // Return to the main map
-      window.location.href = './';
+      returnToMainMap();
     }
   }
 
@@ -137,7 +115,7 @@ export async function createContainerMapForEntity(entityId: number) {
 
 
   // Add the selected barrio with a highlighted style
-  const barrioLayer = L.geoJSON(barrio, {
+  const barrioLayer = L.geoJSON(barrioFeature, {
     pmIgnore: true,
     style: getStyleFunction('barrio:selected'),
     onEachFeature: function (feature, layer) {
@@ -147,7 +125,7 @@ export async function createContainerMapForEntity(entityId: number) {
     }
   }).addTo(map);
   // and add its containers as en editable layer
-  const containerLayer = L.geoJSON(containers, {
+  const containerLayer = L.geoJSON<ContainerProperties, Polygon>(containerFeatures, {
     style: getStyleFunction('container:selected'),
     onEachFeature: function (feature, layer) {
       layer.bindTooltip(feature.properties.name, {
@@ -189,7 +167,7 @@ export async function createContainerMapForEntity(entityId: number) {
     onClick: function addContainerToLayer() {
       const containerName = window.prompt('Name of the new container:')
       containerLayer.addData(
-        generateContainer(barrio, containerName)
+        generateContainer(barrioFeature, containerName)
       )
       // Switch to drag mode
       map.pm.enableGlobalDragMode();
@@ -203,27 +181,24 @@ export async function createContainerMapForEntity(entityId: number) {
     "removalMode",
   ]);
 
-  saveButton.onclick = function onSave() {
-    const modifiedContainers = containerLayer.toGeoJSON();
-    console.log("SAVED NOT IMPLEMENTED YET - Modified containers:", modifiedContainers);
+  saveButton.onclick = async function() {
+    const modifiedContainersFeatureCollection = containerLayer.toGeoJSON();
 
-    // const response = await fetch(`${ENTITY_API_ADDRESS}/${barrioId}`, {
-    //             method: 'PUT',
-    //             headers: {
-    //               'Content-Type': 'application/json'
-    //             },
-    //             body: JSON.stringify({
-    //               id: containerGeoJSON.properties.barrioId,
-    //               timeStamp: (new Date()).toISOString(),
-    //               geoJson: JSON.stringify(updatedBarrio)
-    //             })
-    //           });
-    //           if (!response.ok) {
-    //             throw new Error(await response.text());
-    //           }
+    if (modifiedContainersFeatureCollection.type !== 'FeatureCollection') {
+      throw new Error(`The containers layer should be a FeatureCollection, not a ${modifiedContainersFeatureCollection}`);
+    }
+    if (modifiedContainersFeatureCollection.features.some((f) => f.geometry.type !== "Polygon")) {
+      throw new Error(`All containers should be Polygons`);
+    }
+
+    // @ts-ignore We checked the Polygon type of every feature just above
+    selectedEntity.containerFeatures = modifiedContainersFeatureCollection.features;
+
+    await repository.updateEntity(selectedEntity);
+
+    returnToMainMap();
   }
 }
-
 
 /**
 * Generates HTML to include leaflet icons in some text.
@@ -265,4 +240,8 @@ function generateContainer(barrioFeature: Feature<Polygon, BarrioProperties>, co
     name: containerName ?? `Container of ${barrioFeature.properties.name}`,
     isContainer: true,
   });
+}
+
+function returnToMainMap() {
+  window.location.href = './';
 }
