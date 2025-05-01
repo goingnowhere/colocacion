@@ -210,15 +210,15 @@ function leafletControlIcon(iconClass: string): string {
 }
 
 
+
 /**
-* Generates a feature for a new container, positionned at the middle of the barrio
+* Generates a feature for a new container, positioned at the middle of the barrio.
+* The polygon includes a small point on one side to indicate doors.
 */
 function generateContainer(barrioFeature: Feature<Polygon, BarrioProperties>, containerName?: string): Feature<Polygon, ContainerProperties> {
   const barrioCenter = center(barrioFeature.geometry);
   const containerCoords = barrioCenter.geometry.coordinates;
 
-  // Create a container polygon with standard 20ft shipping container dimensions: 6.096m x 2.438m (20ft x 8ft)
-  // Convert real-world meters to approximate lat/lng offsets
   const lat = containerCoords[1];
   const lng = containerCoords[0];
 
@@ -228,15 +228,21 @@ function generateContainer(barrioFeature: Feature<Polygon, BarrioProperties>, co
   // 1 degree longitude ≈ 83.2 km (varies with latitude)
   const latOffset = (2.438 / 2) / 111320; // Half-width in latitude degrees (2.438m)
   const lngOffset = (6.096 / 2) / 83200; // Half-length in longitude degrees (6.096m)
-
-  // TODO add something like a small triangle to indicate the doors side
+  const doorIndicatorLatRatio = 0.3;
+  const doorIndicatorLngRatio = 0.3;
 
   return polygon([[
-    [lng - lngOffset, lat - latOffset],
-    [lng + lngOffset, lat - latOffset],
-    [lng + lngOffset, lat + latOffset],
-    [lng - lngOffset, lat + latOffset],
-    [lng - lngOffset, lat - latOffset] // Close the polygon
+    [lng - lngOffset, lat - latOffset],   // bottom-left
+    [lng + lngOffset, lat - latOffset],   // bottom-right
+
+    // door indicator (triangle)
+    [lng + lngOffset, lat - latOffset * doorIndicatorLatRatio],
+    [lng + lngOffset + lngOffset * doorIndicatorLngRatio, lat],
+    [lng + lngOffset, lat + latOffset * doorIndicatorLatRatio],
+
+    [lng + lngOffset, lat + latOffset],   // top-right
+    [lng - lngOffset, lat + latOffset],   // top-left
+    [lng - lngOffset, lat - latOffset]    // close the polygon
   ]], {
     name: DOMPurify.sanitize(containerName) ?? `Container of ${barrioFeature.properties.name}`,
     isContainer: true,
