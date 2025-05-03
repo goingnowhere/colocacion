@@ -22,7 +22,7 @@ export const createMap = async () => {
     // Create map
     const map = L.map('map', {
         zoomControl: false,
-        maxZoom: 21,
+        maxZoom: 23,
         minZoom: 17,
         drawControl: true,
         attributionControl: false,
@@ -40,8 +40,8 @@ export const createMap = async () => {
 
     // Add the Google Satellite layer
     map.groups.googleSatellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-        maxZoom: 21,
-        maxNativeZoom: 20,
+        maxZoom: 23,
+        maxNativeZoom: 22,
         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
     }).addTo(map);
 

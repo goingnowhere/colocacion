@@ -16,15 +16,15 @@ export async function createContainerMapForEntity(entityId: number) {
   // Create map
   const map = L.map('map', {
     zoomControl: true,
-    maxZoom: 21,
+    maxZoom: 23,
     minZoom: 17,
     attributionControl: false,
   }).setView([41.69964, -0.13717], 17);
 
   // Add the Google Satellite layer
   const satelliteLayer = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-    maxZoom: 21,
-    maxNativeZoom: 20,
+    maxZoom: 23,
+    maxNativeZoom: 22,
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
   }).addTo(map);
 
