@@ -1,9 +1,10 @@
 import type { Feature, FeatureCollection, Polygon, Point } from "geojson";
 import L from "leaflet";
 import { getStyleFunction } from "../loaders/_layerStyles";
-import { ENTITY_API_ADDRESS, MapEntityRepository } from "../entities/repository";
+import { MapEntityRepository } from "../entities/repository";
 import { featureCollection, center, point, polygon } from "@turf/turf";
 import "@geoman-io/leaflet-geoman-free";
+import 'leaflet.polylinemeasure';
 import { BarrioProperties, ContainerProperties } from "../entities/entity";
 import DOMPurify from "dompurify";
 
@@ -204,6 +205,10 @@ export async function createContainerMapForEntity(entityId: number) {
 
     returnToMainMap();
   }
+
+  // Add the measure tool
+  let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
+  polylineMeasure.addTo(map);
 }
 
 /**
