@@ -10,22 +10,24 @@ export function getStyleFunction(name): StyleFunction {
             dashArray: '5',
         };
 
+        const containerStyle = {
+          opacity: 1,
+          fillOpacity: 1,
+          weight: 1.5,
+          fillColor: '#999999',
+          color: 'black',
+        };
+
         switch (name) {
             case 'container':
                 return {
-                    ...baseStyle,
-                    fillOpacity: 1,
-                    color: '#c3c3c3',
-                    weight: 0,
-                    dashArray: '',
+                    ...containerStyle,
+                    opacity: 0.5,
+                    fillOpacity: 0.5,
+                    dashArray: '5',
                 };
                 case 'container:selected':
-                    return {
-                        ...baseStyle,
-                        fillOpacity: 1,
-                        color: 'red',
-                        weight: 0,
-                    };
+                    return containerStyle;
             case 'naturereserve':
                 return {
                     ...baseStyle,

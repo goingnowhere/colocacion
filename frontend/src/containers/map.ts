@@ -96,6 +96,9 @@ export async function createContainerMapForEntity(entityId: number) {
   const instructions = document.createElement('p');
   instructions.innerHTML = `Add ${leafletControlIcon('icon-add-container')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} containers using the buttons on the left.`;
   header.appendChild(instructions);
+  const legend = document.createElement('img');
+  legend.src = 'img/container-legend.svg';
+  header.appendChild(legend);
   const actions = document.createElement('div');
   actions.className = 'containers-map__actions'
   const saveButton = document.createElement('button');
