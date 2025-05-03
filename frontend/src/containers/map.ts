@@ -76,7 +76,7 @@ export async function createContainerMapForEntity(entityId: number) {
   }).addTo(map);
   L.geoJSON(otherContainers, {
     pmIgnore: true,
-    style: getStyleFunction('container'),
+    style: getStyleFunction('container:other'),
     onEachFeature: function (feature, layer) {
       layer.bindTooltip(feature.properties.name, {
         className: 'name-tooltip'
