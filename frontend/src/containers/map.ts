@@ -175,6 +175,11 @@ export async function createContainerMapForEntity(entityId: number) {
     }
   });
 
+  map.on("pm:remove", (e: { layer: L.Layer }) => {
+    // Remove the container form the layer
+    containerLayer.removeLayer(e.layer);
+  });
+
   map.pm.Toolbar.changeControlOrder([
     "addContainer",
     "dragMode",
