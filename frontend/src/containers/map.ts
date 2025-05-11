@@ -91,10 +91,10 @@ export async function createContainerMapForEntity(entityId: number) {
   const header = document.createElement('div');
   header.className= 'containers-map__header';
   const title = document.createElement('h1');
-  title.textContent = `Containers for ${barrioFeature.properties.name}`;
+  title.textContent = `Containers/cabins for ${barrioFeature.properties.name}`;
   header.appendChild(title);
   const instructions = document.createElement('p');
-  instructions.innerHTML = `Add ${leafletControlIcon('icon-add-container')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} containers using the buttons on the left.`;
+  instructions.innerHTML = `Add ${leafletControlIcon('icon-add-container')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} containers/cabins using the buttons on the left.`;
   header.appendChild(instructions);
   const legend = document.createElement('img');
   legend.src = 'img/container-legend.svg';
@@ -170,7 +170,7 @@ export async function createContainerMapForEntity(entityId: number) {
     title: "Add a container",
     toggle: false,
     onClick: function addContainerToLayer() {
-      const containerName = window.prompt('Name of the new container:')
+      const containerName = window.prompt('Name of the new container/cabin:')
       containerLayer.addData(
         generateContainer(barrioFeature, containerName)
       )

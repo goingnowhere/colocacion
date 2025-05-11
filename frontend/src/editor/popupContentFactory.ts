@@ -109,10 +109,10 @@ export class PopupContentFactory {
 
         if (IS_EDITING_CONTAINERS_POSSIBLE) {
           const containersText = document.createElement('p');
-          containersText.innerText = `Containers: ${entity.containers.length} currently placed`
+          containersText.innerText = `Containers/cabins: ${entity.containers.length} currently placed`
           content.appendChild(containersText);
           // TODO idea: indicate how many containers are placed, versus the number indicated in the form
-          const editContainersButton = Buttons.simple('Place containers', (e) => {
+          const editContainersButton = Buttons.simple('Place containers/cabins', (e) => {
             e.stopPropagation();
             e.preventDefault();
             window.location.href = `./containers.html?id=${entity.id}`;
