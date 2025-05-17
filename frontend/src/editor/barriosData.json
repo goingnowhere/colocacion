@@ -1,7 +1,6 @@
 [
   {
     "name": "It's a Grey Area",
-    "contact": "It's A Grey Area",
     "adult": false,
     "people": 17,
     "size": 1200,
@@ -12,7 +11,6 @@
   },
   {
     "name": "sssh!",
-    "contact": "Andrew Maitland Southern",
     "adult": false,
     "people": 60,
     "size": 2400,
@@ -23,7 +21,6 @@
   },
   {
     "name": "Hydra Jet",
-    "contact": "Jonas Lottner",
     "adult": true,
     "people": 30,
     "size": 1200,
@@ -34,7 +31,6 @@
   },
   {
     "name": "Yes!",
-    "contact": "Peter Drier",
     "adult": false,
     "people": 45,
     "size": 2000,
@@ -45,7 +41,6 @@
   },
   {
     "name": "Bread & Tomato",
-    "contact": "Julian Rizzon",
     "adult": false,
     "people": 48,
     "size": 1500,
@@ -56,7 +51,6 @@
   },
   {
     "name": "Eat Your Art Out",
-    "contact": "Tilke Wouters",
     "adult": false,
     "people": 55,
     "size": 2400,
@@ -67,7 +61,6 @@
   },
   {
     "name": "Jugaton",
-    "contact": "Neri Bluman",
     "adult": false,
     "people": 35,
     "size": 1000,
@@ -78,7 +71,6 @@
   },
   {
     "name": "Oasis Playground",
-    "contact": "Heiko Lampe",
     "adult": false,
     "people": 45,
     "size": 2000,
@@ -89,7 +81,6 @@
   },
   {
     "name": "Kosmozoo Barrio",
-    "contact": "Michel Piccaya",
     "adult": false,
     "people": 45,
     "size": 2000,
@@ -100,7 +91,6 @@
   },
   {
     "name": "Belly Town",
-    "contact": "Gilles Seiller",
     "adult": false,
     "people": 30,
     "size": 1000,
@@ -111,7 +101,6 @@
   },
   {
     "name": "Planet Pulpo",
-    "contact": "Shauna Christine Blackmon",
     "adult": false,
     "people": 40,
     "size": 625,
@@ -122,7 +111,6 @@
   },
   {
     "name": "Barrio del Sol",
-    "contact": "Lucas edwards",
     "adult": false,
     "people": 20,
     "size": 1000,
@@ -133,7 +121,6 @@
   },
   {
     "name": "Curious Creatures",
-    "contact": "Joel in 't Veld",
     "adult": true,
     "people": 70,
     "size": 2400,
@@ -144,7 +131,6 @@
   },
   {
     "name": "Camp Costume Camp",
-    "contact": "Ryan Frank",
     "adult": false,
     "people": null,
     "size": 1800,
@@ -155,7 +141,6 @@
   },
   {
     "name": "The JamHouse Barrio",
-    "contact": "Ilias Fanteev",
     "adult": false,
     "people": 25,
     "size": 625,
@@ -166,7 +151,6 @@
   },
   {
     "name": "Olive Odyssey",
-    "contact": "Álvaro Blázquez González",
     "adult": false,
     "people": 35,
     "size": 1000,
@@ -177,7 +161,6 @@
   },
   {
     "name": "Why Not?",
-    "contact": "William Ward",
     "adult": false,
     "people": 15,
     "size": 1200,
@@ -188,7 +171,6 @@
   },
   {
     "name": "Camp Fiasco",
-    "contact": "Jacopo Davolio",
     "adult": false,
     "people": 25,
     "size": 500,
@@ -199,7 +181,6 @@
   },
   {
     "name": "MoonCows",
-    "contact": "Moshe Raphaely",
     "adult": false,
     "people": 60,
     "size": 1800,
@@ -210,7 +191,6 @@
   },
   {
     "name": "Come&Play",
-    "contact": "Raphaela Isabelle Marianne Seeger",
     "adult": true,
     "people": 45,
     "size": 2400,
@@ -221,7 +201,6 @@
   },
   {
     "name": "The Garden of Joy",
-    "contact": "Marco Podini",
     "adult": true,
     "people": 120,
     "size": 2800,
@@ -232,7 +211,6 @@
   },
   {
     "name": "Ran'Dome",
-    "contact": "Anne Vignes",
     "adult": false,
     "people": 60,
     "size": 2800,
@@ -243,7 +221,6 @@
   },
   {
     "name": "Peach Please",
-    "contact": "Toby Walpert",
     "adult": true,
     "people": 25,
     "size": 1000,
@@ -254,7 +231,6 @@
   },
   {
     "name": "Mirage",
-    "contact": "Cyril L'Eplattenier",
     "adult": false,
     "people": 30,
     "size": 1000,
@@ -265,7 +241,6 @@
   },
   {
     "name": "Barrio Espace",
-    "contact": "Mickaël COENCA",
     "adult": false,
     "people": 60,
     "size": 1500,
@@ -276,7 +251,6 @@
   },
   {
     "name": "Herding Cats",
-    "contact": "Dmitrijs Sjatcihins",
     "adult": false,
     "people": 30,
     "size": 1200,
@@ -287,7 +261,6 @@
   },
   {
     "name": "NIMBY",
-    "contact": "Erik Westerduin",
     "adult": false,
     "people": 25,
     "size": 1200,
@@ -298,7 +271,6 @@
   },
   {
     "name": "Dust&Glow",
-    "contact": "Philip Cook",
     "adult": false,
     "people": 15,
     "size": 625,
@@ -309,7 +281,6 @@
   },
   {
     "name": "Arrête ton cirque (ATC)",
-    "contact": "Swann BENAKSAS",
     "adult": false,
     "people": 25,
     "size": 500,
@@ -320,7 +291,6 @@
   },
   {
     "name": "Charming Chickpeas",
-    "contact": "Dominic Müller",
     "adult": true,
     "people": 15,
     "size": 500,
@@ -331,7 +301,6 @@
   },
   {
     "name": "Cŵtch",
-    "contact": "Astrid O'Reilly ",
     "adult": false,
     "people": 20,
     "size": 1200,
@@ -342,7 +311,6 @@
   },
   {
     "name": "Here & Meow ofKhorse!",
-    "contact": "Juliette van der Weijde",
     "adult": false,
     "people": 80,
     "size": 2000,
@@ -353,7 +321,6 @@
   },
   {
     "name": "Wonderever ",
-    "contact": "Hannah and Ward",
     "adult": false,
     "people": 45,
     "size": 1800,
@@ -364,7 +331,6 @@
   },
   {
     "name": "Werkhaüs",
-    "contact": "Antoine DEPREUX",
     "adult": false,
     "people": 70,
     "size": 2000,
@@ -375,7 +341,6 @@
   },
   {
     "name": "[ˈχʊχːɪˌχæʃːtlɪ] ",
-    "contact": "Till fraser",
     "adult": false,
     "people": 45,
     "size": 2800,
@@ -386,7 +351,6 @@
   },
   {
     "name": "Mercurial Retrogrades",
-    "contact": "Christine Romeijn",
     "adult": false,
     "people": 28,
     "size": 1000,
@@ -397,7 +361,6 @@
   },
   {
     "name": "Hyperflow",
-    "contact": "David Encinas",
     "adult": false,
     "people": 35,
     "size": 1000,
@@ -408,7 +371,6 @@
   },
   {
     "name": "Sheepy Ship",
-    "contact": "Stephanie Maeder",
     "adult": true,
     "people": 30,
     "size": 1200,
@@ -419,7 +381,6 @@
   },
   {
     "name": "Le Gratin",
-    "contact": "Charlène Semblat",
     "adult": false,
     "people": 45,
     "size": 1000,
@@ -430,7 +391,6 @@
   },
   {
     "name": "Camp Cambio",
-    "contact": "Johann Kaden",
     "adult": false,
     "people": 60,
     "size": 1500,
@@ -441,7 +401,6 @@
   },
   {
     "name": "Übertown",
-    "contact": "Josh Forrester",
     "adult": false,
     "people": 60,
     "size": 2800,
@@ -452,7 +411,6 @@
   },
   {
     "name": "Swiss Camp",
-    "contact": "Paul Pickup",
     "adult": false,
     "people": 25,
     "size": 1000,
@@ -463,7 +421,6 @@
   },
   {
     "name": "VIP Freecamp",
-    "contact": "Sarrouy Mathieu",
     "adult": false,
     "people": 10,
     "size": 300,
@@ -474,7 +431,6 @@
   },
   {
     "name": "No",
-    "contact": "Lennart Linde",
     "adult": true,
     "people": 55,
     "size": 1000,
@@ -485,7 +441,6 @@
   },
   {
     "name": "Dusty Dreamers",
-    "contact": "Jeronimo",
     "adult": false,
     "people": 20,
     "size": 500,

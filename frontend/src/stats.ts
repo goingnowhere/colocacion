@@ -2,6 +2,7 @@ import { TabulatorFull } from 'tabulator-tables';
 import ExcelJS from 'exceljs';
 import { REPOSITORY_URL } from '../SETTINGS';
 import { getBarrioFeature, getContainersFeatures, normalizeMapEntityGeoJson } from './entities/entity';
+import { featureCollection } from '@turf/turf';
 
 /** The URL to the API */
 const ENTITIES_URL = REPOSITORY_URL + '/api/v1/mapentities';
@@ -160,4 +161,25 @@ export const createStats = async () => {
     btn.setAttribute('variant', 'primary');
     link.appendChild(btn);
     document.querySelector('#header').appendChild(link);
+
+    const linkDownloadGeoJSON = document.createElement('a');
+    const geojsonButton = document.createElement('sl-button');
+    geojsonButton.innerHTML = 'Download GeoJSON layer';
+    geojsonButton.setAttribute('variant', 'primary');
+    geojsonButton.onclick = async () => {
+      const resp = await fetch(ENTITIES_URL + (ID ? '/' + ID : ''));
+      const entries = await resp.json();
+
+    }
+    linkDownloadGeoJSON.download = 'barrios.geojson';
+    const geojsonData = entries.map((e) => {
+      const geoJSON = normalizeMapEntityGeoJson(JSON.parse(e.geoJson));
+      return getBarrioFeature(geoJSON);
+    });
+    const geoJsonString = JSON.stringify(featureCollection(geojsonData), null, 2);
+    const encoder = new TextEncoder();
+    const encodedGeojsonString = String.fromCharCode(...encoder.encode(geoJsonString));
+    linkDownloadGeoJSON.href = `data:application/json;,${encodeURIComponent(geoJsonString)}`;
+    linkDownloadGeoJSON.appendChild(geojsonButton);
+    document.querySelector('#header').appendChild(linkDownloadGeoJSON);
 };
