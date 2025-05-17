@@ -60,7 +60,6 @@ export async function createContainerMapForEntity(entityId?: number) {
 
   if (entityId == null) {
     // Barrio choice
-
     L.geoJSON(barrios, {
       pmIgnore: true,
       style: getStyleFunction('barrio'),
@@ -68,7 +67,15 @@ export async function createContainerMapForEntity(entityId?: number) {
         layer.bindTooltip(feature.properties.name, {
           className: 'name-tooltip'
         });
-        layer.bindPopup(`<a href="./containers.html?id=${feature.properties.entityId}">Place containers/cabins for ${feature.properties.name}</a>`)
+
+        const barrioEntity = allEntities.find((e) => e.id === feature.properties.entityId);
+
+        layer.bindPopup(`
+          <label>${feature.properties.name}</label>
+          <p>Containers: ${barrioEntity.containers.filter((c) => c.toGeoJSON().properties.type === 'container').length}</p>
+          <p>Cabins: ${barrioEntity.containers.filter((c) => c.toGeoJSON().properties.type === 'cabin').length}</p>
+          <a href="./containers.html?id=${feature.properties.entityId}"><button>Place containers/cabins</button></a>
+        `)
       }
     }).addTo(map);
 
@@ -128,11 +135,18 @@ export async function createContainerMapForEntity(entityId?: number) {
     title.textContent = `Containers/cabins for ${barrioFeature.properties.name}`;
     header.appendChild(title);
     const instructions = document.createElement('p');
-    instructions.innerHTML = `Add ${leafletControlIcon('icon-add-container')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} containers/cabins using the buttons on the left.`;
+    instructions.innerHTML = `Add a container ${leafletControlIcon('icon-add-container')} or a cabin ${leafletControlIcon('icon-add-cabin')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} them using the buttons on the left.`;
     header.appendChild(instructions);
-    const legend = document.createElement('img');
-    legend.src = 'img/container-legend.svg';
-    header.appendChild(legend);
+    const legends = document.createElement('div');
+    legends.style.display = 'flex';
+    legends.style.alignItems = 'flex-start';
+    const legendContainer = document.createElement('img');
+    legendContainer.src = 'img/container-legend.svg';
+    legends.appendChild(legendContainer);
+    const legendCabin = document.createElement('img');
+    legendCabin.src = 'img/cabin-legend.svg';
+    legends.appendChild(legendCabin);
+    header.appendChild(legends);
     const actions = document.createElement('div');
     actions.className = 'containers-map__actions'
     const saveButton = document.createElement('button');
@@ -213,9 +227,25 @@ export async function createContainerMapForEntity(entityId?: number) {
       title: "Add a container",
       toggle: false,
       onClick: function addContainerToLayer() {
-        const containerName = window.prompt('Name of the new container/cabin:')
+        const name = window.prompt('Name of the new container:')
         containerLayer.addData(
-          generateContainer(barrioFeature, containerName)
+          generateContainer(barrioFeature, name)
+        )
+        // Switch to drag mode
+        map.pm.enableGlobalDragMode();
+      }
+    });
+    // Custom button to add a cabin
+    map.pm.Toolbar.createCustomControl({
+      name: "addCabin",
+      className: "icon-add-cabin",
+      block: "edit",
+      title: "Add a cabin",
+      toggle: false,
+      onClick: function addContainerToLayer() {
+        const name = window.prompt('Name of the new cabin:')
+        containerLayer.addData(
+          generateCabin(barrioFeature, name)
         )
         // Switch to drag mode
         map.pm.enableGlobalDragMode();
@@ -229,6 +259,7 @@ export async function createContainerMapForEntity(entityId?: number) {
 
     map.pm.Toolbar.changeControlOrder([
       "addContainer",
+      "addCabin",
       "dragMode",
       "rotateMode",
       "removalMode",
@@ -270,7 +301,7 @@ function leafletControlIcon(iconClass: string): string {
 
 /**
 * Generates a feature for a new container, positioned at the middle of the barrio.
-* The polygon includes a small point on one side to indicate doors.
+* The polygon includes a small triangle on one side to indicate doors.
 */
 function generateContainer(barrioFeature: Feature<Polygon, BarrioProperties>, containerName?: string): Feature<Polygon, ContainerProperties> {
   const barrioCenter = center(barrioFeature.geometry);
@@ -301,8 +332,49 @@ function generateContainer(barrioFeature: Feature<Polygon, BarrioProperties>, co
     [lng - lngOffset, lat + latOffset],   // top-left
     [lng - lngOffset, lat - latOffset]    // close the polygon
   ]], {
-    name: DOMPurify.sanitize(containerName) ?? `Container of ${barrioFeature.properties.name}`,
+    name: containerName ? DOMPurify.sanitize(containerName) : `Container of ${barrioFeature.properties.name}`,
     isContainer: true,
+    type: 'container',
+  });
+}
+
+
+/**
+* Generates a feature for a new cabin, positioned at the middle of the barrio.
+* The polygon includes a small triangle on one side to indicate doors.
+*/
+function generateCabin(barrioFeature: Feature<Polygon, BarrioProperties>, cabinName?: string): Feature<Polygon, ContainerProperties> {
+  const barrioCenter = center(barrioFeature.geometry);
+  const containerCoords = barrioCenter.geometry.coordinates;
+
+  const lat = containerCoords[1];
+  const lng = containerCoords[0];
+
+  // Convert container dimensions to lat/lng offsets
+  // At this latitude:
+  // 1 degree latitude ≈ 111.32 km
+  // 1 degree longitude ≈ 83.2 km (varies with latitude)
+  const latOffset = (2.438 / 2) / 111320; // Half-width in latitude degrees (2.438m)
+  const lngOffset = (6.096 / 2) / 83200; // Half-length in longitude degrees (6.096m)
+  const doorIndicatorLatRatio = 0.3;
+  const doorIndicatorLngRatio = 0.3;
+
+  return polygon([[
+    [lng - lngOffset, lat - latOffset],   // bottom-left
+
+    // door indicator (triangle)
+    [lng - lngOffset * doorIndicatorLatRatio, lat - latOffset],
+    [lng, lat - latOffset - latOffset * doorIndicatorLatRatio],
+    [lng + lngOffset * doorIndicatorLatRatio, lat - latOffset],
+
+    [lng + lngOffset, lat - latOffset],   // bottom-right
+    [lng + lngOffset, lat + latOffset],   // top-right
+    [lng - lngOffset, lat + latOffset],   // top-left
+    [lng - lngOffset, lat - latOffset]    // close the polygon
+  ]], {
+    name: cabinName ? DOMPurify.sanitize(cabinName) : `Cabin of ${barrioFeature.properties.name}`,
+    isContainer: true,
+    type: 'cabin',
   });
 }
 

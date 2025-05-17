@@ -136,6 +136,7 @@ export interface BarrioProperties {
 
 export interface ContainerProperties {
   isContainer: true;
+  type: 'container' | 'cabin';
   name: string;
 }
 
