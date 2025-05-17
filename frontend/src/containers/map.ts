@@ -65,7 +65,8 @@ export async function createContainerMapForEntity(entityId?: number) {
       style: getStyleFunction('barrio'),
       onEachFeature: function (feature, layer) {
         layer.bindTooltip(feature.properties.name, {
-          className: 'name-tooltip'
+          className: 'name-tooltip',
+          permanent: true
         });
 
         const barrioEntity = allEntities.find((e) => e.id === feature.properties.entityId);
