@@ -5,8 +5,9 @@ const url = new URL(window.location.href);
 const entityIdStr = url.searchParams.get('id');
 
 if (entityIdStr == null) {
-  throw new Error("Entity id should be provided in the URL");
+  // Entity selection
+  createContainerMapForEntity(undefined);
+} else {
+  const entityId = parseInt(entityIdStr);
+  createContainerMapForEntity(entityId);
 }
-
-const entityId = parseInt(entityIdStr);
-createContainerMapForEntity(entityId);

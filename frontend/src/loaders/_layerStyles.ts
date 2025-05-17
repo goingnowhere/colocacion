@@ -101,6 +101,7 @@ export function getStyleFunction(name): StyleFunction {
                     opacity: 0,
                 };
             case 'road':
+            case 'roads':
                 return {
                     ...baseStyle,
                     stroke: false,
