@@ -2734,7 +2734,7 @@
       "properties": {
         "fid": 49,
         "isContainer": false,
-        "name": "Werkhaus",
+        "name": "Werkhaüs",
         "contactInfo": null,
         "nrOfPeople": null,
         "sizeSqm": null,
@@ -2743,7 +2743,8 @@
         "color": null,
         "supressWarnings": null,
         "soundZone": "yellow",
-        "label_name": "Werkhaus"
+        "label_name": "Werkhaüs",
+        "entityId": 101
       },
       "geometry": {
         "type": "Polygon",
