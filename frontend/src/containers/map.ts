@@ -72,12 +72,12 @@ export async function createContainerMapForEntity(entityId?: number) {
 
         const barrioEntity = allEntities.find((e) => e.id === feature.properties.entityId);
 
-        layer.bindPopup(`
+        layer.bindPopup(barrioEntity ? `
           <label>${feature.properties.name}</label>
           <p>Containers: ${barrioEntity.containers.filter((c) => c.toGeoJSON().properties.type === 'container').length}</p>
           <p>Cabins: ${barrioEntity.containers.filter((c) => c.toGeoJSON().properties.type === 'cabin').length}</p>
           <a href="./containers.html?id=${feature.properties.entityId}"><button>Place containers/cabins</button></a>
-        `)
+        ` : 'No corresponding barrio entity. Contact support to resolve 🆘 (@davinov on Discord)');
       }
     }).addTo(map);
 
