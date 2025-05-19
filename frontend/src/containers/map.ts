@@ -31,10 +31,11 @@ export async function createContainerMapForEntity(entityId?: number) {
 
   // Loads Norg zones, roads and freecamping zones
   const fixedZonesCollections: (FeatureCollection & { name?: string })[] = await Promise.all([
+    entityId == null ? null : fetch('./data/nw25/grid.geojson'), // Loads the grid only when placing containers
     fetch('./data/nw25/roads.geojson'),
     fetch('./data/nw25/norg.geojson'),
     // fetch('./data/nw25/freecamping.geojson'),
-  ].map(async (r) => (await r).json())
+  ].filter((f) => f != null).map(async (r) => (await r).json())
   );
   const fixedZonesLayer = fixedZonesCollections.map((fC) => {
     L.geoJSON(fC, {

@@ -19,6 +19,12 @@ export function getStyleFunction(name): StyleFunction {
         };
 
         switch (name) {
+            case 'grid':
+                return {
+                  opacity: 0.25,
+                  weight: 1,
+                  color: 'black',
+                }
             case 'container':
                 return {
                     ...containerStyle,
