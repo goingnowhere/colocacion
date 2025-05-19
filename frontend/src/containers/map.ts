@@ -142,6 +142,8 @@ export async function createContainerMapForEntity(entityId?: number) {
     const legends = document.createElement('div');
     legends.style.display = 'flex';
     legends.style.alignItems = 'flex-start';
+    legends.style.justifyContent = 'center';
+    legends.style.flexWrap = 'wrap';
     const legendContainer = document.createElement('img');
     legendContainer.src = 'img/container-legend.svg';
     legends.appendChild(legendContainer);
@@ -149,6 +151,9 @@ export async function createContainerMapForEntity(entityId?: number) {
     legendCabin.src = 'img/cabin-legend.svg';
     legends.appendChild(legendCabin);
     header.appendChild(legends);
+    const gridInfo = document.createElement('p');
+    gridInfo.textContent = "Grid is 10mx10m.";
+    header.appendChild(gridInfo);
     const actions = document.createElement('div');
     actions.className = 'containers-map__actions'
     const saveButton = document.createElement('button');
