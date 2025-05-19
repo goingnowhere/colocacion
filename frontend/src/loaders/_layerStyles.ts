@@ -10,13 +10,34 @@ export function getStyleFunction(name): StyleFunction {
             dashArray: '5',
         };
 
+        const containerStyle = {
+          opacity: 1,
+          fillOpacity: 1,
+          weight: 1,
+          fillColor: '#999999',
+          color: 'black',
+        };
+
         switch (name) {
+            case 'grid':
+                return {
+                  opacity: 0.25,
+                  weight: 1,
+                  color: 'black',
+                }
             case 'container':
                 return {
-                    ...baseStyle,
-                    fillOpacity: 1,
-                    color: '#c3c3c3',
-                    weight: 0,
+                    ...containerStyle,
+                };
+            case 'container:selected':
+                return {
+                  ...containerStyle,
+                  weight: 1.5,
+                };
+            case 'container:other':
+                return {
+                  ...containerStyle,
+                  dashArray: '5',
                 };
             case 'naturereserve':
                 return {
@@ -34,6 +55,18 @@ export function getStyleFunction(name): StyleFunction {
                 return {
                     ...baseStyle,
                     color: 'grey40',
+                    fillOpacity: 0.5,
+                };
+            case 'barrio':
+                return {
+                    ...baseStyle,
+                    color: 'lightblue',
+                    fillOpacity: 0.5,
+                };
+            case 'barrio:selected':
+                return {
+                    ...baseStyle,
+                    color: 'gold',
                     fillOpacity: 0.5,
                 };
             case 'friends':
@@ -74,6 +107,7 @@ export function getStyleFunction(name): StyleFunction {
                     opacity: 0,
                 };
             case 'road':
+            case 'roads':
                 return {
                     ...baseStyle,
                     stroke: false,

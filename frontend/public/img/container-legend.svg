@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="305"
+   height="95"
+   viewBox="0 0 80.697914 25.135417"
+   version="1.1"
+   id="svg151"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   sodipodi:docname="container-legend.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview153"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="3.7522727"
+     inkscape:cx="160.4361"
+     inkscape:cy="39.84252"
+     inkscape:window-width="2430"
+     inkscape:window-height="1334"
+     inkscape:window-x="2670"
+     inkscape:window-y="49"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid1654"
+       originx="1.3229166"
+       originy="-6.6145834" />
+  </sodipodi:namedview>
+  <defs
+     id="defs148" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(1.3229166,-6.614583)">
+    <path
+       style="fill:#999999;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 16.007292,13.229168 v 15.874999 h 48.947916 v -5.291666 l 3.96875,-2.645834 -3.96875,-2.645833 v -5.291666 z"
+       id="path1872" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;line-height:1.25;font-family:Inter;-inkscape-font-specification:Inter;text-align:end;text-anchor:end;white-space:pre;inline-size:0;stroke-width:0.155238"
+       x="15.012817"
+       y="21.497608"
+       id="text2762"
+       transform="matrix(0.9580977,0,0,1.0437349,0.41787339,4.1181016e-7)"><tspan
+         id="tspan2760"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans';text-align:end;text-anchor:end;stroke-width:0.155238"
+         x="15.012817"
+         y="21.497608">2.438m</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1.25;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans Bold';text-align:center;text-anchor:middle;stroke-width:0.155238"
+       x="41.636082"
+       y="11.356551"
+       id="text2762-3"
+       transform="scale(0.9580977,1.0437349)"><tspan
+         sodipodi:role="line"
+         id="tspan2760-6"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans';text-align:center;text-anchor:middle;stroke-width:0.155238"
+         x="41.636082"
+         y="11.356551">6.096m</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:4.23333px;line-height:1.25;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans Bold';stroke-width:0.155238"
+       x="70.408234"
+       y="17.693968"
+       id="text2762-3-7"
+       transform="scale(0.9580977,1.0437349)"><tspan
+         sodipodi:role="line"
+         id="tspan2760-6-5"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans';stroke-width:0.155238"
+         x="70.408234"
+         y="17.693968">doors</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:5.64444px;line-height:1.25;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans Bold';text-align:center;text-anchor:middle;white-space:pre;inline-size:51.93;display:inline;stroke-width:0.264583"
+       x="40.180824"
+       y="22.423437"
+       id="text3620"
+       transform="translate(0.82877594,0.06614621)"><tspan
+         x="40.180824"
+         y="22.423437"
+         id="tspan7591"><tspan
+           style="font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Bold'"
+           id="tspan7589">20ft container</tspan></tspan></text>
+  </g>
+</svg>

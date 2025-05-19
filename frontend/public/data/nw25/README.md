@@ -50,3 +50,7 @@ Data extracted from the barrio registration form. Used to pre-populate values fo
 If you have access to the spreadsheet of responses, there is a menu on top:
 Nowhere > Export barrios data for the placement map
 that generates its content.
+
+## barrios.geojson
+
+The final position of barrios, used in the containers map.

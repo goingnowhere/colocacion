@@ -22,7 +22,7 @@ export const createMap = async () => {
     // Create map
     const map = L.map('map', {
         zoomControl: false,
-        maxZoom: 21,
+        maxZoom: 23,
         minZoom: 17,
         drawControl: true,
         attributionControl: false,
@@ -30,6 +30,7 @@ export const createMap = async () => {
 
     // Create map groups
     map.groups = {
+        containers: new L.LayerGroup(),
         lightningRods: new L.LayerGroup(),
         placement: new L.LayerGroup(),
         mapstuff: new L.LayerGroup(),
@@ -39,8 +40,8 @@ export const createMap = async () => {
 
     // Add the Google Satellite layer
     map.groups.googleSatellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-        maxZoom: 21,
-        maxNativeZoom: 20,
+        maxZoom: 23,
+        maxNativeZoom: 22,
         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
     }).addTo(map);
 
@@ -130,6 +131,7 @@ export const createMap = async () => {
     });
 
     var availableLayers = {
+        // Containers: map.groups.containers,
         "Points of Interest 2024": map.groups.poi,
         "Free Camping": map.groups.freecamping,
         // Power: map.groups.powergrid,

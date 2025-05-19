@@ -11,6 +11,7 @@ import 'leaflet.path.drag';
 import 'leaflet-search';
 import { EntityDifferences } from '../entities/entity';
 import { PopupContentFactory } from './popupContentFactory';
+import { getStyleFunction } from '../loaders/_layerStyles';
 
 /**
  * The Editor class keeps track of the user status regarding editing and
@@ -339,10 +340,10 @@ export class Editor {
         });
 
         // Add name tooltips
-      entity.layer.bindTooltip(entity.name ?? '<Unnamed>', {
-        permanent: true,
-        className: 'camps-list-tooltip'
-      });
+        entity.layer.bindTooltip(entity.name ?? '<Unnamed>', {
+          permanent: true,
+          className: 'camps-list-tooltip'
+        });
 
         // Update the buffered layer when the layer is being edited
         entity.layer.on('pm:markerdrag', () => {
@@ -382,6 +383,22 @@ export class Editor {
         }
 
         if (checkRules) this.refreshEntity(entity);
+
+        // Add containers
+        new L.GeoJSON(
+          Turf.featureCollection(entity.containerFeatures), {
+            pmIgnore: true,
+            style: getStyleFunction('container'),
+            onEachFeature: function (feature, layer) {
+              layer.bindTooltip(feature.properties.name || 'Unnamed container', {
+                className: 'name-tooltip'
+              });
+            }
+          }
+        ).addTo(
+          // @ts-ignore
+          this._map.groups.containers as L.LayerGroup
+        )
     }
 
     private refreshEntity(entity: MapEntity, checkRules: boolean = true) {
@@ -704,6 +721,15 @@ export class Editor {
                 what: 'GeoJson',
                 changeShort: 'Polygon Changed',
                 changeLong: `Someone changed the polygon.`,
+            });
+        }
+        let currentContainers = JSON.stringify(current.containers.map((c) => c.toGeoJSON()));
+        let previousContainers = JSON.stringify(previous.containers.map((c) => c.toGeoJSON()));
+        if (currentContainers != previousContainers) {
+            differences.push({
+                what: 'Containers',
+                changeShort: 'Containers changed',
+                changeLong: `Someone changed the containers.`,
             });
         }
         if (differences.length == 0) {
