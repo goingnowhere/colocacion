@@ -136,9 +136,15 @@ export async function createContainerMapForEntity(entityId?: number) {
     const title = document.createElement('h1');
     title.textContent = `Containers/cabins for ${barrioFeature.properties.name}`;
     header.appendChild(title);
+    const legendsExpandable = document.createElement("details");
+    const legendsExpandableSummary = document.createElement("summary");
+    legendsExpandableSummary.textContent = "Instructions";
+    legendsExpandableSummary.style.marginBottom = "1em";
+    legendsExpandable.appendChild(legendsExpandableSummary);
+
     const instructions = document.createElement('p');
     instructions.innerHTML = `Add a container ${leafletControlIcon('icon-add-container')} or a cabin ${leafletControlIcon('icon-add-cabin')}, move ${leafletControlIcon('leaflet-pm-icon-drag')}, rotate ${leafletControlIcon('leaflet-pm-icon-rotate')} or delete ${leafletControlIcon('leaflet-pm-icon-delete')} them using the buttons on the left.`;
-    header.appendChild(instructions);
+    legendsExpandable.appendChild(instructions);
     const legends = document.createElement('div');
     legends.style.display = 'flex';
     legends.style.alignItems = 'flex-start';
@@ -150,10 +156,12 @@ export async function createContainerMapForEntity(entityId?: number) {
     const legendCabin = document.createElement('img');
     legendCabin.src = 'img/cabin-legend.svg';
     legends.appendChild(legendCabin);
-    header.appendChild(legends);
+    legendsExpandable.appendChild(legends);
     const gridInfo = document.createElement('p');
     gridInfo.textContent = "Grid is 10mx10m.";
-    header.appendChild(gridInfo);
+    legendsExpandable.appendChild(gridInfo);
+    header.appendChild(legendsExpandable);
+
     const actions = document.createElement('div');
     actions.className = 'containers-map__actions'
     const saveButton = document.createElement('button');
