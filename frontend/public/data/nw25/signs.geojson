@@ -1,0 +1,3500 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112110041.jpg",
+        "googleId": "1a5DDX41lW8xFhKGKn4xw5eVg5Yz4JtEQ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136283333333333,
+          41.69860555555555
+        ]
+      },
+      "id": 0
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112126437.MP.jpg",
+        "googleId": "1C_WXzl_fi250mpxPGl59cRGet-555BSx"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136283333333333,
+          41.698605555555552
+        ]
+      },
+      "id": 1
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112147161.jpg",
+        "googleId": "1ITshITDB7MsW7LjjSQYbcDP2L-fjSlM5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136283333333333,
+          41.69860555555555
+        ]
+      },
+      "id": 2
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112154463.jpg",
+        "googleId": "1sipaEUXPkSMtRaFGYiJtRgQSbeQDUAj5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136283333333333,
+          41.69860555555555
+        ]
+      },
+      "id": 3
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112206376.jpg",
+        "googleId": "1juujTgM5ii3XhysEdSRbOF8zv1b5CrCK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136283333333333,
+          41.69860555555555
+        ]
+      },
+      "id": 4
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112213233.jpg",
+        "googleId": "1ZwsRl_v9ClmTsnFPv2qyX3e1NqYbt34a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136283333333333,
+          41.69860555555555
+        ]
+      },
+      "id": 5
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112356686.jpg",
+        "googleId": "1kQLQtSF9vB8xzeEHUGNN7z2i3KsWOsaj"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 6
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112416792.MP.jpg",
+        "googleId": "1fGru6_1e9CMZ179UMC4-IvvO00SNGRyw"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 7
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112422488.jpg",
+        "googleId": "1Gh5qDFp_0OeMBWIP4y-u2ONoLPzisG9i"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 8
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112440373.jpg",
+        "googleId": "1Gch8gmn4LwH8eOyovpR0odM9i276SLi7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 9
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112448864.jpg",
+        "googleId": "1fwL7iGb2elpwhP1PeHdiZ7s_wQRutrcy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 10
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112454285.jpg",
+        "googleId": "1nU6i5GCLmq42zo7dByzc1x_8Wh6cIvHW"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 11
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112507274.jpg",
+        "googleId": "1t1Ae36EMOyB0mFtR22KrZuYMymfX77TW"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 12
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112525566.jpg",
+        "googleId": "1tRSh6nmvnU0Yo-wbLlDY4Uo_Q-Eu4EYt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 13
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112532606.jpg",
+        "googleId": "1v-koWNXa3UI-Ol_u4GeH6IxrlYyWMGFD"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 14
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112539395.MP.jpg",
+        "googleId": "1eEBsz0vPna-OV2b32gd-vvvKqo0Cf0R-"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 15
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112542652.jpg",
+        "googleId": "117B7AtOyOsXuZkkllef2GmruH0IicWMX"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 16
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112550897.jpg",
+        "googleId": "1HzEk3TOJJhL05LUDjYbk1d26hNDBrwt2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 17
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112556924.jpg",
+        "googleId": "15BwKhrHKqj_oaq3ffffciAtwwmI0CX3d"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 18
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112607333.jpg",
+        "googleId": "11ctVinfddZ-xjUJIoa1Ku-q9LzQJnWK4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 19
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112620809.jpg",
+        "googleId": "1Q5OImdNIaEQFUwLPgQNbecug9cpZ0Uo1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 20
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112632012.jpg",
+        "googleId": "1QwB8qzXOoc-GvKpM-pgLOh2WY8tiVP7x"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 21
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112637074.jpg",
+        "googleId": "1WsKFVtq_zsOhrjiEr1aDcUXuA67egBZY"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 22
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112644044.jpg",
+        "googleId": "1cFK4lFlq85XMWpJGdJGEIYlBX-Hr1lm3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 23
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112732721.jpg",
+        "googleId": "1ZZ70JnjpY7bwTGbiWXWRJ1iI9yFtDGOU"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 24
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112803750.jpg",
+        "googleId": "1qn5aG0KathLaIaFfqLn3SHkrTHi6bUDO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 25
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112814368.jpg",
+        "googleId": "1NrkOnMv5056MRr2ggIvK-2nzdhUgxfPc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 26
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112826441.jpg",
+        "googleId": "1aHhEhfiU34oD6mTOMXRvpXxA1ShPIycv"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 27
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112834874.jpg",
+        "googleId": "1i7G9Q2JKxxKEmQZ0JzvgCATTxuqEjnRS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 28
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112839192.jpg",
+        "googleId": "17w_JZASPBFShF_8bl4m36CH_CJ2ToCSW"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 29
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112904741.jpg",
+        "googleId": "1caQ3kxPrxUBVCC4DWkWsWzMVZhD1YGqP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 30
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112918533.jpg",
+        "googleId": "1S5HnXYtzOKXr-yjm4KWU37ME5222zIHa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 31
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112923897.jpg",
+        "googleId": "1peHmnGrvJwnZC5kIYfi-iB6l0dDFMsg0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 32
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112926673.jpg",
+        "googleId": "1c5XlstTuEVsQbBas6DDOTKy1OODJSVu0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 33
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112929591.jpg",
+        "googleId": "1upsXrTBGvPwpK0XyoluDy1T0TXdrQc5y"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 34
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112932355.jpg",
+        "googleId": "1_wphcc-FlReyYlWRHld4Ya3s_x-cYW5t"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 35
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112936657.jpg",
+        "googleId": "1gpin4uZ4HDOIJGpbAFJfCqtEUPGg8EDM"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 36
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112940692.jpg",
+        "googleId": "132SfXAUzaFZbyG4jSETnbRyZmvQGJ-9r"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 37
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_112947401.jpg",
+        "googleId": "1GmmRpYZNdF6Cp97lcWKAp2_voUerE-v9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 38
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113004790.jpg",
+        "googleId": "1DiJDDb4yiS5Zd6aFcDzKtEiqvKw7eaQS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 39
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113021345.jpg",
+        "googleId": "1hlM6s5pZbobH5IXB8WxVGOn0OG-duGEx"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 40
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113033257.jpg",
+        "googleId": "1neL218YGZne4waG7lVLvc_Bdh1X8Z2Uf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 41
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113037760.jpg",
+        "googleId": "12IwyT_43tiofFngmxOrbQ-WeXNXRCkVa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 42
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113042087.jpg",
+        "googleId": "1qAzOvONxO4aNaCpWra2zTHPBFC2siHjj"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 43
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113103006.jpg",
+        "googleId": "1Fbkzr2sb5TJ9nGcKsAyf66w4lgvxfZ2n"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 44
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113122604.jpg",
+        "googleId": "1Uk6qyvxSFzFrIN9N6PGE692H5OxcTx3c"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 45
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113131135.jpg",
+        "googleId": "1PW8oBmltsssFrKwgL7U78vpK_1YPsgfU"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 46
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113146673.jpg",
+        "googleId": "1Z1-Uk4Fgd3g1gIlIm1fzclDjVvnD_cWj"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 47
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113221692.jpg",
+        "googleId": "1WKR3PFNP-cD7_-3fMONEVHBNCeO_JMoS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 48
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113239892.jpg",
+        "googleId": "1KKLiApjYcKrlt5ew3Z8ovnorGkyVFuPQ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 49
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113245896.jpg",
+        "googleId": "1O84zwSRU2GpeK7WJHSfFhu004HPq4aOG"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 50
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113250086.jpg",
+        "googleId": "1TnXkn0n7e0fl_mQanoQPMzN0DskQolB8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 51
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113305258.jpg",
+        "googleId": "1icTKtHApkuToNolnu9wX8a84W5JS0CUy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 52
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113319867.jpg",
+        "googleId": "1jqVacA88YRPVTHWfe7BW0eLb49Gvh0wb"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 53
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113331894.jpg",
+        "googleId": "1dZghYAm3H6wZiUtUvFail1KFcQnzn99f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 54
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113338255.jpg",
+        "googleId": "1wTOE6g5oiZ9Nv_BBMZ3FCXIh9ZGGbvta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 55
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113345315.jpg",
+        "googleId": "1JqAfsN8djeQsvhRkR9zCAcKevLtGYwwV"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 56
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113347899.jpg",
+        "googleId": "12DnBSFaBMXLmj-RtdDTpCInqw2LxMaAK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134411111111111,
+          41.69868611111111
+        ]
+      },
+      "id": 57
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113406767.jpg",
+        "googleId": "1mwRvAHuqI-B8CoQlZoRncAMYo1xpK_XE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1365,
+          41.69935833333333
+        ]
+      },
+      "id": 58
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113503052.jpg",
+        "googleId": "1SFiWWCwOWMMFZ6hEat7YnXGPHf8RZ_dy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 59
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113514007.jpg",
+        "googleId": "1mf096qxg5ZQhnIwFxFr7KkGTzl_b80hK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 60
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113529391.jpg",
+        "googleId": "1cgYxUZyODPHons34GB5pGGvr9RSAGz63"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 61
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113545221.jpg",
+        "googleId": "1sAlLAias_tyexPR-PFUqWOpSGduHYrRj"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 62
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113557659.jpg",
+        "googleId": "1xiWHLvDfhmoxLONZsuZcFNqn7z8sRhIm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 63
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113615384.jpg",
+        "googleId": "1PcfrNpfN-UKX-vAKLwXphHzY2XNGY3CV"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 64
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113623628.jpg",
+        "googleId": "1L7YlyRzHwQUaj8VT9TQbIgxYw9E4OPfp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 65
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_113645076.jpg",
+        "googleId": "1dw6TjKq5RoOmqwaBRqL4RmNdWUptJMOA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.132347222222222,
+          41.69820277777777
+        ]
+      },
+      "id": 66
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_114031187.jpg",
+        "googleId": "1EpjtsrLKh2b58P823t2pbBjtqg9STyH3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134013888888889,
+          41.695613888888886
+        ]
+      },
+      "id": 67
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_114320777.jpg",
+        "googleId": "17kHbrQgegR8EoxaNOwPa7N189XW7udQ0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136702777777778,
+          41.69495555555555
+        ]
+      },
+      "id": 68
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_114733515.jpg",
+        "googleId": "1Bi9AeQk9sU-uJnRtbL4jEhCNpTJGjMQw"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136711111111111,
+          41.69495277777777
+        ]
+      },
+      "id": 69
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_115014808.jpg",
+        "googleId": "1cT82tKjErlBnU7pcLMXk17AvAb6FL0Xq"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140108333333333,
+          41.68959722222222
+        ]
+      },
+      "id": 70
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_115402220.jpg",
+        "googleId": "1w-JLUjPBkSKAPy8v83v90JyWGzk2jEva"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140108333333333,
+          41.68959722222222
+        ]
+      },
+      "id": 71
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_115752882.jpg",
+        "googleId": "12GEg2N7TQa_Qn4ts6OwFzMw82iJHQEth"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140116666666667,
+          41.686480555555555
+        ]
+      },
+      "id": 72
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_120025530.jpg",
+        "googleId": "1-SlXcw0tYosyuIEqDKoxHNYtA0-TTqim"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140116666666667,
+          41.686480555555555
+        ]
+      },
+      "id": 73
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_120442567.jpg",
+        "googleId": "18BehrRDKJRSRXnfCjoEHCy2MyB7ENHpB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.145086111111111,
+          41.68313055555555
+        ]
+      },
+      "id": 74
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_120800482.jpg",
+        "googleId": "1MniI_cMCiDN_rhNVhV19NuoIWqFLGPRr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.147616666666667,
+          41.68090833333333
+        ]
+      },
+      "id": 75
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_121203773.jpg",
+        "googleId": "1zQCVh-G9mnHbCPpydbwo3vOzFnD9PP6l"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.150666666666667,
+          41.67922222222222
+        ]
+      },
+      "id": 76
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_121319697.jpg",
+        "googleId": "1f8PH2c0_b5w6pdi06HcZAUGWbbDOWOIM"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15115,
+          41.6792
+        ]
+      },
+      "id": 77
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_121737634.jpg",
+        "googleId": "1SoBC5GYBj306850cOC3FCnKmyIZVBQ_3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15115,
+          41.6792
+        ]
+      },
+      "id": 78
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_121913214.jpg",
+        "googleId": "1JhAIIy5yGLyg9SvExtENtP8qtRHU21qc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.154269444444444,
+          41.68205555555555
+        ]
+      },
+      "id": 79
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_122451860.jpg",
+        "googleId": "15RT3HYLo-vALDHfY2br_v9FWVZXdekqT"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.154269444444444,
+          41.68205555555555
+        ]
+      },
+      "id": 80
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_122711199.MP.jpg",
+        "googleId": "1h0coeR-vtU0FwRxawPyLJbkJfqNhXaGz"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.156341666666667,
+          41.688786111111106
+        ]
+      },
+      "id": 81
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_123115356.MP.jpg",
+        "googleId": "1qOMLtnUGz8HhbhftCy5zU5aIP4elt9_k"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.156680555555556,
+          41.692480555555555
+        ]
+      },
+      "id": 82
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_124400875.MP.jpg",
+        "googleId": "1Nf_Jq2Q4Fm1hfVPiZlEqt_Sb48UCo6Vn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.154722222222222,
+          41.69840277777777
+        ]
+      },
+      "id": 83
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_124834635.jpg",
+        "googleId": "17MeE6Gr4Qj728gHAM0Xcwu26Jtq9JM5h"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.154263888888889,
+          41.70268611111111
+        ]
+      },
+      "id": 84
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_124938466.MP.jpg",
+        "googleId": "1VWUY5DAQbDCgJmW16pWPJgnBPjaaBnWt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.154263888888889,
+          41.70268611111111
+        ]
+      },
+      "id": 85
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_125133693.MP.jpg",
+        "googleId": "1Q-PN8MxXQH4W0he3uJ_Ju9i_QfeRPh_q"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.153383333333333,
+          41.7051
+        ]
+      },
+      "id": 86
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_125138992.jpg",
+        "googleId": "1iml3yNGUethNnCfV1uMEdtfmyHaG5WLu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.153383333333333,
+          41.7051
+        ]
+      },
+      "id": 87
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_130659640.jpg",
+        "googleId": "15KcJ224Aylned5Qm8Sv6cKxpOsf-4b14"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137205555555556,
+          41.70247777777778
+        ]
+      },
+      "id": 88
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_130707378.jpg",
+        "googleId": "1ONkwzXjIktpj_4hUXtgIOTjpSn-ODaEf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137205555555556,
+          41.70247777777778
+        ]
+      },
+      "id": 89
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_130804201.jpg",
+        "googleId": "1GmlBaFEe2NbqBgL9kn_2OoZAHTeJnS5Q"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.13645,
+          41.70214444444445
+        ]
+      },
+      "id": 90
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_130814733.jpg",
+        "googleId": "15OP7QFD4B29i_KhnHh3QbJu-DLuEug5m"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.13645,
+          41.70214444444445
+        ]
+      },
+      "id": 91
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_130827177.jpg",
+        "googleId": "17paMUC3G97SNsvDXD77mzTKwAestBWSX"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136411111111111,
+          41.70201111111111
+        ]
+      },
+      "id": 92
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_130929822.jpg",
+        "googleId": "18D6eqo7NC5oEHnDGgRE0H2m03wrQXlJX"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136411111111111,
+          41.70201111111111
+        ]
+      },
+      "id": 93
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131017988.MP.jpg",
+        "googleId": "1uivRfrUBI9KcGrCFwH6USXCF2_aaoq7_"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136644444444444,
+          41.70039166666667
+        ]
+      },
+      "id": 94
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131030589.jpg",
+        "googleId": "1-SkVbXNuxloSUuhGH8a72NUu2R-0MvCE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135883333333333,
+          41.701075
+        ]
+      },
+      "id": 95
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131112306.jpg",
+        "googleId": "1bKDFkjJfIV3AH6pyvLUDRhZnwTQTMn7K"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135883333333333,
+          41.701075
+        ]
+      },
+      "id": 96
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131150350.jpg",
+        "googleId": "15ME0gKSVqTGGACvHVltNcDdIQBlD4vGD"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135883333333333,
+          41.701075
+        ]
+      },
+      "id": 97
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131200166.jpg",
+        "googleId": "1CuYBKTPj4HtDN_N3GrtVYczYatagfLfn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135883333333333,
+          41.701075
+        ]
+      },
+      "id": 98
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131237716.jpg",
+        "googleId": "1u0gvQfL2LDKRq1i3TRKT7Tno65UWgCGP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135883333333333,
+          41.701075
+        ]
+      },
+      "id": 99
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131311964.jpg",
+        "googleId": "17a0GVEa1M3ttQ1pj5qvjlDcQTUu4Eta_"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 100
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131332884.jpg",
+        "googleId": "1-2qIgdgA-D_t05K7KWpPzMGuUavLc7Ap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 101
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131344970.jpg",
+        "googleId": "1DQc8OJaeSiovylVma-VeiA3nzbgq_KSV"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 102
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131350835.jpg",
+        "googleId": "1FF8hK8xLtCAMH-PU_r984ScKhCKL1r1_"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 103
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131401879.jpg",
+        "googleId": "1O-rCsT2jzP5UtY4aef11wXW24_HG3qvx"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 104
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131408781.jpg",
+        "googleId": "1OcI4WH5V4dEZnqipcZ8zgV5QDtPH_5KJ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 105
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131446163.jpg",
+        "googleId": "1xbUUSo3xBR5G2KiqTuotIvLD97QjhZTE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 106
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131511578.jpg",
+        "googleId": "1M1S7MXP9WHpWcs2Mz_5aa6MH3XxnLcsz"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 107
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131538198.jpg",
+        "googleId": "1QjT1NlckA-4IktJUab7w_8XU9X0bqZhZ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 108
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131546581.jpg",
+        "googleId": "17asA45_6s4Mp7Z8iBGblNyHlf9Vc2O5_"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 109
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131600765.jpg",
+        "googleId": "1TrKJb8AC_vJ8b67o0FK9-h50KWfpBGMX"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 110
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131606120.jpg",
+        "googleId": "1MSVoAzKEycoP3CtcO06fEN6S9LMV7pZl"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 111
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131619429.MP.jpg",
+        "googleId": "13ag8AW1WdgKaprKxp_rLZWs5Q4Ekz52i"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 112
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131645199.jpg",
+        "googleId": "1yTs4Q9UMnivVVcuc86cRWiPYom9ljRFX"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134427777777778,
+          41.69953333333333
+        ]
+      },
+      "id": 113
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131713423.jpg",
+        "googleId": "1znDoVgpsgxLjXsY7YiUueXOidCehUVVA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134947222222222,
+          41.69766111111111
+        ]
+      },
+      "id": 114
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131726346.jpg",
+        "googleId": "1cQyuflcwnoGeTIqVXjRLlYMluJYayrwg"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134947222222222,
+          41.69766111111111
+        ]
+      },
+      "id": 115
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131807571.MP.jpg",
+        "googleId": "1xNo7lZ-Rv1d2Wju-qB2vM3HB1RKVBXYS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134947222222222,
+          41.69766111111111
+        ]
+      },
+      "id": 116
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131829744.MP.jpg",
+        "googleId": "1EzK7AIUU547gsKseSY74MhJIDiDXZU9U"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.134947222222222,
+          41.69765833333333
+        ]
+      },
+      "id": 117
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131836833.jpg",
+        "googleId": "1nja2sQpVsu5VOiHuNNlhl3dDFsqhNor4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136294444444444,
+          41.69778333333333
+        ]
+      },
+      "id": 118
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131849296.jpg",
+        "googleId": "191CI8Igc05yCQYBnBSr4FCdiqpYcRI70"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136294444444444,
+          41.69778333333333
+        ]
+      },
+      "id": 119
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_131917418.jpg",
+        "googleId": "1Y7GNtn3EYwJT_l0EfPjAuQg4ZrO-kd-F"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136294444444444,
+          41.69778333333333
+        ]
+      },
+      "id": 120
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132003855.jpg",
+        "googleId": "1sVs4oG9EpmwJNaloNpdfciU26t_DAujU"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137736111111111,
+          41.698075
+        ]
+      },
+      "id": 121
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132054728.MP.jpg",
+        "googleId": "1BCyMNBkGJJF8FqFheeo1NfcZ9faadnMB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137736111111111,
+          41.698075
+        ]
+      },
+      "id": 122
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132132055.jpg",
+        "googleId": "18MB-HGv_7Ptb2IQNqQsZvrPDcYu_qDBv"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137736111111111,
+          41.698075
+        ]
+      },
+      "id": 123
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132140121.jpg",
+        "googleId": "1tkxXnbo-HTIoJWEqlQ68Hy8nG_yNl7ua"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137736111111111,
+          41.698075
+        ]
+      },
+      "id": 124
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132228133.jpg",
+        "googleId": "1SCHbvES034P9NWis1W9SRJDyawsF26Dp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139102777777778,
+          41.69811111111111
+        ]
+      },
+      "id": 125
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132242806.jpg",
+        "googleId": "1bdQVRWhsyJxSbnlNDAKJhtsuKbU9pKYr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139102777777778,
+          41.69811111111111
+        ]
+      },
+      "id": 126
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132253554.jpg",
+        "googleId": "10Ml5IcPCZCLr6D-TP5hWC1VukDUACilO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139102777777778,
+          41.69811111111111
+        ]
+      },
+      "id": 127
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132537595.jpg",
+        "googleId": "1L_V1ntL4ou_K15GV2yhaPZopbSiWfW8Y"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 128
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132552408.jpg",
+        "googleId": "11kCB8wDlLOREcSLY7U5Uld2NiQXr-wrT"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 129
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132631940.jpg",
+        "googleId": "1mqI30VZZsVcbud7l-aiLlAvOmS12xEpd"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 130
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132653189.jpg",
+        "googleId": "1Ypvk4aAOT9HmYq_bMBDP0UDs4aY1ycUv"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 131
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132656151.jpg",
+        "googleId": "15JeTU5EWoq8lfvp8LINJ7fvvvQt6x9cH"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 132
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132725250.jpg",
+        "googleId": "1O1eeQierW_A_YbneKQ9uDf4upztc0uI5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 133
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132738258.jpg",
+        "googleId": "1otBp5ILdKlsk61Bjm3JDcZCnUzgfbvhC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140861111111111,
+          41.69827222222222
+        ]
+      },
+      "id": 134
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132854330.jpg",
+        "googleId": "1Og9vozQDBYxF6S9TVQPuWOF0k2KLaA9R"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 135
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132932527.jpg",
+        "googleId": "1qBDYyDYwlAdHnuiP-1jDVPbnPrTCcAO4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 136
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_132955405.jpg",
+        "googleId": "13wdR8QGJJMccF9VZj8dTbwFh3C3yxGod"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 137
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133030687.jpg",
+        "googleId": "1SYvy_lxNnbtrL6jiUQa0vF3ZF0W-QOfu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 138
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133037675.jpg",
+        "googleId": "1JnZxMongVW6jOmppUAUMdmm4DCU2VmQu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 139
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133059893.jpg",
+        "googleId": "1yrJ5jEzljK1weUMgnSvSnEe2jv0CoL9t"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 140
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133122445.jpg",
+        "googleId": "10XcQuweiNAHFU3GGs3s45fi4dkF9PRJC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 141
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133136464.jpg",
+        "googleId": "1d1hlXcX77tP_TK2h1XHl5jkY_KL_AaAT"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 142
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133201954.jpg",
+        "googleId": "1wyt60pHHgDne2I1Rxa0mX79opQ_jOxmt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 143
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133217258.jpg",
+        "googleId": "1Es5rnJ5vZRX8V8xYheDcMlVv8vQwjoBh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 144
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133250784.jpg",
+        "googleId": "1t0Lxz0s1fVWry4sEooul6GueTu4FZL4A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 145
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133324667.jpg",
+        "googleId": "1FCDtbSvuox9cml-JBCwIBYmLsZq5M01h"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141502777777778,
+          41.69918333333333
+        ]
+      },
+      "id": 146
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133504779.jpg",
+        "googleId": "1xsx8pqW24hrtihqRe1oDDp9fp4M6IqiF"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141177777777778,
+          41.70127222222222
+        ]
+      },
+      "id": 147
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133514233.jpg",
+        "googleId": "10ADbpHrnV4sz08iBpSRZkkeJVYQOqtAZ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141177777777778,
+          41.70127222222222
+        ]
+      },
+      "id": 148
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133550718.jpg",
+        "googleId": "1mCK_lCLUM8nLtkS_DYN___ylE36nqzP1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141177777777778,
+          41.70127222222222
+        ]
+      },
+      "id": 149
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133627023.jpg",
+        "googleId": "1SQcuWjhd9SYungTQKMm4oStQaVu1E2Nk"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141177777777778,
+          41.70127222222222
+        ]
+      },
+      "id": 150
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133731015.jpg",
+        "googleId": "1O0V1lMF2LzHQkU22AwSGrU4aQ16lawsm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139741666666667,
+          41.69951666666666
+        ]
+      },
+      "id": 151
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133848770.jpg",
+        "googleId": "1RMgPae2Mu7pnvP4ReEXfbgJHF3UjnMua"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140411111111111,
+          41.69866388888889
+        ]
+      },
+      "id": 152
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133858113.jpg",
+        "googleId": "1d6-uD6FBHpIzF_CkFdOkhkhGzyhJE4gB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140411111111111,
+          41.69866388888889
+        ]
+      },
+      "id": 153
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_133957255.jpg",
+        "googleId": "1TyKPwc9Jsi3shFMxCqrGOXy8PmSKGm2i"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139411111111111,
+          41.69861944444444
+        ]
+      },
+      "id": 154
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134028193.jpg",
+        "googleId": "1QC3Dr79NkFSbxxL1leYSmqnHCVLxvNPr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139411111111111,
+          41.69861944444444
+        ]
+      },
+      "id": 155
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134145019.jpg",
+        "googleId": "1Cq2t8T91n95qzEXbdS4GDBztmwx_qs_4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137455555555556,
+          41.698786111111104
+        ]
+      },
+      "id": 156
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134150725.jpg",
+        "googleId": "1jQ5r9tx0f6zQPkEbd0by-7LkaIJM_VYn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137455555555556,
+          41.698786111111104
+        ]
+      },
+      "id": 157
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134204083.jpg",
+        "googleId": "1_4dFMhTwf4mR1zHOrE8l1wW-RaBpMPtQ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137455555555556,
+          41.698786111111104
+        ]
+      },
+      "id": 158
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134250875.jpg",
+        "googleId": "1zpvLopNva39DQZ3qgdnu30S6XfRTLbgS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137455555555556,
+          41.698786111111104
+        ]
+      },
+      "id": 159
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134307490.jpg",
+        "googleId": "1Okbq284kkWdIPVxX3OC8iAaJcx0MLbVR"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137455555555556,
+          41.698786111111104
+        ]
+      },
+      "id": 160
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134338425.jpg",
+        "googleId": "1ToS_GcU1PpNg3m3brwRf_mvIWKbzM6Zh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137455555555556,
+          41.698786111111104
+        ]
+      },
+      "id": 161
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134437375.jpg",
+        "googleId": "1WFePGnHeUjt8bSviwDk_9iz5J0c4Su_t"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135041666666667,
+          41.69906666666666
+        ]
+      },
+      "id": 162
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134553648.jpg",
+        "googleId": "1C2VxREBtgpP46h9GbDzc1CiSXoYwkap3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135016666666667,
+          41.69904444444444
+        ]
+      },
+      "id": 163
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134746869.jpg",
+        "googleId": "1fI95EtndMUSN8mxXWFq61feJmozlhDyS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 164
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134749774.jpg",
+        "googleId": "1Q9LOaGheZw6dGj0Yy0e-OBhZAx4yKFTD"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 165
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134759498.jpg",
+        "googleId": "1Zwa5LTLkkaNQAzyW3YKnoo_KGO8kXEvo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 166
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134802972.jpg",
+        "googleId": "1f5NJUpm781okG_EDSCX6RWqJM68u4K1c"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 167
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134806486.jpg",
+        "googleId": "1_q19Mkq85KcgP1QCCHJvtATr8kYU8gIJ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 168
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134847414.jpg",
+        "googleId": "1-gAK8sANz5U4LwTQA4I6fW6hRbZ4WOj3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 169
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134853322.jpg",
+        "googleId": "1rw_pnE2nEwciTlPd3TOJCeZW0ripgMd3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 170
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134907561.jpg",
+        "googleId": "1SAQOxcCs6HCXg8c4m7qgcdpqfl-Imn2E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 171
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134912427.jpg",
+        "googleId": "12_kJZbZrFgWBveTiDuG0pWUYcGGzGLLO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 172
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134926768.jpg",
+        "googleId": "1_SqZ55OhSKnXXammRmWfgKdjEl__7KuH"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 173
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134929524.jpg",
+        "googleId": "1ulye0BUS4mPURU8tIZZPN60dKAQ9fbec"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 174
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134935630.jpg",
+        "googleId": "1CYoW8_I7hJ11bnuB9Z2nyXMWysP-2MN0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 175
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134937590.jpg",
+        "googleId": "1wLDHWRfRh5y3TEqJYivgJBRAQGcHMR4g"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 176
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134939323.jpg",
+        "googleId": "1_PM0-IQWkcNhtNVW9qH2zmDEx3Vd7aRB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 177
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134944299.jpg",
+        "googleId": "1pFYX4Cqb6SrNr33BRy-dmqREC9W_budy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 178
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_134948944.jpg",
+        "googleId": "1BTWsO-3-noLEw_v2TbsXSJmpr3tNhJUt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 179
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135002727.jpg",
+        "googleId": "1F_Fj5utsMTzrFThg-PLecDdB0xiYK6s0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 180
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135009076.jpg",
+        "googleId": "1DniiPTsF8yStOzeO4aD7NBOnxhY4z0mH"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 181
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135027074.jpg",
+        "googleId": "1piokPBVLWpID0PWmXssWHs7TAMjN_6t6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 182
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135112405.jpg",
+        "googleId": "1eU8Xu2Q7-Pv8-IR36eqCEaLQyZSgb-Lq"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 183
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135136518.jpg",
+        "googleId": "1P8O6099AI4wqap8DqCzM1_x1kZA8iv2G"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 184
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135214217.jpg",
+        "googleId": "14h8rIcmXL3ZzFRMMH8X5doq7lRvwvl7a"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 185
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135234083.jpg",
+        "googleId": "1lOAheJ_t-Vkprez9MYNB2bQcZopolLuk"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 186
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135314295.jpg",
+        "googleId": "1klF8MUrgiLf4USWRyQ0iGLOyvYKIrgDZ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.135505555555556,
+          41.70015277777778
+        ]
+      },
+      "id": 187
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135401924.jpg",
+        "googleId": "1BZ1fW2sCNiuyOu4AvvEur3Jy14R79P9w"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136994444444444,
+          41.69942777777777
+        ]
+      },
+      "id": 188
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135442135.jpg",
+        "googleId": "1qGjd3I-aqzrdEFuDjWo-2g0ptmUFH3iP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136994444444444,
+          41.69942777777777
+        ]
+      },
+      "id": 189
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135513620.jpg",
+        "googleId": "1hoRmKfytRU6z9ijEkBVbjcvpUQKK8UcL"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136994444444444,
+          41.69942777777777
+        ]
+      },
+      "id": 190
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135521093.jpg",
+        "googleId": "1D-Xj6PgQQME6MGlfX2PkxLfjrl6_8onv"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136994444444444,
+          41.69942777777777
+        ]
+      },
+      "id": 191
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135542695.jpg",
+        "googleId": "11y490tdedsvZtXvFPalf7B0fBh5SoLq8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136994444444444,
+          41.69942777777777
+        ]
+      },
+      "id": 192
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135606930.jpg",
+        "googleId": "1qJeN36wg-NUObsBOAkRiu1pC3UnEb5Ot"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136994444444444,
+          41.69942777777777
+        ]
+      },
+      "id": 193
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135718729.jpg",
+        "googleId": "1xMxj9WsULJV0j9hxfgKhFIjoxzQ53dks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138966666666667,
+          41.69945277777777
+        ]
+      },
+      "id": 194
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135731314.jpg",
+        "googleId": "1K-VPUlQm62z1eRq7y73eE2bCA5svWT4l"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138966666666667,
+          41.69945277777777
+        ]
+      },
+      "id": 195
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135737997.jpg",
+        "googleId": "112vKAptVAJ-pJGqmeVh9UoK4DXcgZhys"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138966666666667,
+          41.69945277777777
+        ]
+      },
+      "id": 196
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135748270.jpg",
+        "googleId": "1dVrmDLbaGhzc7cJTCEbzfhspUAUpgJqe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138966666666667,
+          41.69945277777777
+        ]
+      },
+      "id": 197
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135807691.jpg",
+        "googleId": "1yx6NFFoTUIr7ebrFrENyZLXO3veNJC-i"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138966666666667,
+          41.69945277777777
+        ]
+      },
+      "id": 198
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135845737.jpg",
+        "googleId": "1Nz9AKXS1DylTUsfHVyvXmwYpkEBUAUcZ"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139133333333333,
+          41.699863888888885
+        ]
+      },
+      "id": 199
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135915224.jpg",
+        "googleId": "18Q2nwrTW9QreCIo0LTV-mpaY878f9E6A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139133333333333,
+          41.699863888888885
+        ]
+      },
+      "id": 200
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_135940826.jpg",
+        "googleId": "12fdjdxCd05YtzmYvy9ocscX9h7d36WDY"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139133333333333,
+          41.699863888888885
+        ]
+      },
+      "id": 201
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140024726.jpg",
+        "googleId": "1-zn8KRZJvOaM7vanHx3_1Dt1L15UUYWt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139261111111111,
+          41.70030277777778
+        ]
+      },
+      "id": 202
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140135915.jpg",
+        "googleId": "1N3Q5g1-rWxAFMfpyQICNForY9IBW_dUn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.140255555555556,
+          41.70101666666667
+        ]
+      },
+      "id": 203
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140255563.jpg",
+        "googleId": "1O6O-7fpMxeVieO5YAYhWub7z6d6xcMs0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141175,
+          41.70183055555556
+        ]
+      },
+      "id": 204
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140348875.jpg",
+        "googleId": "1pN3iajZ8Ku_zy30VMgUQrFrJ_xmS8NjD"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.141175,
+          41.70183055555556
+        ]
+      },
+      "id": 205
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140415408.jpg",
+        "googleId": "1Og4_jmN-7Bkr-HhIlUjrtkp5eMCLvUm5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139861111111111,
+          41.70192777777778
+        ]
+      },
+      "id": 206
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140452208.jpg",
+        "googleId": "1O5lj-xoffSEs8rTLfQgI88_hwj8iYH1b"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139861111111111,
+          41.70192777777778
+        ]
+      },
+      "id": 207
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140518005.jpg",
+        "googleId": "1TWqT1asoJHiqMtYdA8fOZa8Sd2kF2nlO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.139325,
+          41.701322222222224
+        ]
+      },
+      "id": 208
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140657272.jpg",
+        "googleId": "1Y0GpQRCzbJ4X-lDGbmG_rASWHEUPtl_T"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138991666666667,
+          41.70147777777778
+        ]
+      },
+      "id": 209
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140701321.jpg",
+        "googleId": "1NL1e2wl2V9Yyh-Wy12aGUSvZK0d7K4J3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138991666666667,
+          41.70147777777778
+        ]
+      },
+      "id": 210
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140709961.jpg",
+        "googleId": "1LP3oJtWBbn4fWN4szn1P8S8KevKwQYCf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138991666666667,
+          41.70147777777778
+        ]
+      },
+      "id": 211
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140727587.jpg",
+        "googleId": "1W5-MWEcarx6_mRkFzc3g5Y6YKXkk6DYP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137161111111111,
+          41.701302777777784
+        ]
+      },
+      "id": 212
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140736355.jpg",
+        "googleId": "1paRkIYmWsfFw7FvVxfnZhKy0lda4p489"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 213
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140740590.jpg",
+        "googleId": "1cmlVMUMUTIlvIcxbvmLOyIVnmVABqmDp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 214
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140826275.jpg",
+        "googleId": "1CURNpc6eW0qNOoyeNi9LtE0v79nJpXrp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 215
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140838369.jpg",
+        "googleId": "1O3wA3n7sWJOw7RhNflkjpJ9ytTq4xHe1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 216
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140900328.jpg",
+        "googleId": "1tILx6V52XIHG5m6R5uw7-Ib1pEre4iRg"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 217
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140910805.jpg",
+        "googleId": "1VvwPWaOjMlkF8ALEOIYh7IzShyjxyenS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 218
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_140926900.jpg",
+        "googleId": "1NH2J7MXrnubaSE1guN8KymrU3xWa6KuP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.138175,
+          41.7008
+        ]
+      },
+      "id": 219
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141005280.jpg",
+        "googleId": "1lnorRWx_K24H3jGL742j7LhTLu6_jgpl"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136888888888889,
+          41.70131111111112
+        ]
+      },
+      "id": 220
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141015999.jpg",
+        "googleId": "1TgVErqIecxwNeinT-QjHzwgzMAaU-1a7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136888888888889,
+          41.70131111111112
+        ]
+      },
+      "id": 221
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141308030.jpg",
+        "googleId": "1yjr7tg5KvuDhpwp7WC6pTnbJ4tO2fF7B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.157544444444444,
+          41.73643055555556
+        ]
+      },
+      "id": 222
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141320042.jpg",
+        "googleId": "13zro1JfQBjFY6OiyaZX4OOkekj99xUDw"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137180555555556,
+          41.70115555555556
+        ]
+      },
+      "id": 223
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141404089.jpg",
+        "googleId": "1DLn2-wRx5-BY7iuAVVEUpr8KdM9U9dKf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137180555555556,
+          41.70115555555556
+        ]
+      },
+      "id": 224
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141409349.jpg",
+        "googleId": "1zKfFvcTZhev9BfqrEa16O0NtGhhrMO6C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.137180555555556,
+          41.70115555555556
+        ]
+      },
+      "id": 225
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141424440.jpg",
+        "googleId": "1D78Mc8AxzBznIy_RPvpYlJYVh7hNPAFb"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136788888888889,
+          41.70173333333334
+        ]
+      },
+      "id": 226
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141426071.jpg",
+        "googleId": "10ZYvw-ZqWB2MW2lWAmLzMQORyBfhgWse"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136788888888889,
+          41.70173333333334
+        ]
+      },
+      "id": 227
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141456673.jpg",
+        "googleId": "1sPV8tc0Ebt4RKC_dCwY_RVGa_LRs9aoq"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136788888888889,
+          41.70173333333334
+        ]
+      },
+      "id": 228
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141721790.jpg",
+        "googleId": "1RUMPONZzHsPhquWoe-o1jIoHUNcmq5T8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136933333333333,
+          41.70131111111112
+        ]
+      },
+      "id": 229
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141731803.jpg",
+        "googleId": "1HX2Gte3UJTSmhFB20NuEo-HZR-Ax4RGy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136933333333333,
+          41.70131111111112
+        ]
+      },
+      "id": 230
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141735033.jpg",
+        "googleId": "1QFfle2ERn_uX5r754R7pQeSAyZnr7YhF"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136933333333333,
+          41.70131111111112
+        ]
+      },
+      "id": 231
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fileName": "PXL_20240707_141744706.jpg",
+        "googleId": "18QiYuyR9VLb-4JhpvRpeOLBvS5qBAQwM"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.136933333333333,
+          41.70131111111112
+        ]
+      },
+      "id": 232
+    }
+  ]
+}
