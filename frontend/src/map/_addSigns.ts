@@ -1,0 +1,23 @@
+import L from 'leaflet';
+import { CenteredIcon } from './_addPOI';
+
+const GEOJSON_PATH = './data/nw25/signs.geojson';
+const ICON_PATH = './img/icons/hammer.png';
+const SIZE = 200;
+
+export const addSignsToMap = async (layerGroup: L.LayerGroup) => {
+    const json = await (await fetch(GEOJSON_PATH)).json();
+    const icon = new CenteredIcon({ iconUrl: ICON_PATH });
+    const imageStyle = `max-width: ${SIZE}px; max-height: ${SIZE}px; display: block; margin: auto;`;
+
+    for (const feature of json['features']) {
+        // Add the marker
+        const coordinates = feature.geometry.coordinates.toReversed();
+        const marker = L.marker(coordinates, { icon }).addTo(layerGroup);
+
+        // Add a popup with the image
+        const url = `https://drive.google.com/thumbnail?id=${feature.properties.googleId}&sz=w${SIZE}`;
+        const html = `<img src="${url}" style="${imageStyle}" />`;
+        marker.bindPopup(html, { maxWidth: SIZE, minWidth: SIZE });
+    }
+};

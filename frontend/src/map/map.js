@@ -6,6 +6,7 @@ import '@geoman-io/leaflet-geoman-free';
 import ToKML from '@maphubs/tokml';
 import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
+import { addSignsToMap } from './_addSigns';
 import { addLegends } from './_addLegends';
 
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
@@ -36,6 +37,7 @@ export const createMap = async () => {
         mapstuff: new L.LayerGroup(),
         poi: new L.LayerGroup(),
         powergrid: new L.LayerGroup(),
+        signs: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -139,6 +141,7 @@ export const createMap = async () => {
         Sound: map.groups.soundguide,
         "Kids Friendly": map.groups.kidsfriendly,
         "Roads": map.groups.road,
+        "Signs": map.groups.signs,
     };
 
     // Initialize the editor
@@ -300,6 +303,9 @@ export const createMap = async () => {
 
     // Add the power grid to the map
     // await addPowerGridTomap(map.groups.powergrid);
+
+    // Add signs to the map
+    await addSignsToMap(map.groups.signs);
 
     // Add layer control and legends
     await addLegends(map, availableLayers, visibleLayers);

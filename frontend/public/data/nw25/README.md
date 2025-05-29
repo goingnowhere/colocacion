@@ -54,3 +54,7 @@ that generates its content.
 ## barrios.geojson
 
 The final position of barrios, used in the containers map.
+
+## signs.geojson
+
+The pictures for signage and flagging.
