@@ -16,8 +16,13 @@ export const addSignsToMap = async (layerGroup: L.LayerGroup) => {
         const marker = L.marker(coordinates, { icon }).addTo(layerGroup);
 
         // Add a popup with the image
-        const url = `https://drive.google.com/thumbnail?id=${feature.properties.googleId}&sz=w${SIZE}`;
-        const html = `<img src="${url}" style="${imageStyle}" />`;
+        const { googleId } = feature.properties;
+        const fallbackUrl = `https://drive.google.com/file/d/${googleId}/view`;
+        const imageUrl = `https://drive.google.com/thumbnail?id=${googleId}&sz=w${SIZE}`;
+        const html = `
+            <a href="${fallbackUrl}">
+                <img src="${imageUrl}" alt="${fallbackUrl}" style="${imageStyle}" referrerpolicy="no-referrer" />
+            </a>`;
         marker.bindPopup(html, { maxWidth: SIZE, minWidth: SIZE });
     }
 };
