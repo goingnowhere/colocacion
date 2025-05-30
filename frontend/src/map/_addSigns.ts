@@ -21,7 +21,7 @@ export const addSignsToMap = async (layerGroup: L.LayerGroup) => {
         const imageUrl = `https://drive.google.com/thumbnail?id=${googleId}&sz=w${SIZE}`;
         const html = `
             <a href="${fallbackUrl}">
-                <img src="${imageUrl}" alt="${fallbackUrl}" style="${imageStyle}" referrerpolicy="no-referrer" />
+                <img src="${imageUrl}" alt="${fallbackUrl}" style="${imageStyle}" referrerpolicy="no-referrer" target="_blank" />
             </a>`;
         marker.bindPopup(html, { maxWidth: SIZE, minWidth: SIZE });
     }
