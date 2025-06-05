@@ -69,7 +69,7 @@ export const createMap = async () => {
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', true, (props) => ({
         ...props,
         name: props.Name,
-        type: props.Name === 'Parking lot' ? 'parking' : 'norg',
+        type: props.Name.toLowerCase().includes('parking') ? 'parking' : 'norg',
     }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/SoundZone.geojson', false, (props) => ({
         type: `${props.soundZone}soundzone`,
