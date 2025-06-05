@@ -15,6 +15,7 @@ export class CenteredIcon extends L.Icon {
 
 // Map the POI types with corresponding icons
 const POI_ICON_TYPES = {
+    'consent box': 'consent',
     'meeting point': 'meetuppoint',
     'emergency exit': 'emergencyexit',
     'red cross': 'ambulance',

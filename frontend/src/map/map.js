@@ -134,7 +134,7 @@ export const createMap = async () => {
 
     var availableLayers = {
         // Containers: map.groups.containers,
-        "Points of Interest 2024": map.groups.poi,
+        "Points of Interest": map.groups.poi,
         "Free Camping": map.groups.freecamping,
         // Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
@@ -296,7 +296,7 @@ export const createMap = async () => {
     });
 
     // Add points of interests to the map
-    await addPointsOfInterestsTomap('poi.json', map.groups.poi);
+    await addPointsOfInterestsTomap('poi.geojson', map.groups.poi);
 
     // Add lightning rods to map
     await addLightningRodsToMap(map.groups.lightningRods);
