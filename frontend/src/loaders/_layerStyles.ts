@@ -110,9 +110,8 @@ export function getStyleFunction(name): StyleFunction {
             case 'roads':
                 return {
                     ...baseStyle,
-                    stroke: false,
+                    dashArray: false,
                     color: '#f05039',
-                    fillOpacity: 0.15,
                 };
             case 'plaza':
                 return {
