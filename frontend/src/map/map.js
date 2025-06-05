@@ -4,6 +4,7 @@ import 'leaflet.polylinemeasure';
 import 'leaflet-copy-coordinates-control';
 import '@geoman-io/leaflet-geoman-free';
 import ToKML from '@maphubs/tokml';
+import { addBarriosToMap } from './_addBarrios';
 import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
 import { addSignsToMap } from './_addSigns';
@@ -19,7 +20,7 @@ import { Editor } from '../editor';
 /** Initializes the leaflet map and load data to create layers */
 export const createMap = async () => {
     // Define the default visible map layers
-    let visibleLayers = new Set(['Roads', 'Free Camping']);
+    let visibleLayers = new Set(['Barrios', 'Roads', 'Free Camping']);
 
     // Create map
     const map = L.map('map', {
@@ -32,6 +33,7 @@ export const createMap = async () => {
 
     // Create map groups
     map.groups = {
+        barrios: new L.LayerGroup(),
         containers: new L.LayerGroup(),
         lightningRods: new L.LayerGroup(),
         placement: new L.LayerGroup(),
@@ -135,6 +137,7 @@ export const createMap = async () => {
     });
 
     var availableLayers = {
+        "Barrios": map.groups.barrios,
         // Containers: map.groups.containers,
         "Points of Interest": map.groups.poi,
         "Free Camping": map.groups.freecamping,
@@ -297,6 +300,9 @@ export const createMap = async () => {
         console.log(e.latlng);
         coordinatesControl.setCoordinates(e);
     });
+
+    // Add barrios to the map
+    await addBarriosToMap(map.groups.barrios);
 
     // Add points of interests to the map
     await addPointsOfInterestsTomap('poi.geojson', map.groups.poi);

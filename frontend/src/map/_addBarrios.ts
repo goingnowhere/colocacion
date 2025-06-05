@@ -1,0 +1,21 @@
+import L from 'leaflet';
+
+const GEOJSON_PATH = './data/nw25/barrios.geojson';
+const OPACITY = 0.5;
+
+export const addBarriosToMap = async (layerGroup: L.LayerGroup) => {
+    const json = await (await fetch(GEOJSON_PATH)).json();
+
+    L.geoJSON(json, {
+        style: (feature) => ({
+            weight: 1,
+            fillColor: feature.properties.color,
+            fillOpacity: OPACITY,
+        }),
+        onEachFeature: function (feature, layer) {
+            layer.bindTooltip(feature.properties.name, {
+                className: 'name-tooltip'
+            });
+        }
+    }).addTo(layerGroup);
+};
