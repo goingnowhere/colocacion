@@ -16,7 +16,7 @@ Area covered by the roads, not to be obstructed.
 
 Contains immovable areas that have a predefined purpose, such as the parking lot, the gate etc.
 
-## poi/poi.json
+## poi/poi.geojson
 
 Contains points of interests such as toilets, emerency exits, etc.
 Their icon is mapped to their `type` property by `POI_ICON_TYPES` in `_addPOI.ts`.
