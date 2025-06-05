@@ -7,6 +7,7 @@ import ToKML from '@maphubs/tokml';
 import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
 import { addSignsToMap } from './_addSigns';
+import { addArtToMap } from './_addArt';
 import { addLegends } from './_addLegends';
 
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
@@ -38,6 +39,7 @@ export const createMap = async () => {
         poi: new L.LayerGroup(),
         powergrid: new L.LayerGroup(),
         signs: new L.LayerGroup(),
+        art: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -142,6 +144,7 @@ export const createMap = async () => {
         "Kids Friendly": map.groups.kidsfriendly,
         "Roads": map.groups.road,
         "Signs": map.groups.signs,
+        "Art": map.groups.art,
     };
 
     // Initialize the editor
@@ -306,6 +309,9 @@ export const createMap = async () => {
 
     // Add signs to the map
     await addSignsToMap(map.groups.signs);
+
+    // Add art to the map
+    await addArtToMap(map.groups.art);
 
     // Add layer control and legends
     await addLegends(map, availableLayers, visibleLayers);
