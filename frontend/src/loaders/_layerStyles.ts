@@ -54,8 +54,8 @@ export function getStyleFunction(name): StyleFunction {
             case 'norg':
                 return {
                     ...baseStyle,
-                    color: 'grey40',
-                    fillOpacity: 0.5,
+                    color: '#e1d6c3',
+                    fillOpacity: 1,
                 };
             case 'barrio':
                 return {
