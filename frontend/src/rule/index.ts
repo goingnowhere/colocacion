@@ -84,7 +84,7 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
         //     'The roads should not be obstructed.',
         // ),
         Rules.isOutsideSoundZone(groups),
-        Rules.isInsideKidsFriendlyZone(groups.kidsfriendly),
+        // Rules.isInsideKidsFriendlyZone(groups.kidsfriendly),
         // Rules.isOutsidePowerZone(groups.powergrid),
     ];
 }

@@ -83,10 +83,10 @@ export const createMap = async () => {
         ...props,
         type: 'powergrid',
     }));
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/KidsFriendlyZone.geojson', false, (props) => ({
-        ...props,
-        type: 'kidsfriendly',
-    }));
+    // await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/KidsFriendlyZone.geojson', false, (props) => ({
+    //     ...props,
+    //     type: 'kidsfriendly',
+    // }));
 
     // Combine the Placement Area layers
     // map.groups.area.addTo(map.groups.mapstuff);
@@ -131,9 +131,9 @@ export const createMap = async () => {
             case 'Power': {
                 map.groups.powergrid.bringToBack();
             }
-            case 'Kids Friendly': {
-                map.groups.kidsfriendly.bringToBack();
-            }
+            // case 'Kids Friendly': {
+            //     map.groups.kidsfriendly.bringToBack();
+            // }
         }
     });
 
@@ -145,7 +145,7 @@ export const createMap = async () => {
         // Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
         Sound: map.groups.soundguide,
-        "Kids Friendly": map.groups.kidsfriendly,
+        // "Kids Friendly": map.groups.kidsfriendly,
         "Roads": map.groups.road,
         "Signs": map.groups.signs,
         "Art": map.groups.art,
