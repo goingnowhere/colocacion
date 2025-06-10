@@ -9,6 +9,7 @@ export const addBarriosToMap = async (layerGroup: L.LayerGroup) => {
     L.geoJSON(json, {
         style: (feature) => ({
             weight: 1,
+            color: '#0002',
             fillColor: feature.properties.soundZone,
             fillOpacity: OPACITY,
         }),
