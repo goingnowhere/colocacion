@@ -11,16 +11,16 @@ async function index() {
         console.error(err);
     }
 
-    // Only show message if user has not seen the welcome message yet
-    if (!localStorage.getItem('hasSeenPlacementWelcome')) {
-        showDrawer({
-            file: 'welcome',
-            position: 'bottom',
-            onClose: () => {
-                localStorage.setItem('hasSeenPlacementWelcome', 'true');
-            },
-        });
-    }
+    // // Only show message if user has not seen the welcome message yet
+    // if (!localStorage.getItem('hasSeenPlacementWelcome')) {
+    //     showDrawer({
+    //         file: 'welcome',
+    //         position: 'bottom',
+    //         onClose: () => {
+    //             localStorage.setItem('hasSeenPlacementWelcome', 'true');
+    //         },
+    //     });
+    // }
 }
 window.indexMain = index;
 
