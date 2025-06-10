@@ -608,7 +608,7 @@ export class Editor {
         // Add search control
         //@ts-ignore
         var searchControl = new L.Control.Search({
-            layer: this._placementLayers,
+            layer: this._groups.barrios,
             propertyName: 'name',
             marker: false,
             zoom: 19,
