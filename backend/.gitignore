@@ -453,8 +453,10 @@ $RECYCLE.BIN/
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# Database file
+# Database files
 database.db
+database.db-shm
+database.db-wal
 
 # Database backups
 database_backups/
