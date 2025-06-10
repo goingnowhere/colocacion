@@ -58,12 +58,12 @@ export function generateRulesForEditor(groups: any, placementLayers: any): () =>
             'Overlapping other area!',
             'Your area is overlapping someone elses, plz fix <3',
         ),
-        Rules.isNotInsideBoundaries(
-            groups.area,
-            3,
-            'Outside camping zones.',
-            'You are outside the authorized camping zones (black dashed lines).',
-        ),
+        // Rules.isNotInsideBoundaries(
+        //     groups.area,
+        //     3,
+        //     'Outside camping zones.',
+        //     'You are outside the authorized camping zones (black dashed lines).',
+        // ),
         // Rules.isNotInsideBoundaries(
         //     groups.lightningRods,
         //     2,
