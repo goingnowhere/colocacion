@@ -154,47 +154,47 @@ export const createMap = async () => {
     // Initialize the editor
     const editor = new Editor(map, map.groups);
 
-    // Add the guide button
-    const guideButton = L.Control.extend({
-        options: { position: 'topleft' },
-        onAdd: () => {
-            let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
-            btn.title = 'Guide to the placement process';
-            btn.textContent = '⛑️';
-            L.DomEvent.disableClickPropagation(btn);
+    // // Add the guide button
+    // const guideButton = L.Control.extend({
+    //     options: { position: 'topleft' },
+    //     onAdd: () => {
+    //         let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
+    //         btn.title = 'Guide to the placement process';
+    //         btn.textContent = '⛑️';
+    //         L.DomEvent.disableClickPropagation(btn);
 
-            btn.onclick = () => {
-                showDrawer({
-                    file: 'guide-home',
-                    position: 'end',
-                    onClose: () => {
-                        localStorage.setItem('hasSeenPlacementWelcome', 'true');
-                    },
-                });
-            };
+    //         btn.onclick = () => {
+    //             showDrawer({
+    //                 file: 'guide-home',
+    //                 position: 'end',
+    //                 onClose: () => {
+    //                     localStorage.setItem('hasSeenPlacementWelcome', 'true');
+    //                 },
+    //             });
+    //         };
 
-            return btn;
-        },
-    });
-    map.addControl(new guideButton());
+    //         return btn;
+    //     },
+    // });
+    // map.addControl(new guideButton());
 
-    // Add Discord button
-    const discordButton = L.Control.extend({
-        options: { position: 'topleft' },
-        onAdd: () => {
-            let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
-            btn.title = 'Discuss with other barrios and the placement team on Discord';
-            btn.textContent = '💬';
-            L.DomEvent.disableClickPropagation(btn);
+    // // Add Discord button
+    // const discordButton = L.Control.extend({
+    //     options: { position: 'topleft' },
+    //     onAdd: () => {
+    //         let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
+    //         btn.title = 'Discuss with other barrios and the placement team on Discord';
+    //         btn.textContent = '💬';
+    //         L.DomEvent.disableClickPropagation(btn);
 
-            btn.onclick = () => {
-              window.open('https://discord.com/channels/691576576961151006/1363438754487996466', '_blank');
-            };
+    //         btn.onclick = () => {
+    //           window.open('https://discord.com/channels/691576576961151006/1363438754487996466', '_blank');
+    //         };
 
-            return btn;
-        },
-    });
-    map.addControl(new discordButton());
+    //         return btn;
+    //     },
+    // });
+    // map.addControl(new discordButton());
 
     // // Add the download button
     // const downloadButton = L.Control.extend({
@@ -254,9 +254,9 @@ export const createMap = async () => {
     // });
     // map.addControl(new downloadButton());
 
-    // Add the measure tool
-    let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
-    polylineMeasure.addTo(map);
+    // // Add the measure tool
+    // let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
+    // polylineMeasure.addTo(map);
 
     // Add the coordinates tool
     let coordinatesControl = new L.Control.Coordinates({
