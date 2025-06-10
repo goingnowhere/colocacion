@@ -62,8 +62,9 @@ export const createMap = async () => {
     //     ...props,
     //     type: 'area',
     // }));
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/freecamping.geojson', false, (props) => ({
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/freecamping.geojson', true, (props) => ({
         ...props,
+        name: props.Name,
         type: 'freecamping',
     }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/roads.geojson', false, (props) => ({
