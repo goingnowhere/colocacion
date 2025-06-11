@@ -10,7 +10,7 @@ export const addArtToMap = async (layerGroup: L.LayerGroup) => {
 
     for (const feature of json['features']) {
         const coordinates = feature.geometry.coordinates.toReversed();
-        L.circle(coordinates, {
+        const circle = L.circle(coordinates, {
             radius: SIZE,
             weight: 1,
             color: COLOR,
@@ -19,5 +19,13 @@ export const addArtToMap = async (layerGroup: L.LayerGroup) => {
         })
             .bindTooltip(feature.properties.title, { offset: [TOOLTIP_OFFSET, 0] })
             .addTo(layerGroup);
+
+        circle.feature = {
+            type: "Feature",
+            properties: {
+                name: feature.properties.title
+            },
+            geometry: feature.geometry
+        }
     }
 };

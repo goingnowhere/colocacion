@@ -335,6 +335,13 @@ export const createMap = async () => {
         editor.gotoEntity(id);
     }
 
+    editor.addSearchControl([
+        map.groups.mapstuff,
+        map.groups.barrios,
+        map.groups.freecamping,
+        map.groups.art,
+    ]);
+
     // Done!
     showNotification('Loaded everything!', 'success');
 };

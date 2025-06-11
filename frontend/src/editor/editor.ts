@@ -605,16 +605,16 @@ export class Editor {
             this.keyEscapeListener(evt);
         };
 
-        // Add search control
-        //@ts-ignore
-        var searchControl = new L.Control.Search({
-            layer: this._groups.barrios,
-            propertyName: 'name',
-            marker: false,
-            zoom: 19,
-            initial: false,
-        });
-        map.addControl(searchControl);
+        // // Add search control
+        // //@ts-ignore
+        // var searchControl = new L.Control.Search({
+        //     layer: this._groups.barrios,
+        //     propertyName: 'name',
+        //     marker: false,
+        //     zoom: 19,
+        //     initial: false,
+        // });
+        // map.addControl(searchControl);
     }
     private addToggleEditButton() {
         if (IS_EDITING_POSSIBLE) {
@@ -894,5 +894,34 @@ export class Editor {
         } else {
             this.sqmTooltip.close();
         }
+    }
+
+    public addSearchControl(layerGroups: L.LayerGroup[]): void {
+        const searchLayerGroup = L.layerGroup();
+        layerGroups.forEach(group => {
+            group.eachLayer(layer => {
+                // clone layers. otherwise when search control is added, all layers are made visible
+                const clone = L.geoJSON(layer.toGeoJSON(), {
+                    onEachFeature: (feature, layerClone) => {
+                        //@ts-ignore
+                        layerClone.feature = feature;
+                    }
+                });
+                //@ts-ignore
+                searchLayerGroup.addLayer(clone);
+            });
+        });
+
+        //@ts-ignore
+        const searchControl = new L.Control.Search({
+            layer: searchLayerGroup,
+            propertyName: 'name',
+            marker: false,
+            zoom: 19,
+            initial: false,
+        });
+        this._map.addControl(searchControl);
+
+        searchLayerGroup.eachLayer(layer => layer.remove()) // remove cloned layers from the map
     }
 }
