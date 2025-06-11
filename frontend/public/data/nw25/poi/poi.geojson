@@ -23,12 +23,25 @@
 { "type": "Feature", "properties": { "fid": 19, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.137600906583525, 41.702470405460488 ] } },
 { "type": "Feature", "properties": { "fid": 20, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.136115380392263, 41.699988622445375 ] } },
 { "type": "Feature", "properties": { "fid": 21, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.137270398116738, 41.698385801524907 ] } },
-{ "type": "Feature", "properties": { "fid": 22, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.13360822145313, 41.699052267465689 ] } },
+{ "type": "Feature", "properties": { "fid": 22, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.132204892368233, 41.698656561552227 ] } },
 { "type": "Feature", "properties": { "fid": 23, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.14186877681779, 41.702473953177858 ] } },
 { "type": "Feature", "properties": { "fid": 24, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.142212114425444, 41.701609970792752 ] } },
-{ "type": "Feature", "properties": { "fid": 25, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.141413703351436, 41.698834812637109 ] } },
+{ "type": "Feature", "properties": { "fid": 25, "type": "toilet" }, "geometry": { "type": "Point", "coordinates": [ -0.141467610910348, 41.698831260495403 ] } },
 { "type": "Feature", "properties": { "fid": 26, "type": "emergency exit" }, "geometry": { "type": "Point", "coordinates": [ -0.135417941735498, 41.701325786137076 ] } },
 { "type": "Feature", "properties": { "fid": 27, "type": "emergency exit" }, "geometry": { "type": "Point", "coordinates": [ -0.133584815810685, 41.700177168179685 ] } },
-{ "type": "Feature", "properties": { "fid": 28, "type": "emergency exit" }, "geometry": { "type": "Point", "coordinates": [ -0.142250327278545, 41.702703777381068 ] } }
+{ "type": "Feature", "properties": { "fid": 28, "type": "emergency exit" }, "geometry": { "type": "Point", "coordinates": [ -0.142250327278545, 41.702703777381068 ] } },
+{ "type": "Feature", "properties": { "fid": 29, "type": "vipee" }, "geometry": { "type": "Point", "coordinates": [ -0.136120458805598, 41.700136861836206 ] } },
+{ "type": "Feature", "properties": { "fid": 30, "type": "vipee" }, "geometry": { "type": "Point", "coordinates": [ -0.141462222782971, 41.698703846463069 ] } },
+{ "type": "Feature", "properties": { "fid": 31, "type": "vipee" }, "geometry": { "type": "Point", "coordinates": [ -0.142209257356833, 41.701746661659946 ] } },
+{ "type": "Feature", "properties": { "fid": 32, "type": "pms" }, "geometry": { "type": "Point", "coordinates": [ -0.135913311947366, 41.699981493592652 ] } },
+{ "type": "Feature", "properties": { "fid": 33, "type": "pms" }, "geometry": { "type": "Point", "coordinates": [ -0.140163099423001, 41.702596871963472 ] } },
+{ "type": "Feature", "properties": { "fid": 34, "type": "pms" }, "geometry": { "type": "Point", "coordinates": [ -0.138278096838245, 41.699244351368151 ] } },
+{ "type": "Feature", "properties": { "fid": 35, "type": "urinal" }, "geometry": { "type": "Point", "coordinates": [ -0.143850751543468, 41.698580619273535 ] } },
+{ "type": "Feature", "properties": { "fid": 36, "type": "accessible" }, "geometry": { "type": "Point", "coordinates": [ -0.143831847417627, 41.698375705279112 ] } },
+{ "type": "Feature", "properties": { "fid": 37, "type": "accessible" }, "geometry": { "type": "Point", "coordinates": [ -0.134259438147649, 41.697496204667843 ] } },
+{ "type": "Feature", "properties": { "fid": 38, "type": "accessible" }, "geometry": { "type": "Point", "coordinates": [ -0.137059831293652, 41.698386335361249 ] } },
+{ "type": "Feature", "properties": { "fid": 40, "type": "accessible" }, "geometry": { "type": "Point", "coordinates": [ -0.135919289173031, 41.700132636349842 ] } },
+{ "type": "Feature", "properties": { "fid": 41, "type": "accessible" }, "geometry": { "type": "Point", "coordinates": [ -0.139716143642836, 41.702567318351456 ] } },
+{ "type": "Feature", "properties": { "fid": 42, "type": "accessible" }, "geometry": { "type": "Point", "coordinates": [ -0.13814232849679, 41.699240967707304 ] } }
 ]
 }
