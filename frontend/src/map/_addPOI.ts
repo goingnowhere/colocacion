@@ -21,6 +21,10 @@ const POI_ICON_TYPES = {
     'red cross': 'ambulance',
     toilet: 'toilet',
     toilets: 'toilet',
+    vipee: 'octopus',
+    pms: 'tampon',
+    urinal: 'toilet',
+    accessible: 'wheelchair',
 } as const;
 
 export const addPointsOfInterestsTomap = async (filename: string, layerGroup: L.LayerGroup) => {
