@@ -58,10 +58,10 @@ export const createMap = async () => {
     //         L.geoJSON(response.features, { style: { color: '#ffffff', weight: 1 } }).addTo(map.groups.mapstuff);
     //     });
 
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/CampingZones.geojson', false, (props) => ({
-        ...props,
-        type: 'area',
-    }));
+    // await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/CampingZones.geojson', false, (props) => ({
+    //     ...props,
+    //     type: 'area',
+    // }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/freecamping.geojson', false, (props) => ({
         ...props,
         type: 'freecamping',
@@ -88,8 +88,8 @@ export const createMap = async () => {
     }));
 
     // Combine the Placement Area layers
-    map.groups.area.addTo(map.groups.mapstuff);
-    map.removeLayer(map.groups.area);
+    // map.groups.area.addTo(map.groups.mapstuff);
+    // map.removeLayer(map.groups.area);
 
     // Add known objects
     map.groups.parking.addTo(map.groups.mapstuff);
