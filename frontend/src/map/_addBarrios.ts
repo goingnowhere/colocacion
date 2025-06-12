@@ -14,7 +14,8 @@ export const addBarriosToMap = async (layerGroup: L.LayerGroup) => {
         }),
         onEachFeature: function (feature, layer) {
             layer.bindTooltip(feature.properties.name, {
-                className: 'name-tooltip'
+                className: 'name-tooltip',
+                permanent: true
             });
         }
     }).addTo(layerGroup);

@@ -323,8 +323,9 @@ export const createMap = async () => {
     await addLegends(map, availableLayers, visibleLayers);
 
     // Load all entities from the API
-    await editor.addAPIEntities();
-    map.groups.placement.addTo(map);
+    // COMMENTED OUT NOW THAT PLACEMENT IS FINISHED
+    // await editor.addAPIEntities();
+    // map.groups.placement.addTo(map);
 
     // Access the query string and zoom to entity if id is present
     const urlParams = new URLSearchParams(window.location.search);
