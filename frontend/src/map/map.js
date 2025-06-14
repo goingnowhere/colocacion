@@ -4,6 +4,7 @@ import 'leaflet.polylinemeasure';
 import 'leaflet-copy-coordinates-control';
 import '@geoman-io/leaflet-geoman-free';
 import ToKML from '@maphubs/tokml';
+import { IS_EDITING_POSSIBLE } from '../../SETTINGS';
 import { addBarriosToMap } from './_addBarrios';
 import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
@@ -154,109 +155,111 @@ export const createMap = async () => {
     // Initialize the editor
     const editor = new Editor(map, map.groups);
 
-    // // Add the guide button
-    // const guideButton = L.Control.extend({
-    //     options: { position: 'topleft' },
-    //     onAdd: () => {
-    //         let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
-    //         btn.title = 'Guide to the placement process';
-    //         btn.textContent = '⛑️';
-    //         L.DomEvent.disableClickPropagation(btn);
+    if (IS_EDITING_POSSIBLE) {
+        // Add the guide button
+        const guideButton = L.Control.extend({
+            options: { position: 'topleft' },
+            onAdd: () => {
+                let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
+                btn.title = 'Guide to the placement process';
+                btn.textContent = '⛑️';
+                L.DomEvent.disableClickPropagation(btn);
 
-    //         btn.onclick = () => {
-    //             showDrawer({
-    //                 file: 'guide-home',
-    //                 position: 'end',
-    //                 onClose: () => {
-    //                     localStorage.setItem('hasSeenPlacementWelcome', 'true');
-    //                 },
-    //             });
-    //         };
+                btn.onclick = () => {
+                    showDrawer({
+                        file: 'guide-home',
+                        position: 'end',
+                        onClose: () => {
+                            localStorage.setItem('hasSeenPlacementWelcome', 'true');
+                        },
+                    });
+                };
 
-    //         return btn;
-    //     },
-    // });
-    // map.addControl(new guideButton());
+                return btn;
+            },
+        });
+        map.addControl(new guideButton());
 
-    // // Add Discord button
-    // const discordButton = L.Control.extend({
-    //     options: { position: 'topleft' },
-    //     onAdd: () => {
-    //         let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
-    //         btn.title = 'Discuss with other barrios and the placement team on Discord';
-    //         btn.textContent = '💬';
-    //         L.DomEvent.disableClickPropagation(btn);
+        // Add Discord button
+        const discordButton = L.Control.extend({
+            options: { position: 'topleft' },
+            onAdd: () => {
+                let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
+                btn.title = 'Discuss with other barrios and the placement team on Discord';
+                btn.textContent = '💬';
+                L.DomEvent.disableClickPropagation(btn);
 
-    //         btn.onclick = () => {
-    //           window.open('https://discord.com/channels/691576576961151006/1363438754487996466', '_blank');
-    //         };
+                btn.onclick = () => {
+                window.open('https://discord.com/channels/691576576961151006/1363438754487996466', '_blank');
+                };
 
-    //         return btn;
-    //     },
-    // });
-    // map.addControl(new discordButton());
+                return btn;
+            },
+        });
+        map.addControl(new discordButton());
 
-    // // Add the download button
-    // const downloadButton = L.Control.extend({
-    //     options: { position: 'topleft' },
-    //     onAdd: () => {
-    //         let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
-    //         btn.title = 'Save everything';
-    //         btn.textContent = '💾';
-    //         L.DomEvent.disableClickPropagation(btn);
+        // // Add the download button
+        // const downloadButton = L.Control.extend({
+        //     options: { position: 'topleft' },
+        //     onAdd: () => {
+        //         let btn = L.DomUtil.create('button', 'leaflet-bar help-button');
+        //         btn.title = 'Save everything';
+        //         btn.textContent = '💾';
+        //         L.DomEvent.disableClickPropagation(btn);
 
-    //         btn.onclick = async () => {
-    //             const quit = !confirm(
-    //                 'This will download all the current map information as several KML and GeoJSON files, are you sure?',
-    //             );
-    //             if (quit) {
-    //                 return;
-    //             }
-    //             const exportableLayers = [
-    //                 ['mapstuff'],
-    //                 ['poi'],
-    //                 ['powergrid'],
-    //                 ['soundguide'],
-    //                 ['placement'],
-    //             ];
-    //             showNotification('Downloading map data...');
-    //             for (const [groupName] of exportableLayers) {
-    //                 try {
-    //                     const layer = map.groups[groupName];
-    //                     const geojson = layer.toGeoJSON();
-    //                     var kml = ToKML(geojson, {
-    //                         documentName: groupName,
-    //                         name: 'name',
-    //                         description: 'description',
-    //                     });
-    //                     for (const [data, filetype] of [
-    //                         [kml, '.kml'],
-    //                         [JSON.stringify(geojson), '.geojson'],
-    //                     ]) {
-    //                         const link = document.createElement('a');
-    //                         const uri = 'data:text/kml;charset=utf-8,' + encodeURIComponent(data);
-    //                         link.download = groupName + filetype;
-    //                         link.target = '_blank';
-    //                         link.href = uri;
-    //                         link.click();
-    //                         console.log('Downloading map data from layergroup ' + groupName);
-    //                         await new Promise((r) => setTimeout(r, 500));
-    //                     }
-    //                 } catch (err) {
-    //                     console.error(err);
-    //                     console.warn('Failed to download map data from layergroup ' + groupName);
-    //                 }
-    //             }
-    //         };
+        //         btn.onclick = async () => {
+        //             const quit = !confirm(
+        //                 'This will download all the current map information as several KML and GeoJSON files, are you sure?',
+        //             );
+        //             if (quit) {
+        //                 return;
+        //             }
+        //             const exportableLayers = [
+        //                 ['mapstuff'],
+        //                 ['poi'],
+        //                 ['powergrid'],
+        //                 ['soundguide'],
+        //                 ['placement'],
+        //             ];
+        //             showNotification('Downloading map data...');
+        //             for (const [groupName] of exportableLayers) {
+        //                 try {
+        //                     const layer = map.groups[groupName];
+        //                     const geojson = layer.toGeoJSON();
+        //                     var kml = ToKML(geojson, {
+        //                         documentName: groupName,
+        //                         name: 'name',
+        //                         description: 'description',
+        //                     });
+        //                     for (const [data, filetype] of [
+        //                         [kml, '.kml'],
+        //                         [JSON.stringify(geojson), '.geojson'],
+        //                     ]) {
+        //                         const link = document.createElement('a');
+        //                         const uri = 'data:text/kml;charset=utf-8,' + encodeURIComponent(data);
+        //                         link.download = groupName + filetype;
+        //                         link.target = '_blank';
+        //                         link.href = uri;
+        //                         link.click();
+        //                         console.log('Downloading map data from layergroup ' + groupName);
+        //                         await new Promise((r) => setTimeout(r, 500));
+        //                     }
+        //                 } catch (err) {
+        //                     console.error(err);
+        //                     console.warn('Failed to download map data from layergroup ' + groupName);
+        //                 }
+        //             }
+        //         };
 
-    //         return btn;
-    //     },
-    // });
-    // map.addControl(new downloadButton());
+        //         return btn;
+        //     },
+        // });
+        // map.addControl(new downloadButton());
 
-    // // Add the measure tool
-    // let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
-    // polylineMeasure.addTo(map);
+        // Add the measure tool
+        let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
+        polylineMeasure.addTo(map);
+    }
 
     // Add the coordinates tool
     let coordinatesControl = new L.Control.Coordinates({
@@ -335,12 +338,14 @@ export const createMap = async () => {
         editor.gotoEntity(id);
     }
 
-    editor.addSearchControl([
-        map.groups.mapstuff,
-        map.groups.barrios,
-        map.groups.freecamping,
-        map.groups.art,
-    ]);
+    if (!IS_EDITING_POSSIBLE) {
+        editor.addSearchControl([
+            map.groups.mapstuff,
+            map.groups.barrios,
+            map.groups.freecamping,
+            map.groups.art,
+        ]);
+    }
 
     // Done!
     showNotification('Loaded everything!', 'success');

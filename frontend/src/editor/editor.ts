@@ -605,16 +605,18 @@ export class Editor {
             this.keyEscapeListener(evt);
         };
 
-        // // Add search control
-        // //@ts-ignore
-        // var searchControl = new L.Control.Search({
-        //     layer: this._groups.barrios,
-        //     propertyName: 'name',
-        //     marker: false,
-        //     zoom: 19,
-        //     initial: false,
-        // });
-        // map.addControl(searchControl);
+        if (IS_EDITING_POSSIBLE) {
+            // Add search control
+            //@ts-ignore
+            var searchControl = new L.Control.Search({
+                layer: this._placementLayers,
+                propertyName: 'name',
+                marker: false,
+                zoom: 19,
+                initial: false,
+            });
+            map.addControl(searchControl);
+        }
     }
     private addToggleEditButton() {
         if (IS_EDITING_POSSIBLE) {
@@ -896,6 +898,7 @@ export class Editor {
         }
     }
 
+    // Dirty way to search through multiple layer groups
     public addSearchControl(layerGroups: L.LayerGroup[]): void {
         const searchLayerGroup = L.layerGroup();
         layerGroups.forEach(group => {
