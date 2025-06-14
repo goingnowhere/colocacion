@@ -12,7 +12,7 @@ export const loadGeoJsonFeatureCollections = async (
     map,
     groupByProperty,
     filename,
-    tooltips: boolean = false,
+    tooltips: boolean | 'permanent' = false,
     mapProperties?: (props: { [k: string]: any }) => { [k: string]: any },
 ) => {
     const response = await fetch(filename);
@@ -36,7 +36,7 @@ export const loadGeoJsonFeatureCollections = async (
             onEachFeature: function (feature, layer) {
                 if (tooltips) {
                     layer.bindTooltip(feature.properties.name, {
-                      // permanent: true,
+                      permanent: tooltips === 'permanent',
                       className: 'name-tooltip'
                     });
                 }

@@ -72,7 +72,7 @@ export const createMap = async () => {
         ...props,
         type: 'road',
     }));
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', true, (props) => ({
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/norg.geojson', 'permanent', (props) => ({
         ...props,
         name: props.Name,
         type: props.Name.toLowerCase().includes('parking') ? 'parking' : 'norg',
