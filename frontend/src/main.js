@@ -1,3 +1,4 @@
+import { IS_EDITING_POSSIBLE } from '../SETTINGS';
 import { createMap } from './map';
 import { createStats } from './stats';
 import { showDrawer } from './messages';
@@ -11,16 +12,18 @@ async function index() {
         console.error(err);
     }
 
-    // // Only show message if user has not seen the welcome message yet
-    // if (!localStorage.getItem('hasSeenPlacementWelcome')) {
-    //     showDrawer({
-    //         file: 'welcome',
-    //         position: 'bottom',
-    //         onClose: () => {
-    //             localStorage.setItem('hasSeenPlacementWelcome', 'true');
-    //         },
-    //     });
-    // }
+    if (IS_EDITING_POSSIBLE) {
+        // Only show message if user has not seen the welcome message yet
+        if (!localStorage.getItem('hasSeenPlacementWelcome')) {
+            showDrawer({
+                file: 'welcome',
+                position: 'bottom',
+                onClose: () => {
+                    localStorage.setItem('hasSeenPlacementWelcome', 'true');
+                },
+            });
+        }
+    }
 }
 window.indexMain = index;
 
