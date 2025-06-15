@@ -3,11 +3,11 @@ import L from 'leaflet';
 const GEOJSON_PATH = './data/nw25/barrios.geojson';
 const OPACITY = 0.5;
 const SOUND_ZONE_COLOR_MAP = {
-    red: '#ff0000',
-    orange: '#ffa500',
-    yellow: '#ffff00',
-    green: '#008000',
-    blue: '#0000ff',
+    red: '#D55E00',
+    orange: '#D98E04',
+    yellow: '#F0E442',
+    green: '#009F73',
+    blue: '#56B4E8',
 }
 
 export const addBarriosToMap = async (layerGroup: L.LayerGroup) => {
