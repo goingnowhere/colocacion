@@ -15,6 +15,7 @@ import { addLegends } from './_addLegends';
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
 
 import { hash } from '../utils';
+import { adjustTooltipsFontSize } from '../utils/adjustTooltipsFontSize';
 import { showNotification, showDrawer } from '../messages';
 import { Editor } from '../editor';
 
@@ -26,7 +27,7 @@ export const createMap = async () => {
     // Create map
     const map = L.map('map', {
         zoomControl: false,
-        maxZoom: 23,
+        maxZoom: 20,
         minZoom: 17,
         drawControl: true,
         attributionControl: false,
@@ -191,7 +192,7 @@ export const createMap = async () => {
                 L.DomEvent.disableClickPropagation(btn);
 
                 btn.onclick = () => {
-                window.open('https://discord.com/channels/691576576961151006/1363438754487996466', '_blank');
+                    window.open('https://discord.com/channels/691576576961151006/1363438754487996466', '_blank');
                 };
 
                 return btn;
@@ -305,6 +306,8 @@ export const createMap = async () => {
         console.log(e.latlng);
         coordinatesControl.setCoordinates(e);
     });
+
+    map.on('zoomend', () => adjustTooltipsFontSize(map))
 
     // Add barrios to the map
     await addBarriosToMap(map.groups.barrios);

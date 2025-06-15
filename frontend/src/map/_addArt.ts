@@ -17,7 +17,10 @@ export const addArtToMap = async (layerGroup: L.LayerGroup) => {
             fillColor: COLOR,
             fillOpacity: 1,
         })
-            .bindTooltip(feature.properties.title, { offset: [TOOLTIP_OFFSET, 0] })
+            .bindTooltip(feature.properties.title, {
+                offset: [TOOLTIP_OFFSET, 0],
+                className: 'name-tooltip',
+            })
             .addTo(layerGroup);
 
         circle.feature = {
