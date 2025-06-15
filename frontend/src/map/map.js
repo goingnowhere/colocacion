@@ -16,6 +16,7 @@ import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureColl
 
 import { hash } from '../utils';
 import { adjustTooltipsFontSize } from '../utils/adjustTooltipsFontSize';
+import { hideOverlappingTooltips } from '../utils/hideOverlappingTooltips';
 import { showNotification, showDrawer } from '../messages';
 import { Editor } from '../editor';
 
@@ -308,6 +309,7 @@ export const createMap = async () => {
     });
 
     map.on('zoomend', () => adjustTooltipsFontSize(map))
+    map.on('zoomend', hideOverlappingTooltips);
 
     // Add barrios to the map
     await addBarriosToMap(map.groups.barrios);
@@ -350,6 +352,8 @@ export const createMap = async () => {
             map.groups.art,
         ]);
     }
+
+    hideOverlappingTooltips()
 
     // Done!
     showNotification('Loaded everything!', 'success');
