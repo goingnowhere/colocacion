@@ -77,9 +77,9 @@ export const createMap = async () => {
         name: props.Name,
         type: props.Name.toLowerCase().includes('parking') ? 'parking' : 'norg',
     }));
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/SoundZone.geojson', false, (props) => ({
-        type: `${props.soundZone}soundzone`,
-    }));
+    // await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/SoundZone.geojson', false, (props) => ({
+    //     type: `${props.soundZone}soundzone`,
+    // }));
     await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/PowerZones.geojson', false, (props) => ({
         ...props,
         type: 'powergrid',
@@ -99,30 +99,31 @@ export const createMap = async () => {
     map.groups.norg.addTo(map.groups.mapstuff);
     map.removeLayer(map.groups.norg);
 
-    // Combine and add sound zones
-    map.groups.soundguide = new L.LayerGroup();
-    map.groups.bluesoundzone.addTo(map.groups.soundguide);
-    map.removeLayer(map.groups.bluesoundzone);
-    map.groups.greensoundzone.addTo(map.groups.soundguide);
-    map.removeLayer(map.groups.greensoundzone);
-    map.groups.yellowsoundzone.addTo(map.groups.soundguide);
-    map.removeLayer(map.groups.yellowsoundzone);
-    map.groups.orangesoundzone.addTo(map.groups.soundguide);
-    map.removeLayer(map.groups.orangesoundzone);
-    map.groups.redsoundzone.addTo(map.groups.soundguide);
-    map.removeLayer(map.groups.redsoundzone);
+    // // Combine and add sound zones
+    // map.groups.soundguide = new L.LayerGroup();
+    // map.groups.bluesoundzone.addTo(map.groups.soundguide);
+    // map.removeLayer(map.groups.bluesoundzone);
+    // map.groups.greensoundzone.addTo(map.groups.soundguide);
+    // map.removeLayer(map.groups.greensoundzone);
+    // map.groups.yellowsoundzone.addTo(map.groups.soundguide);
+    // map.removeLayer(map.groups.yellowsoundzone);
+    // map.groups.orangesoundzone.addTo(map.groups.soundguide);
+    // map.removeLayer(map.groups.orangesoundzone);
+    // map.groups.redsoundzone.addTo(map.groups.soundguide);
+    // map.removeLayer(map.groups.redsoundzone);
+
     map.addLayer(map.groups.mapstuff);
 
     // Move layers behind barrios
     map.on('overlayadd', function (eventLayer) {
         switch (eventLayer.name) {
-            case 'Sound': {
-                map.groups.bluesoundzone.bringToBack();
-                map.groups.greensoundzone.bringToBack();
-                map.groups.yellowsoundzone.bringToBack();
-                map.groups.orangesoundzone.bringToBack();
-                map.groups.redsoundzone.bringToBack();
-            }
+            // case 'Sound': {
+            //     map.groups.bluesoundzone.bringToBack();
+            //     map.groups.greensoundzone.bringToBack();
+            //     map.groups.yellowsoundzone.bringToBack();
+            //     map.groups.orangesoundzone.bringToBack();
+            //     map.groups.redsoundzone.bringToBack();
+            // }
             case 'Free Camping': {
                 map.groups.freecamping.bringToBack();
             }
@@ -145,7 +146,7 @@ export const createMap = async () => {
         "Free Camping": map.groups.freecamping,
         // Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
-        Sound: map.groups.soundguide,
+        // Sound: map.groups.soundguide,
         // "Kids Friendly": map.groups.kidsfriendly,
         "Roads": map.groups.road,
         "Signs": map.groups.signs,
