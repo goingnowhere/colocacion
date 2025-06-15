@@ -447,12 +447,14 @@ body,
 
 .name-tooltip,
 .shape-tooltip {
+    padding: 3px 6px;
     color: #000;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 400;
     opacity: 1;
     text-align: center;
-    text-shadow: 1px 1px #fff;
+    background-color: white;
 }
 
 @font-face {
