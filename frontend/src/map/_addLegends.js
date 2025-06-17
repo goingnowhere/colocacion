@@ -2,7 +2,7 @@ import L from 'leaflet';
 
 export const addLegends = async (map, toggableLayers, visibleLayers) => {
     // Create the sound legend
-    let soundLegend = L.control({ position: 'bottomright' });
+    let soundLegend = L.control({ position: 'bottomleft' });
     soundLegend.onAdd = function (map) {
         var div = L.DomUtil.create('div', 'legend');
         div.innerHTML = `
