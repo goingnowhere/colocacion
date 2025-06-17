@@ -1,7 +1,7 @@
 import L from 'leaflet';
 
 const GEOJSON_PATH = './data/nw25/art.geojson';
-const SIZE = 5;
+const SIZE = 3;
 const COLOR = '#000c';
 
 export const addArtToMap = async (layerGroup: L.LayerGroup) => {
