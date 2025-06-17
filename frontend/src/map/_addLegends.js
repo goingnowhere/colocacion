@@ -5,8 +5,10 @@ export const addLegends = async (map, toggableLayers, visibleLayers) => {
     let soundLegend = L.control({ position: 'bottomright' });
     soundLegend.onAdd = function (map) {
         var div = L.DomUtil.create('div', 'legend');
-        div.innerHTML +=
-            '<img src="./img/soundlegend.png" alt="legend"height="165">';
+        div.innerHTML = `
+            <button>Sound Legend</button>
+            <img src="./img/soundlegend.png" alt="legend" />
+        `
         return div;
     };
 
