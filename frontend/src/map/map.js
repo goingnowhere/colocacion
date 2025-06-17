@@ -29,7 +29,7 @@ export const createMap = async () => {
     const map = L.map('map', {
         zoomControl: false,
         maxZoom: 20,
-        minZoom: 17,
+        minZoom: 16,
         drawControl: true,
         attributionControl: false,
     }).setView([41.69964, -0.13717], 17);
