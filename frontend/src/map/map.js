@@ -10,6 +10,7 @@ import { addPointsOfInterestsTomap } from './_addPOI';
 import { addLightningRodsToMap } from './_addLightningRods';
 import { addSignsToMap } from './_addSigns';
 import { addArtToMap } from './_addArt';
+import { addPowerToMap } from './_addPower';
 import { addLegends } from './_addLegends';
 import { addLiveLocationButtonToMap } from './_addLiveLocationButton';
 
@@ -43,9 +44,9 @@ export const createMap = async () => {
         placement: new L.LayerGroup(),
         mapstuff: new L.LayerGroup(),
         poi: new L.LayerGroup(),
-        powergrid: new L.LayerGroup(),
         signs: new L.LayerGroup(),
         art: new L.LayerGroup(),
+        power: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -83,9 +84,10 @@ export const createMap = async () => {
     // await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/SoundZone.geojson', false, (props) => ({
     //     type: `${props.soundZone}soundzone`,
     // }));
-    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/PowerZones.geojson', false, (props) => ({
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/power-lines.geojson', false, (props) => ({
         ...props,
-        type: 'powergrid',
+        type: 'power',
+        name: JSON.stringify(props),
     }));
     // await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/KidsFriendlyZone.geojson', false, (props) => ({
     //     ...props,
@@ -133,9 +135,6 @@ export const createMap = async () => {
             case 'Roads': {
                 map.groups.road.bringToBack();
             }
-            case 'Power': {
-                map.groups.powergrid.bringToBack();
-            }
             // case 'Kids Friendly': {
             //     map.groups.kidsfriendly.bringToBack();
             // }
@@ -147,13 +146,13 @@ export const createMap = async () => {
         // Containers: map.groups.containers,
         "Points of Interest": map.groups.poi,
         "Free Camping": map.groups.freecamping,
-        // Power: map.groups.powergrid,
         LightningRods: map.groups.lightningRods,
         // Sound: map.groups.soundguide,
         // "Kids Friendly": map.groups.kidsfriendly,
         "Roads": map.groups.road,
         "Signs": map.groups.signs,
         "Art": map.groups.art,
+        "Power": map.groups.power,
     };
 
     // Initialize the editor
@@ -321,14 +320,13 @@ export const createMap = async () => {
     // Add lightning rods to map
     await addLightningRodsToMap(map.groups.lightningRods);
 
-    // Add the power grid to the map
-    // await addPowerGridTomap(map.groups.powergrid);
-
     // Add signs to the map
     await addSignsToMap(map.groups.signs);
 
     // Add art to the map
     await addArtToMap(map.groups.art);
+
+    await addPowerToMap(map.groups.power);
 
     // Add layer control and legends
     await addLegends(map, availableLayers, visibleLayers);

@@ -205,13 +205,6 @@ export function getStyleFunction(name): StyleFunction {
                     fillOpacity: 0.75,
                     weight: 0,
                 };
-            case 'powergrid':
-                return {
-                    ...baseStyle,
-                    color: 'yellow',
-                    fillOpacity: 0.5,
-                    weight: 0,
-                };
             case 'kidsfriendly':
                 return {
                     ...baseStyle,
@@ -219,6 +212,11 @@ export function getStyleFunction(name): StyleFunction {
                     fillOpacity: 0.5,
                     weight: 0,
                 };
+            case 'power':
+                return {
+                    ...baseStyle,
+                    color: 'yellow',
+                }
 
             default:
                 return {

@@ -453,8 +453,9 @@ body,
     font-size: 0.8rem;
     font-weight: 400;
     opacity: 1;
-    text-align: center;
+    white-space: pre;
     background-color: white;
+    border-radius: 0.8rem;
 }
 
 @font-face {
@@ -540,4 +541,9 @@ body,
 
 .location-control img {
     width: 1.2rem;
+}
+
+.power-node {
+    background-color: yellow;
+    border-radius: 50%;
 }
