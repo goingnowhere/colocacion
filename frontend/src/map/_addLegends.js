@@ -37,11 +37,5 @@ export const addLegends = async (map, toggableLayers, visibleLayers) => {
     // Toggle what legends to show when layers are made hidden
     map.on('overlayremove', (layer) => removeLayerLegendFromMap(layer.name));
 
-    // Add all toggable layers as a control to the map
-    L.control.layers(undefined, toggableLayers, { position: 'bottomright' }).addTo(map);
-
-    // Add scale indicator to the UI
-    L.control.scale({ metric: true, imperial: false, position: 'bottomright' }).addTo(map);
-
     visibleLayers.forEach(addLayerLegendToMap)
 };

@@ -11,6 +11,7 @@ import { addLightningRodsToMap } from './_addLightningRods';
 import { addSignsToMap } from './_addSigns';
 import { addArtToMap } from './_addArt';
 import { addLegends } from './_addLegends';
+import { addLiveLocationButtonToMap } from './_addLiveLocationButton';
 
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
 
@@ -354,6 +355,14 @@ export const createMap = async () => {
     }
 
     hideOverlappingTooltips()
+
+    // Add scale indicator to the UI
+    L.control.scale({ metric: true, imperial: false, position: 'bottomright' }).addTo(map);
+
+    // Add all toggable layers as a control to the map
+    L.control.layers(undefined, availableLayers, { position: 'bottomright' }).addTo(map);
+
+    addLiveLocationButtonToMap(map);
 
     // Done!
     showNotification('Loaded everything!', 'success');

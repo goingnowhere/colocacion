@@ -530,3 +530,14 @@ body,
     width: 10rem;
     background-color: white;
 }
+
+.location-control {
+    display: flex;
+    align-items: center;
+    width: initial;
+    background-color: white;
+}
+
+.location-control img {
+    width: 1.2rem;
+}
