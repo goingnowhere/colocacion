@@ -47,6 +47,7 @@ export const createMap = async () => {
         signs: new L.LayerGroup(),
         art: new L.LayerGroup(),
         power: new L.LayerGroup(),
+        containers: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -93,6 +94,7 @@ export const createMap = async () => {
     //     ...props,
     //     type: 'kidsfriendly',
     // }));
+    await loadGeoJsonFeatureCollections(map, 'type', './data/nw25/containers.geojson', true);
 
     // Combine the Placement Area layers
     // map.groups.area.addTo(map.groups.mapstuff);
@@ -118,6 +120,12 @@ export const createMap = async () => {
     // map.removeLayer(map.groups.redsoundzone);
 
     map.addLayer(map.groups.mapstuff);
+
+    // Merge container and cabin layer groups
+    map.groups.container.addTo(map.groups.containers);
+    map.removeLayer(map.groups.container);
+    map.groups.cabin.addTo(map.groups.containers);
+    map.removeLayer(map.groups.cabin);
 
     // Move layers behind barrios
     map.on('overlayadd', function (eventLayer) {
@@ -153,6 +161,7 @@ export const createMap = async () => {
         "Signs": map.groups.signs,
         "Art": map.groups.art,
         "Power": map.groups.power,
+        "Containers": map.groups.containers,
     };
 
     // Initialize the editor
