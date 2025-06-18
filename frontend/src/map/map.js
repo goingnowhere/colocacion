@@ -47,7 +47,6 @@ export const createMap = async () => {
         signs: new L.LayerGroup(),
         art: new L.LayerGroup(),
         power: new L.LayerGroup(),
-        containers: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -151,7 +150,7 @@ export const createMap = async () => {
 
     var availableLayers = {
         "Barrios": map.groups.barrios,
-        // Containers: map.groups.containers,
+        Containers: map.groups.containers,
         "Points of Interest": map.groups.poi,
         "Free Camping": map.groups.freecamping,
         LightningRods: map.groups.lightningRods,
@@ -161,7 +160,6 @@ export const createMap = async () => {
         "Signs": map.groups.signs,
         "Art": map.groups.art,
         "Power": map.groups.power,
-        "Containers": map.groups.containers,
     };
 
     // Initialize the editor
