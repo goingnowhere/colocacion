@@ -258,10 +258,6 @@ export const createMap = async () => {
         //     },
         // });
         // map.addControl(new downloadButton());
-
-        // Add the measure tool
-        let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
-        polylineMeasure.addTo(map);
     }
 
     // Add the coordinates tool
@@ -351,6 +347,10 @@ export const createMap = async () => {
             map.groups.art,
         ]);
     }
+
+    // Add the measure tool
+    let polylineMeasure = L.control.polylineMeasure({ measureControlLabel: '&#128207;', arrow: { color: '#0000' } });
+    polylineMeasure.addTo(map);
 
     hideOverlappingTooltips()
 
