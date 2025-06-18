@@ -23,7 +23,7 @@ export function addLiveLocationButtonToMap(map: L.Map) {
     map.addControl(locationControl);
 }
 
-const locationOptions = {
+const positionOptions = {
     enableHighAccuracy: true,
     maximumAge: 0,
     timeout: 10_000,
@@ -34,22 +34,15 @@ function watchLocation(callback: (latitude: number, longitude: number) => void) 
         alert('Geolocation not supported.');
         return
     }
-    navigator.geolocation.getCurrentPosition(
-        (position) => {
-            updatePosition(position)
-            navigator.geolocation.watchPosition(
-                updatePosition,
-                handleError,
-                locationOptions,
-            )
-        },
+    navigator.geolocation.watchPosition(
+        updatePosition,
         handleError,
-        locationOptions,
-    );
+        positionOptions,
+    )
 
     function updatePosition(position: GeolocationPosition) {
         const { latitude, longitude, accuracy } = position.coords;
-        console.log({ accuracy, age: Date.now() - position.timestamp })
+        console.debug('position', { accuracy, age: Date.now() - position.timestamp })
         if (accuracy > 50) {
             return; // require accuracy under 50 meters
         }
