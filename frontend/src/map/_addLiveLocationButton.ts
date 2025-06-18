@@ -11,13 +11,22 @@ export function addLiveLocationButtonToMap(map: L.Map) {
         if (navigator.geolocation) {
             navigator.geolocation.watchPosition(
                 (pos) => {
-                    const lat = pos.coords.latitude;
-                    const lng = pos.coords.longitude;
-                    locationMarker.setLatLng([lat, lng]);
-                    map.setView([lat, lng]);
+                    const { latitude, longitude, accuracy } = pos.coords;
+                    if (accuracy > 50) {
+                        return; // require accuracy under 50 meters
+                    }
+                    if (Date.now() - pos.timestamp > 10_000) {
+                        return; // ignore if older than 10s
+                    }
+                    locationMarker.setLatLng([latitude, longitude]);
+                    map.setView([latitude, longitude]);
                 },
                 (err) => console.error(err),
-                { enableHighAccuracy: true }
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 0,
+                    timeout: 10_000,
+                }
             );
         } else {
             alert('Geolocation is not supported.');
