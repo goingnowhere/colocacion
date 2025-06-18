@@ -23,6 +23,9 @@ export function addLiveLocationButtonToMap(map: L.Map) {
     map.addControl(locationControl);
 }
 
+const MIN_ACCURACY = 50 // meters
+const MAX_AGE = 10_000 // milliseconds
+
 const positionOptions = {
     enableHighAccuracy: true,
     maximumAge: 0,
@@ -40,15 +43,26 @@ function watchLocation(callback: (latitude: number, longitude: number) => void) 
         positionOptions,
     )
 
+    const initialTimestamp = Date.now()
+    const positionHistory: GeolocationPosition[] = []
+
     function updatePosition(position: GeolocationPosition) {
+        // Show error message if no accurate positions are found after 10 seconds and 3 positions
+        positionHistory.push(position)
+        const accuratePositions = positionHistory.filter(p => p.coords.accuracy < MIN_ACCURACY)
+        if (Date.now() - initialTimestamp > 10_000 && positionHistory.length === 3 && accuratePositions.length === 0) {
+            alert('Unable to get accurate location. Please try a different browser.')
+        }
+        console.debug('position', { accuracy: position.coords.accuracy, age: Date.now() - initialTimestamp })
+
         const { latitude, longitude, accuracy } = position.coords;
-        console.debug('position', { accuracy, age: Date.now() - position.timestamp })
-        if (accuracy > 50) {
-            return; // require accuracy under 50 meters
+        if (accuracy > MIN_ACCURACY) {
+            return
         }
-        if (Date.now() - position.timestamp > 10_000) {
-            return; // ignore if older than 10s
+        if (Date.now() - position.timestamp > MAX_AGE) {
+            return
         }
+
         callback(latitude, longitude)
     }
 }
