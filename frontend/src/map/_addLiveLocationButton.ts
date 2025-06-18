@@ -43,25 +43,20 @@ function watchLocation(callback: (latitude: number, longitude: number) => void) 
         positionOptions,
     )
 
-    const initialTimestamp = Date.now()
-    const positionHistory: GeolocationPosition[] = []
+    const accuracyTimeout = setTimeout(
+        () => alert('Unable to get accurate location. Please try a different browser.'),
+        10_000,
+    )
 
     function updatePosition(position: GeolocationPosition) {
-        // Show error message if no accurate positions are found after 10 seconds and 3 positions
-        positionHistory.push(position)
-        const accuratePositions = positionHistory.filter(p => p.coords.accuracy < MIN_ACCURACY)
-        if (Date.now() - initialTimestamp > 10_000 && positionHistory.length === 3 && accuratePositions.length === 0) {
-            alert('Unable to get accurate location. Please try a different browser.')
-        }
-        console.debug('position', { accuracy: position.coords.accuracy, age: Date.now() - initialTimestamp })
-
-        const { latitude, longitude, accuracy } = position.coords;
+        const { accuracy, latitude, longitude } = position.coords;
         if (accuracy > MIN_ACCURACY) {
             return
         }
         if (Date.now() - position.timestamp > MAX_AGE) {
             return
         }
+        clearTimeout(accuracyTimeout)
 
         callback(latitude, longitude)
     }
