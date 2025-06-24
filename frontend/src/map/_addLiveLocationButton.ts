@@ -7,10 +7,12 @@ export function addLiveLocationButtonToMap(map: L.Map) {
     buttonEl.innerHTML = '<img src="./img/icons/location.png" alt="show current location">';
 
     const locationMarker = L.marker([0, 0]).addTo(map);
-    const handleClick = () => watchLocation((lat, lng) => {
-        locationMarker.setLatLng([lat, lng]);
-        map.setView([lat, lng]);
-    });
+    const handleClick = () => new Promise((resolve) => {
+        watchLocation((location) => {
+            locationMarker.setLatLng(location);
+            resolve(location);
+        })
+    }).then((location) => map.setView(location))
 
     locationControl.onAdd = () => {
         buttonEl.addEventListener('click', handleClick)
@@ -32,7 +34,7 @@ const positionOptions = {
     timeout: 10_000,
 }
 
-function watchLocation(callback: (latitude: number, longitude: number) => void) {
+function watchLocation(callback: (location: [number, number]) => void) {
     if (!navigator.geolocation) {
         alert('Geolocation not supported.');
         return
@@ -58,7 +60,7 @@ function watchLocation(callback: (latitude: number, longitude: number) => void) 
         }
         clearTimeout(accuracyTimeout)
 
-        callback(latitude, longitude)
+        callback([latitude, longitude])
     }
 }
 
