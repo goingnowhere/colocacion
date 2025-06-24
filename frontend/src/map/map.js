@@ -13,6 +13,7 @@ import { addArtToMap } from './_addArt';
 import { addPowerToMap } from './_addPower';
 import { addLegends } from './_addLegends';
 import { addLiveLocationButtonToMap } from './_addLiveLocationButton';
+import { addUserSpotsToMap, addCreateSpotControlToMap } from './_addUserSpots';
 
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
 
@@ -309,6 +310,7 @@ export const createMap = async () => {
     map.on('click', function (e) {
         console.log(e.latlng);
         coordinatesControl.setCoordinates(e);
+        clickedCoordinates = e.latlng
     });
 
     map.on('zoomend', () => adjustTooltipsFontSize(map))
@@ -368,6 +370,9 @@ export const createMap = async () => {
     L.control.layers(undefined, availableLayers, { position: 'bottomright' }).addTo(map);
 
     addLiveLocationButtonToMap(map);
+
+    addUserSpotsToMap(map)
+    addCreateSpotControlToMap(map)
 
     // Done!
     showNotification('Loaded everything!', 'success');
