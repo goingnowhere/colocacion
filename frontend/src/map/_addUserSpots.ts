@@ -1,102 +1,96 @@
 import L from 'leaflet'
+import { getClickAndHoldHandler } from '../utils/clickAndHold'
 
 const STORAGE_KEY = 'user-spots'
 const NODE_SIZE = 15;
 
-let spotsLayerGroup: L.LayerGroup
-let clickedCoordinates: L.LatLngTuple
+const spotIcon = L.divIcon({
+    className: 'user-spot',
+    html: '<div></div>',
+    iconSize: [NODE_SIZE, NODE_SIZE],
+    iconAnchor: [NODE_SIZE / 2, NODE_SIZE / 2],
+});
 
 export function addUserSpotsToMap(map: L.Map) {
-    if (spotsLayerGroup) {
-        map.removeLayer(spotsLayerGroup)
-    }
-    spotsLayerGroup = new L.LayerGroup()
+    const clickAndHold = getClickAndHoldHandler()
+    const spotsLayerGroup = new L.LayerGroup().addTo(map)
 
-    for (const spot of loadSpots()) {
-        const icon = L.divIcon({
-            className: 'user-spot',
-            html: '<div></div>',
-            iconSize: [NODE_SIZE, NODE_SIZE],
-            iconAnchor: [NODE_SIZE / 2, NODE_SIZE / 2],
-        });
-        L.marker(spot.coordinates, { icon })
+    map.on('mousedown', (e) => clickAndHold.onHold(() => {
+        const { lat, lng } = e.latlng
+        handleCreateSpot(spotsLayerGroup, [lat, lng])
+    }))
+    map.on('mouseup', clickAndHold.reset)
+
+    refreshSpots(spotsLayerGroup, handleChangeSpot)
+}
+
+function handleCreateSpot(layerGroup: L.LayerGroup, coordinates: L.LatLngTuple) {
+    const text = prompt()
+    if (text?.trim().length > 0) {
+        storage.createSpot(coordinates, text)
+        refreshSpots(layerGroup, handleChangeSpot)
+    }
+}
+
+function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L.LayerGroup, spot: Spot) => void) {
+    const clickAndHold = getClickAndHoldHandler()
+    layerGroup.clearLayers()
+    for (const spot of storage.loadSpots()) {
+        L.marker(spot.coordinates, { icon: spotIcon })
             .bindTooltip(spot.text, {
                 className: 'name-tooltip',
             })
-            .addTo(spotsLayerGroup)
-            .on('click', function () {
-                const text = prompt(spot.text)
-                if (text === null) {
-                    return
-                }
-                if (text.trim().length > 0) {
-                    this.setTooltipContent(text)
-                    updateSpot(spot.timestamp, text)
-                } else {
-                    removeSpot(spot.timestamp)
-                }
-                addUserSpotsToMap(map)
-            });
+            .on('mousedown', (e) => {
+                L.DomEvent.stopPropagation(e)
+                clickAndHold.onHold(() => handleUpdateSpot(layerGroup, spot))
+            })
+            .on('mouseup', clickAndHold.reset)
+            .addTo(layerGroup)
     }
-
-    spotsLayerGroup.addTo(map)
 }
 
-export function addCreateSpotControlToMap(map: L.Map) {
-    map.on('click', function (e) {
-        const { lat, lng } = e.latlng
-        clickedCoordinates = [lat, lng]
-    })
+function handleChangeSpot(layerGroup: L.LayerGroup, spot: Spot) {
+    const text = prompt(spot.text)
+    if (text === null) {
+        return
+    }
+    if (text.trim().length > 0) {
+        storage.updateSpot(spot.timestamp, text)
+    } else {
+        storage.removeSpot(spot.timestamp)
+    }
+    refreshSpots(layerGroup, handleChangeSpot)
+}
 
-    const button = L.DomUtil.create('button');
-    button.innerText = 'Add Spot'
-    button.onclick = () => {
-        if (!clickedCoordinates) {
-            return
+const storage = {
+    loadSpots() {
+        const json = localStorage.getItem(STORAGE_KEY)
+        return JSON.parse(json) ?? []
+    },
+    saveSpots(spots: Spot[]) {
+        const json = JSON.stringify(spots)
+        localStorage.setItem(STORAGE_KEY, json)
+    },
+    createSpot(coordinates: L.LatLngTuple, text: string) {
+        const spots = storage.loadSpots()
+        const newSpot = {
+            coordinates,
+            text,
+            timestamp: Date.now(),
         }
-        const text = prompt()
-        if (text.trim().length > 0) {
-            createSpot(clickedCoordinates, text)
-            addUserSpotsToMap(map)
-        }
+        const updated = [...spots, newSpot]
+        storage.saveSpots(updated)
+    },
+    updateSpot(timestamp: number, text: string) {
+        const spots = storage.loadSpots()
+        const updated = spots.map(s => s.timestamp === timestamp ? ({ ...s, text }) : s)
+        storage.saveSpots(updated)
+    },
+    removeSpot(timestamp: number) {
+        const spots = storage.loadSpots()
+        const updated = spots.filter(s => s.timestamp !== timestamp)
+        storage.saveSpots(updated)
     }
-
-    const control = L.control({ position: 'bottomleft' });
-    control.onAdd = () => button
-    map.addControl(control);
-}
-
-function createSpot(coordinates: L.LatLngTuple, text: string) {
-    const spots = loadSpots()
-    const newSpot = {
-        coordinates,
-        text,
-        timestamp: Date.now(),
-    }
-    const updated = [...spots, newSpot]
-    saveSpots(updated)
-}
-
-function updateSpot(timestamp, text) {
-    const spots = loadSpots()
-    const updated = spots.map(s => s.timestamp === timestamp ? ({ ...s, text }) : s)
-    saveSpots(updated)
-}
-
-function removeSpot(timestamp) {
-    const spots = loadSpots()
-    const updated = spots.filter(s => s.timestamp !== timestamp)
-    saveSpots(updated)
-}
-
-function loadSpots() {
-    const json = localStorage.getItem(STORAGE_KEY)
-    return JSON.parse(json) ?? []
-}
-
-function saveSpots(spots: Spot[]) {
-    const json = JSON.stringify(spots)
-    localStorage.setItem(STORAGE_KEY, json)
 }
 
 interface Spot {
