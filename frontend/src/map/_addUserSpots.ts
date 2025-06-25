@@ -12,14 +12,16 @@ const spotIcon = L.divIcon({
 });
 
 export function addUserSpotsToMap(map: L.Map) {
+    const mapContainer = map.getContainer()
     const clickAndHold = getClickAndHoldHandler()
     const spotsLayerGroup = new L.LayerGroup().addTo(map)
 
-    map.on('mousedown', (e) => clickAndHold.onHold(() => {
-        const { lat, lng } = e.latlng
+    mapContainer.addEventListener('pointerdown', (e) => clickAndHold.onHold(() => {
+        const containerPoint = map.mouseEventToContainerPoint(e)
+        const { lat, lng } = map.containerPointToLatLng(containerPoint)
         handleCreateSpot(spotsLayerGroup, [lat, lng])
     }))
-    map.on('mouseup', clickAndHold.reset)
+    mapContainer.addEventListener('pointerup', clickAndHold.reset)
 
     refreshSpots(spotsLayerGroup, handleChangeSpot)
 }
@@ -40,11 +42,14 @@ function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L
             .bindTooltip(spot.text, {
                 className: 'name-tooltip',
             })
-            .on('mousedown', (e) => {
-                L.DomEvent.stopPropagation(e)
-                clickAndHold.onHold(() => handleUpdateSpot(layerGroup, spot))
+            .on('add', function () {
+                const markerElement = this.getElement()
+                markerElement.addEventListener('pointerdown', (e: PointerEvent) => {
+                    e.stopPropagation()
+                    clickAndHold.onHold(() => handleUpdateSpot(layerGroup, spot))
+                });
+                markerElement.addEventListener('pointerup', clickAndHold.reset)
             })
-            .on('mouseup', clickAndHold.reset)
             .addTo(layerGroup)
     }
 }
