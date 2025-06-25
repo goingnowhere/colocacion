@@ -2,13 +2,14 @@ import L from 'leaflet'
 import { getClickAndHoldHandler } from '../utils/clickAndHold'
 
 const STORAGE_KEY = 'user-spots'
-const NODE_SIZE = 15;
+const SIZE = 5;
+const COLOR = 'red';
 
 const spotIcon = L.divIcon({
     className: 'user-spot',
     html: '<div></div>',
-    iconSize: [NODE_SIZE, NODE_SIZE],
-    iconAnchor: [NODE_SIZE / 2, NODE_SIZE / 2],
+    iconSize: [SIZE, SIZE],
+    iconAnchor: [SIZE / 2, SIZE / 2],
 });
 
 export function addUserSpotsToMap(map: L.Map) {
@@ -38,7 +39,13 @@ function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L
     const clickAndHold = getClickAndHoldHandler()
     layerGroup.clearLayers()
     for (const spot of storage.loadSpots()) {
-        L.marker(spot.coordinates, { icon: spotIcon })
+        L.circle(spot.coordinates, {
+            radius: SIZE,
+            weight: 1,
+            color: COLOR,
+            fillColor: COLOR,
+            fillOpacity: 1,
+        })
             .bindTooltip(spot.text, {
                 className: 'name-tooltip',
             })
