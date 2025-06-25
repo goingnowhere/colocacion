@@ -50,7 +50,7 @@ function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L
 }
 
 function handleChangeSpot(layerGroup: L.LayerGroup, spot: Spot) {
-    const text = prompt(spot.text)
+    const text = prompt('', spot.text)
     if (text === null) {
         return
     }
