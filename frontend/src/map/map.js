@@ -14,6 +14,7 @@ import { addPowerToMap } from './_addPower';
 import { addLegends } from './_addLegends';
 import { addLiveLocationButtonToMap } from './_addLiveLocationButton';
 import { addUserSpotsToMap } from './_addUserSpots';
+import { addFireToMap } from './_addFire';
 
 import { loadGeoJsonFeatureCollections } from '../loaders/loadGeoJsonFeatureCollections';
 
@@ -48,6 +49,7 @@ export const createMap = async () => {
         signs: new L.LayerGroup(),
         art: new L.LayerGroup(),
         power: new L.LayerGroup(),
+        fire: new L.LayerGroup(),
     };
 
     // Add the Google Satellite layer
@@ -161,6 +163,7 @@ export const createMap = async () => {
         "Signs": map.groups.signs,
         "Art": map.groups.art,
         "Power": map.groups.power,
+        "Fire": map.groups.fire,
     };
 
     // Initialize the editor
@@ -335,6 +338,8 @@ export const createMap = async () => {
 
     // Add layer control and legends
     await addLegends(map, availableLayers, visibleLayers);
+
+    await addFireToMap(map.groups.fire);
 
     // Load all entities from the API
     // COMMENTED OUT NOW THAT PLACEMENT IS FINISHED
