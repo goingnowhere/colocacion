@@ -376,7 +376,7 @@ export const createMap = async () => {
 
     addLiveLocationButtonToMap(map);
 
-    addUserSpotsToMap(map)
+    addUserSpotsToMap(map, polylineMeasure.getContainer())
 
     // Done!
     showNotification('Loaded everything!', 'success');

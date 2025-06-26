@@ -1,18 +1,22 @@
 import L from 'leaflet'
 
+const TRIGGER_CLICK_COUNT = 7
+const TRIGGER_CLICK_INTERVAL = 1000 // ms
 const STORAGE_KEY = 'user-spots'
 const SIZE = 5;
 const COLOR = 'red';
 
-export function addUserSpotsToMap(map: L.Map) {
+export function addUserSpotsToMap(map: L.Map, triggerElement: HTMLElement) {
+    if (!isUserSpotsFeatureEnabled()) {
+        addTriggerListener(triggerElement, enableUserSpotsFeature)
+        return
+    }
+
     const setClickMarker = getClickMarkerSetter(map)
     const setControl = getControlSetter(map)
     const spotsLayerGroup = new L.LayerGroup().addTo(map)
 
     map.on('click', (e) => {
-        if (!isPowerUser()) {
-            return // user spots only available for power users
-        }
         const { lat, lng } = e.latlng
         const coordinates: L.LatLngTuple = [lat, lng]
         setClickMarker(coordinates)
@@ -23,6 +27,8 @@ export function addUserSpotsToMap(map: L.Map) {
     })
 
     refreshSpots()
+
+    // Helpers
 
     function refreshSpots() {
         spotsLayerGroup.clearLayers()
@@ -50,9 +56,33 @@ export function addUserSpotsToMap(map: L.Map) {
     }
 }
 
-function isPowerUser() {
-    const userParam = new URLSearchParams(window.location.search).get('user')
-    return /power\/?/.test(userParam)
+function addTriggerListener(element: HTMLElement, callback: () => void) {
+    let clickCount = 0;
+    let lastClickTime = 0;
+
+    element.addEventListener('click', () => {
+        const now = Date.now();
+        if (now - lastClickTime < TRIGGER_CLICK_INTERVAL) {
+            clickCount++;
+            if (clickCount >= TRIGGER_CLICK_COUNT) {
+                callback()
+            }
+        } else {
+            clickCount = 1;
+        }
+        lastClickTime = now;
+    })
+}
+
+function enableUserSpotsFeature() {
+    if (storage.loadSpots() === null) {
+        storage.saveSpots([])
+    }
+    location.reload()
+}
+
+function isUserSpotsFeatureEnabled() {
+    return storage.loadSpots() !== null
 }
 
 function getClickMarkerSetter(map: L.Map) {
@@ -116,7 +146,7 @@ function handleEditSpot(spot: Spot) {
 const storage = {
     loadSpots() {
         const json = localStorage.getItem(STORAGE_KEY)
-        return JSON.parse(json) ?? []
+        return JSON.parse(json)
     },
     saveSpots(spots: Spot[]) {
         const json = JSON.stringify(spots)
