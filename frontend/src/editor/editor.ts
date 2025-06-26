@@ -544,8 +544,10 @@ export class Editor {
         // Generate rules that the entities must follow
         const rules = generateRulesForEditor(this._groups, this._placementLayers);
 
-        // Keep track of the entities repository
-        this._repository = new MapEntityRepository(rules);
+        if (IS_EDITING_POSSIBLE) {
+            // Keep track of the entities repository
+            this._repository = new MapEntityRepository(rules);
+        }
 
         // Create a common popup for editable layers
         this._popup = L.popup({
