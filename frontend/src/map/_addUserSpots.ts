@@ -51,7 +51,8 @@ export function addUserSpotsToMap(map: L.Map) {
 }
 
 function isPowerUser() {
-    return new URLSearchParams(window.location.search).get('user') === 'power/'
+    const userParam = new URLSearchParams(window.location.search).get('user')
+    return /power\/?/.test(userParam)
 }
 
 function getClickMarkerSetter(map: L.Map) {
