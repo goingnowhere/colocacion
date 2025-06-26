@@ -311,7 +311,7 @@ export const createMap = async () => {
 
     // Log the the lat and long to the console when clicking the map or a layer or marker
     map.on('click', function (e) {
-        console.log(e.latlng);
+        console.debug(e.latlng);
         coordinatesControl.setCoordinates(e);
         clickedCoordinates = e.latlng
     });
