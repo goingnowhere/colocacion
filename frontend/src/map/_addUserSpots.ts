@@ -39,7 +39,7 @@ export function addUserSpotsToMap(map: L.Map) {
 }
 
 function handleCreateSpot(layerGroup: L.LayerGroup, coordinates: L.LatLngTuple) {
-    const text = prompt()
+    const text = prompt('Save spot')
     if (text?.trim().length > 0) {
         storage.createSpot(coordinates, text)
         refreshSpots(layerGroup, handleChangeSpot)
@@ -74,7 +74,7 @@ function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L
 }
 
 function handleChangeSpot(layerGroup: L.LayerGroup, spot: Spot) {
-    const text = prompt('', spot.text)
+    const text = prompt('Edit spot (leave empty to delete)', spot.text)
     if (text === null) {
         return
     }
