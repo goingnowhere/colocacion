@@ -1,5 +1,5 @@
 import L from 'leaflet'
-import { getClickAndHoldHandler } from '../utils/clickAndHold'
+import { addClickAndHoldListener } from '../utils/clickAndHold'
 
 const STORAGE_KEY = 'user-spots'
 const SIZE = 5;
@@ -7,27 +7,12 @@ const COLOR = 'red';
 
 export function addUserSpotsToMap(map: L.Map) {
     const mapContainer = map.getContainer()
-    const activePointers = new Set();
-    const clickAndHold = getClickAndHoldHandler()
     const spotsLayerGroup = new L.LayerGroup().addTo(map)
-
-    mapContainer.addEventListener('pointerdown', (e) => {
-        activePointers.add(e.pointerId)
-        if (activePointers.size > 1) {
-            return // ignore multi-touch
-        }
-        clickAndHold.onHold(() => {
-            const containerPoint = map.mouseEventToContainerPoint(e)
-            const { lat, lng } = map.containerPointToLatLng(containerPoint)
-            handleCreateSpot(spotsLayerGroup, [lat, lng])
-        })
+    addClickAndHoldListener(mapContainer, (e) => {
+        const containerPoint = map.mouseEventToContainerPoint(e)
+        const { lat, lng } = map.containerPointToLatLng(containerPoint)
+        handleCreateSpot(spotsLayerGroup, [lat, lng])
     })
-    mapContainer.addEventListener('pointermove', clickAndHold.reset)
-    mapContainer.addEventListener('pointerup', (e) => {
-        activePointers.delete(e.pointerId);
-        clickAndHold.reset()
-    })
-
     refreshSpots(spotsLayerGroup, handleChangeSpot)
 }
 
@@ -40,7 +25,6 @@ function handleCreateSpot(layerGroup: L.LayerGroup, coordinates: L.LatLngTuple) 
 }
 
 function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L.LayerGroup, spot: Spot) => void) {
-    const clickAndHold = getClickAndHoldHandler()
     layerGroup.clearLayers()
     for (const spot of storage.loadSpots()) {
         L.circle(spot.coordinates, {
@@ -54,13 +38,10 @@ function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L
                 className: 'name-tooltip',
             })
             .on('add', function () {
-                const markerElement = this.getElement()
-                markerElement.addEventListener('pointerdown', (e: PointerEvent) => {
-                    e.stopPropagation()
-                    clickAndHold.onHold(() => handleUpdateSpot(layerGroup, spot))
-                });
-                markerElement.addEventListener('pointermove', clickAndHold.reset)
-                markerElement.addEventListener('pointerup', clickAndHold.reset)
+                const element = this.getElement()
+                addClickAndHoldListener(element, () => handleUpdateSpot(layerGroup, spot), {
+                    stopPropagation: true
+                })
             })
             .addTo(layerGroup)
     }
