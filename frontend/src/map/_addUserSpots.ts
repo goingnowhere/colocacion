@@ -5,13 +5,6 @@ const STORAGE_KEY = 'user-spots'
 const SIZE = 5;
 const COLOR = 'red';
 
-const spotIcon = L.divIcon({
-    className: 'user-spot',
-    html: '<div></div>',
-    iconSize: [SIZE, SIZE],
-    iconAnchor: [SIZE / 2, SIZE / 2],
-});
-
 export function addUserSpotsToMap(map: L.Map) {
     const mapContainer = map.getContainer()
     const activePointers = new Set();
