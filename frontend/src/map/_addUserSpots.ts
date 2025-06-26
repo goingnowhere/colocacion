@@ -10,6 +10,9 @@ export function addUserSpotsToMap(map: L.Map) {
     const spotsLayerGroup = new L.LayerGroup().addTo(map)
 
     map.on('click', (e) => {
+        if (!isPowerUser()) {
+            return // user spots only available for power users
+        }
         const { lat, lng } = e.latlng
         const coordinates: L.LatLngTuple = [lat, lng]
         setClickMarker(coordinates)
@@ -45,6 +48,10 @@ export function addUserSpotsToMap(map: L.Map) {
                 .addTo(spotsLayerGroup)
         }
     }
+}
+
+function isPowerUser() {
+    return new URLSearchParams(window.location.search).get('user') === 'power/'
 }
 
 function getClickMarkerSetter(map: L.Map) {
