@@ -87,7 +87,7 @@ export class Editor {
         }
 
         // Set the correct mode
-        console.log('[Editor]', 'mode changed!', { mode: this._mode, nextMode, nextEntity });
+        console.debug('[Editor]', 'mode changed!', { mode: this._mode, nextMode, nextEntity });
         this._mode = nextMode as Editor['_mode'];
 
         // Handle effects of setting the correct mode
@@ -589,7 +589,7 @@ export class Editor {
 
         // Add a click event to the map to reset the editor status.
         this._map.on('click', (mouseEvent) => {
-            console.log('[Editor]', 'Editor blur event fired (map click)', { mouseEvent });
+            console.debug('[Editor]', 'Editor blur event fired (map click)', { mouseEvent });
             this.setMode('blur');
         });
 
