@@ -1,53 +1,99 @@
 import L from 'leaflet'
-import { addClickAndHoldListener } from '../utils/clickAndHold'
 
 const STORAGE_KEY = 'user-spots'
 const SIZE = 5;
 const COLOR = 'red';
 
 export function addUserSpotsToMap(map: L.Map) {
-    const mapContainer = map.getContainer()
+    const setClickMarker = getClickMarkerSetter(map)
+    const setControl = getControlSetter(map)
     const spotsLayerGroup = new L.LayerGroup().addTo(map)
-    addClickAndHoldListener(mapContainer, (e) => {
-        const containerPoint = map.mouseEventToContainerPoint(e)
-        const { lat, lng } = map.containerPointToLatLng(containerPoint)
-        handleCreateSpot(spotsLayerGroup, [lat, lng])
+
+    map.on('click', (e) => {
+        const { lat, lng } = e.latlng
+        const coordinates: L.LatLngTuple = [lat, lng]
+        setClickMarker(coordinates)
+        setControl('Save Spot', () => {
+            handleCreateSpot(coordinates)
+            refreshSpots()
+        })
     })
-    refreshSpots(spotsLayerGroup, handleChangeSpot)
+
+    refreshSpots()
+
+    function refreshSpots() {
+        spotsLayerGroup.clearLayers()
+        for (const spot of storage.loadSpots()) {
+            L.circle(spot.coordinates, {
+                radius: SIZE,
+                weight: 1,
+                color: COLOR,
+                fillColor: COLOR,
+                fillOpacity: 1,
+            })
+                .bindTooltip(spot.text, {
+                    className: 'name-tooltip',
+                })
+                .on('click', (e) => {
+                    L.DomEvent.stopPropagation(e)
+                    setClickMarker(null)
+                    setControl('Edit Spot', () => {
+                        handleEditSpot(spot)
+                        refreshSpots()
+                    })
+                })
+                .addTo(spotsLayerGroup)
+        }
+    }
 }
 
-function handleCreateSpot(layerGroup: L.LayerGroup, coordinates: L.LatLngTuple) {
+function getClickMarkerSetter(map: L.Map) {
+    let marker: L.Circle | null = null
+
+    return (coordinates: L.LatLngTuple | null) => {
+        if (marker) {
+            marker.removeFrom(map)
+        }
+        if (!coordinates) {
+            return
+        }
+        marker = L.circle(coordinates, {
+            radius: SIZE / 2,
+            weight: 0,
+            color: COLOR,
+            fillColor: COLOR,
+            fillOpacity: 0.5,
+        })
+            .addTo(map)
+    }
+}
+
+function getControlSetter(map: L.Map) {
+    let control: L.Control | null = null
+
+    return (text: string, callback: () => void) => {
+        if (control) {
+            map.removeControl(control)
+        }
+
+        const button = L.DomUtil.create('button');
+        button.innerText = text
+        button.onclick = callback
+
+        control = L.control({ position: 'bottomleft' });
+        control.onAdd = () => button
+        control.addTo(map)
+    }
+}
+
+function handleCreateSpot(coordinates: L.LatLngTuple) {
     const text = prompt('Save spot')
     if (text?.trim().length > 0) {
         storage.createSpot(coordinates, text)
-        refreshSpots(layerGroup, handleChangeSpot)
     }
 }
 
-function refreshSpots(layerGroup: L.LayerGroup, handleUpdateSpot: (layerGroup: L.LayerGroup, spot: Spot) => void) {
-    layerGroup.clearLayers()
-    for (const spot of storage.loadSpots()) {
-        L.circle(spot.coordinates, {
-            radius: SIZE,
-            weight: 1,
-            color: COLOR,
-            fillColor: COLOR,
-            fillOpacity: 1,
-        })
-            .bindTooltip(spot.text, {
-                className: 'name-tooltip',
-            })
-            .on('add', function () {
-                const element = this.getElement()
-                addClickAndHoldListener(element, () => handleUpdateSpot(layerGroup, spot), {
-                    stopPropagation: true
-                })
-            })
-            .addTo(layerGroup)
-    }
-}
-
-function handleChangeSpot(layerGroup: L.LayerGroup, spot: Spot) {
+function handleEditSpot(spot: Spot) {
     const text = prompt('Edit spot (leave empty to delete)', spot.text)
     if (text === null) {
         return
@@ -57,7 +103,6 @@ function handleChangeSpot(layerGroup: L.LayerGroup, spot: Spot) {
     } else {
         storage.removeSpot(spot.timestamp)
     }
-    refreshSpots(layerGroup, handleChangeSpot)
 }
 
 const storage = {
