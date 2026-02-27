@@ -14,3 +14,6 @@ export const MAX_CLUSTER_SIZE: number = 1250;
 export const MAX_POWER_NEED: number = 8000;
 export const MAX_POINTS_BEFORE_WARNING: number = 10;
 export const FIRE_BUFFER_IN_METER: number = 5;
+
+// Nopywer power optimizer
+export const NOPYWER_URL: string = 'http://localhost:8042';

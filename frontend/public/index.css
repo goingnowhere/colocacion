@@ -548,6 +548,13 @@ body,
     border-radius: 50%;
 }
 
+.power-node-generator {
+    background-color: #ff3333;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+}
+
 .user-spot {
     background-color: red;
     border-radius: 50%;
